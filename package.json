@@ -1,0 +1,29 @@
+{
+  "name": "casanova-barbershop",
+  "version": "0.1.0",
+  "description": "Koncepcyjna strona Casanova Barbershop (Gorzów Wielkopolski) z linią perfum",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images": "python3 scripts/cut_bottles.py && python3 scripts/build_images.py && node scripts/crop_svgs.mjs",
+    "screens": "node scripts/screens.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hubbit005/casanova-barbershop.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/Hubbit005/casanova-barbershop/issues"
+  },
+  "homepage": "https://github.com/Hubbit005/casanova-barbershop#readme",
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "private": true,
+  "type": "module"
+}
