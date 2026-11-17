@@ -76,7 +76,7 @@
   object-fit: contain; object-position: 50% 100%;
   /* dolna krawędź wycinka = dno szkła, więc flakon stoi dokładnie na linii blatu */
   /* nieoświetlony flakon = sylwetka (razem z nakładką reflektora jasność ok. 0,2) */
-  filter: brightness(.62) saturate(.3);
+  filter: brightness(.5) saturate(.3);
   transition: filter .8s var(--ease);
 }
 /* cień kontaktowy pod flakonem */
