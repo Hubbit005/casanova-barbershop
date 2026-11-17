@@ -2,11 +2,14 @@ import './styles/base.css';
 import './styles/nav.css';
 import './styles/hero.css';
 import './styles/experience.css';
+import './styles/perfumes.css';
 
 import { initNav } from './js/nav.js';
 import { initReveal } from './js/reveal.js';
 import { initDemoLinks } from './js/toast.js';
+import { initPerfumes } from './js/perfumes.js';
 
 initNav();
 initReveal();
 initDemoLinks();
+initPerfumes();
