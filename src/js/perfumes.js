@@ -20,6 +20,7 @@ export function initPerfumes() {
   let active = -1;
   let raised = -1;
   let lastPointer = 'mouse';
+  let pointerAt = -1e9;
   let leaveTimer;
 
   const setActive = (i) => {
@@ -85,7 +86,7 @@ export function initPerfumes() {
 
   // ----- najechanie (mysz) i fokus (klawiatura) -----
   bottles.forEach((b, i) => {
-    b.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+    b.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; pointerAt = performance.now(); });
     b.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse') return;
       clearTimeout(leaveTimer);
@@ -98,6 +99,7 @@ export function initPerfumes() {
     });
     b.addEventListener('focus', () => {
       if (scroller.matches) return; // w trybie przewijanym wybór robi przewijanie
+      if (performance.now() - pointerAt < 800) return; // fokus od dotyku/myszy, nie z klawiatury
       clearTimeout(leaveTimer); setActive(i); raise(i);
     });
     b.addEventListener('blur', () => {
@@ -106,7 +108,8 @@ export function initPerfumes() {
       leaveTimer = setTimeout(() => { if (!stage.contains(document.activeElement)) setActive(DEFAULT); }, 50);
     });
     b.addEventListener('click', (e) => {
-      const touch = lastPointer === 'touch' || lastPointer === 'pen';
+      const type = e.pointerType || lastPointer;
+      const touch = type === 'touch' || type === 'pen';
       lastPointer = 'mouse';
       // dotyk: pierwsze dotknięcie = wybór, drugie = widok 3D
       if (touch && active !== i) {
