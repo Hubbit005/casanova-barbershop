@@ -1,0 +1,66 @@
+/* ===== 4.2 Doświadczenie Casanova ===== */
+.exp {
+  position: relative;
+  background: var(--white);
+  color: var(--ink);
+  padding: clamp(84px, 11vw, 150px) var(--gutter);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Siatka sześciokątów jak lampy LED na suficie salonu; wygaszona maską radialną */
+.exp__hex {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 62% 50%, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 75% at 62% 50%, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 78%);
+  animation: hex-breathe 9s ease-in-out infinite;
+}
+.exp__hex::before {
+  content: ''; position: absolute; inset: -120px -200px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='103.923' viewBox='0 0 180 103.923'%3E%3Cpath d='M0 51.96L30 0H90L120 51.96L90 103.92H30ZM120 51.96H180' fill='none' stroke='%23B9B2A6' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-size: 180px 103.923px;
+  animation: hex-drift 80s linear infinite;
+  animation-play-state: inherit;
+}
+@keyframes hex-drift { to { transform: translate3d(-180px, 0, 0); } }
+@keyframes hex-breathe { 0%, 100% { opacity: .55; } 50% { opacity: .95; } }
+.exp:not(.is-active) .exp__hex, .exp:not(.is-active) .exp__hex::before { animation-play-state: paused; }
+
+.exp__inner {
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(300px, 400px) 1fr;
+  gap: clamp(48px, 7vw, 120px); align-items: center;
+}
+.exp__title { color: var(--ink); }
+.exp__lead { margin: 22px 0 34px; color: var(--ink-2); max-width: 38ch; font-size: 1rem; }
+
+.exp__features { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); }
+.feature { display: grid; justify-items: center; text-align: center; align-content: start; }
+.feature__img {
+  height: var(--ih, 220px); width: auto; margin-bottom: 26px;
+  /* wszystkie ilustracje stoją na jednej linii bazowej */
+  align-self: end;
+}
+.feature__img--wnetrze { --ih: clamp(170px, 16vw, 236px); }
+.feature__img--barber { --ih: clamp(160px, 15vw, 222px); margin-top: calc(clamp(170px, 16vw, 236px) - clamp(160px, 15vw, 222px)); }
+.feature__img--booksy { --ih: clamp(114px, 10.7vw, 156px); margin-top: calc(clamp(170px, 16vw, 236px) - clamp(114px, 10.7vw, 156px)); }
+.feature__title {
+  font-family: var(--sans); font-weight: 500; font-size: .78rem;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--ink);
+}
+.feature .rule { margin: 14px 0 16px; width: 28px; }
+.feature__text { color: var(--ink-2); font-size: .92rem; line-height: 1.6; max-width: 26ch; }
+
+/* Tablet: lewa kolumna nad wyróżnikami */
+@media (max-width: 1023.98px) {
+  .exp__inner { grid-template-columns: 1fr; }
+  .exp__intro { text-align: center; display: grid; justify-items: center; }
+  .exp__lead { max-width: 52ch; }
+}
+/* Telefon: jedna kolumna */
+@media (max-width: 639.98px) {
+  .exp__features { grid-template-columns: 1fr; gap: 64px; }
+  .feature__img--wnetrze { --ih: 210px; }
+  .feature__img--barber { --ih: 198px; margin-top: 0; }
+  .feature__img--booksy { --ih: 138px; margin-top: 0; }
+  .exp__hex { -webkit-mask-image: radial-gradient(ellipse 120% 60% at 50% 40%, #000 0%, transparent 80%); mask-image: radial-gradient(ellipse 120% 60% at 50% 40%, #000 0%, transparent 80%); }
+}
