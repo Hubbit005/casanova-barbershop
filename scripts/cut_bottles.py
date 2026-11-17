@@ -60,13 +60,24 @@ def cut(name):
         xs = np.where(core[yy])[0]
         if len(xs):
             sil[yy, xs[0]:xs[-1] + 1] = True
+    # przytnij do kolumn korpusu (usuwa cień rzucany na podłogę studia obok flakonu)
+    ys = np.where(sil.any(1))[0]
+    mid = sil[ys[0] + int(0.45 * len(ys)): ys[0] + int(0.7 * len(ys))]
+    cols = np.where(mid.mean(0) > 0.5)[0]
+    bx0, bx1 = cols[0], cols[-1]
+    sil[:, :max(0, bx0 - 2)] = False
+    sil[:, bx1 + 3:] = False
     # krawędzie sylwetki odrobinę miękkie
     sil = ndi.binary_closing(sil, iterations=3)
     soft = np.asarray(Image.fromarray((sil * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))) / 255.0
 
     # 3. alfa: różnica od tła (nieprzezroczyste części) albo minimalna alfa szkła
     a_diff = np.clip((D - 6) / 60.0, 0, 1)
-    alpha = np.maximum(a_diff, GLASS_ALPHA) * soft
+    # duże kryjące obszary (etykieta, płyn, zakrętka, kołnierz) = pełna alfa; cienkie refleksy szkła odpadają w otwarciu
+    solid = ndi.binary_closing(D > 28, iterations=3)
+    solid = ndi.binary_opening(solid, iterations=10) & sil
+    solid_soft = np.asarray(Image.fromarray((solid * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))) / 255.0
+    alpha = np.maximum(np.maximum(a_diff, GLASS_ALPHA), solid_soft) * soft
     alpha = np.clip(alpha, 0, 1)
 
     # 4. odmieszanie koloru: F = (I - (1-a) B) / a ; dla szkła nie pozwalamy na szary nalot
@@ -77,9 +88,13 @@ def cut(name):
 
     rgba = np.dstack([F, alpha * 255]).astype(np.uint8)
     ys, xs = np.where(alpha > 0.02)
-    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    y0, y1 = ys.min(), ys.max() + 1
+    cx = (bx0 + bx1) / 2
+    half = max(cx - xs.min(), xs.max() + 1 - cx)
+    x0, x1 = int(round(cx - half)), int(round(cx + half))
     pad = 4
-    rgba = rgba[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad]
+    # dół bez marginesu: dolna krawędź obrazka = dno flakonu
+    rgba = rgba[max(0, y0 - pad):y1, max(0, x0 - pad):x1 + pad]
     out = Image.fromarray(rgba, "RGBA")
     OUT.mkdir(parents=True, exist_ok=True)
     out.save(OUT / f"{name}_flakon.png", optimize=True)

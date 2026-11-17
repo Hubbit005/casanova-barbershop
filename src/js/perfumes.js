@@ -73,6 +73,16 @@ export function initPerfumes() {
     openViewer(i, bottles[i]);
   };
 
+  // wstępne pobranie okna i Three.js przy pierwszej interakcji ze sceną
+  let preloaded = false;
+  const preload = () => {
+    if (preloaded) return;
+    preloaded = true;
+    import('./viewer.js').then((m) => m.preloadViewer());
+  };
+  ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => stage.addEventListener(ev, preload, { once: true, passive: true }));
+  openBtn?.addEventListener('pointerenter', preload, { once: true });
+
   // ----- najechanie (mysz) i fokus (klawiatura) -----
   bottles.forEach((b, i) => {
     b.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });

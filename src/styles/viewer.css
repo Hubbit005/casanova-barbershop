@@ -1,0 +1,107 @@
+/* ===== Podgląd 3D flakonu (okno dialogowe) ===== */
+html.viewer-open { overflow: hidden; }
+.viewer {
+  position: fixed; inset: 0; z-index: 150;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+  grid-template-areas: 'stage panel';
+  align-items: center;
+  color: var(--white);
+}
+.viewer[hidden] { display: none; }
+.viewer__backdrop {
+  position: absolute; inset: 0;
+  background: #070605;
+  opacity: 0; transition: opacity .6s var(--ease);
+}
+.viewer.is-open .viewer__backdrop { opacity: 1; }
+.viewer.is-closing .viewer__backdrop { opacity: 0; transition-duration: .8s; transition-delay: .15s; }
+
+.viewer__stage {
+  grid-area: stage; position: relative; align-self: stretch;
+  min-height: 0;
+}
+.viewer__canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  cursor: grab; touch-action: none; outline: none;
+  opacity: 0; transition: opacity .55s ease;
+}
+.viewer__canvas:active { cursor: grabbing; }
+.viewer__canvas:focus-visible { box-shadow: inset 0 0 0 1px rgba(247, 245, 241, .5); }
+.viewer.is-3d .viewer__canvas { opacity: 1; }
+
+.viewer__fly {
+  position: fixed; z-index: 2; pointer-events: none;
+  object-fit: contain; transform-origin: 0 0;
+  transition: opacity .55s ease;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6));
+}
+.viewer.is-3d .viewer__fly { opacity: 0 !important; }
+
+.viewer__hint, .viewer__loading {
+  position: absolute; left: 50%; bottom: clamp(18px, 4vh, 44px); transform: translateX(-50%);
+  white-space: nowrap; font-size: .66rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase;
+  color: rgba(200, 194, 184, .7); pointer-events: none;
+  opacity: 0; transition: opacity .5s ease .4s;
+}
+.viewer.is-3d .viewer__hint { opacity: 1; }
+.viewer.is-open:not(.is-3d):not(.is-2d):not(.is-closing) .viewer__loading { opacity: 1; transition-delay: 1.4s; }
+
+.viewer__panel {
+  grid-area: panel; position: relative;
+  max-width: 440px; padding: 0 var(--gutter) 0 0;
+  opacity: 0; transform: translate3d(24px, 0, 0);
+  transition: opacity .6s var(--ease) .35s, transform .7s var(--ease) .35s;
+}
+.viewer.is-open .viewer__panel { opacity: 1; transform: none; }
+.viewer.is-closing .viewer__panel { opacity: 0; transition-delay: 0s; transition-duration: .3s; }
+.viewer__no { font-size: .74rem; font-weight: 500; letter-spacing: .32em; color: var(--red-text-dark); }
+.viewer__name {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 2rem + 2.5vw, 4.25rem);
+  letter-spacing: .1em; text-transform: uppercase; line-height: 1.05; margin: 6px 0 16px;
+}
+.viewer__desc { color: #D9D3C8; margin: 18px 0 24px; max-width: 40ch; }
+.viewer__notes {
+  display: grid; grid-template-columns: 110px 1fr; gap: 10px 16px; margin: 0 0 28px;
+  padding-top: 18px; border-top: 1px solid rgba(247, 245, 241, .14); font-size: .9rem;
+}
+.viewer__notes dt { font-size: .66rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--beige-2); padding-top: 4px; }
+.viewer__notes dd { margin: 0; }
+.viewer__buy { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
+.viewer__price { font-family: var(--serif); font-size: 1.5rem; }
+.viewer__price .todo { font-family: var(--sans); font-size: .8rem; letter-spacing: .08em; color: var(--beige-2); }
+.viewer__note { margin-top: 26px; font-size: .74rem; color: rgba(200, 194, 184, .7); }
+
+.viewer__close {
+  position: absolute; z-index: 3; top: max(14px, env(safe-area-inset-top)); right: 14px;
+  width: 48px; height: 48px; display: grid; place-items: center;
+  color: var(--white); border: 1px solid rgba(247, 245, 241, .25); border-radius: 50%;
+  background: rgba(10, 10, 10, .4);
+  opacity: 0; transition: opacity .4s ease .2s, border-color .2s ease, background-color .2s ease;
+}
+.viewer.is-open .viewer__close { opacity: 1; }
+.viewer__close:hover { border-color: var(--white); background: rgba(247, 245, 241, .08); }
+
+/* flakon opuścił półkę */
+.bottle.is-away .bottle__lift { opacity: 0; transition: opacity .15s linear; }
+.bottle .bottle__lift { transition: transform .7s cubic-bezier(.3, .7, .2, 1), opacity .4s ease .5s; }
+
+@media (max-width: 899.98px) {
+  .viewer {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: 'stage' 'panel';
+    align-items: start;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .viewer__backdrop { position: fixed; background: radial-gradient(ellipse 90% 50% at 50% 28%, rgba(28, 20, 14, .9), rgba(4, 4, 4, .97) 75%); }
+  .viewer__stage { height: 56vh; height: 56svh; min-height: 300px; }
+  .viewer__panel { max-width: 560px; margin: 0 auto; padding: 4px var(--gutter) calc(40px + env(safe-area-inset-bottom)); text-align: left; }
+  .viewer__hint { bottom: 6px; }
+  .viewer__close { position: fixed; }
+}
+@media (max-width: 479.98px) {
+  .viewer__stage { height: 52vh; height: 52svh; min-height: 280px; }
+  .viewer__notes { grid-template-columns: 92px 1fr; }
+  .viewer__buy .btn { flex: 1 1 100%; }
+}

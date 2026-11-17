@@ -12,7 +12,7 @@ export const PERFUMES = [
     desc: 'Zapach salonu po zamknięciu: skórzane fotele, tytoń i ciepło wanilii. Klasyka na co dzień.',
     notes: ['bergamotka', 'tytoń', 'skóra', 'wanilia'],
     price: null, // [DO UZUPEŁNIENIA]
-    liquid: '#9a4f12', // bursztynowo-koniakowy
+    liquid: '#7a3606', // bursztynowo-koniakowy
     liquidAttenuation: '#b8641a',
     label: label1,
     img: 'n1_barber',
@@ -24,7 +24,7 @@ export const PERFUMES = [
     desc: 'Wieczorny i dymny. Czarny pieprz na otwarcie, oud i kadzidło w głębi, ambra na skórze do rana.',
     notes: ['czarny pieprz', 'oud', 'kadzidło', 'ambra'],
     price: null, // [DO UZUPEŁNIENIA]
-    liquid: '#1d0f22', // dymnie czarny z fioletowym odblaskiem
+    liquid: '#170a1d', // dymnie czarny z fioletowym odblaskiem
     liquidAttenuation: '#3a1846',
     label: label2,
     img: 'n2_noir',
@@ -36,7 +36,7 @@ export const PERFUMES = [
     desc: 'Zielony i chłodny jak poranek nad rzeką. Świeża trawa, wetiwer i mech dębowy, pod spodem czyste piżmo.',
     notes: ['zielona trawa', 'wetiwer', 'mech dębowy', 'piżmo'],
     price: null, // [DO UZUPEŁNIENIA]
-    liquid: '#8f9a3e', // jasnooliwkowy
+    liquid: '#6c7a1e', // jasnooliwkowy
     liquidAttenuation: '#a7b04c',
     label: label3,
     img: 'n3_warta',

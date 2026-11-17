@@ -5,7 +5,7 @@
 .perf {
   --base: 61.3%;          /* linia podstawy flakonów (y) */
   --spot-y: 47.6%;        /* środek reflektora (y): środek flakonu */
-  --bw: 9.9cqw;           /* szerokość flakonu względem szerokości sceny */
+  --bw: 8.15cqw;          /* szerokość flakonu (wysokość = 27% wysokości sceny) */
   position: relative;
   background: var(--black);
   padding-block: clamp(120px, 15vw, 240px);
@@ -58,7 +58,7 @@
   left: calc(var(--x) * 1%);
   bottom: calc(100% - var(--base));
   width: var(--bw);
-  aspect-ratio: 601 / 914;
+  aspect-ratio: 494 / 913;
   transform: translateX(-50%);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -74,8 +74,7 @@
 .bottle picture, .bottle img { width: 100%; height: 100%; }
 .bottle img {
   object-fit: contain; object-position: 50% 100%;
-  /* wycinek ma 4 px marginesu przezroczystości pod szkłem: kompensacja, żeby szkło dotykało blatu */
-  transform: translateY(.44%);
+  /* dolna krawędź wycinka = dno szkła, więc flakon stoi dokładnie na linii blatu */
   /* nieoświetlony flakon = sylwetka (razem z nakładką reflektora jasność ok. 0,2) */
   filter: brightness(.62) saturate(.3);
   transition: filter .8s var(--ease);
@@ -83,7 +82,7 @@
 /* cień kontaktowy pod flakonem */
 .bottle__shadow {
   position: absolute; left: 50%; bottom: 0; z-index: -1;
-  width: 132%; height: 11%;
+  width: 150%; height: 10%;
   transform: translate(-50%, 46%);
   background: radial-gradient(closest-side, rgba(0, 0, 0, .82), rgba(0, 0, 0, .45) 55%, rgba(0, 0, 0, 0));
   transition: transform .7s cubic-bezier(.3, .7, .2, 1), opacity .7s ease;

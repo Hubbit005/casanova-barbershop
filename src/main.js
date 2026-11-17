@@ -3,6 +3,7 @@ import './styles/nav.css';
 import './styles/hero.css';
 import './styles/experience.css';
 import './styles/perfumes.css';
+import './styles/viewer.css';
 
 import { initNav } from './js/nav.js';
 import { initReveal } from './js/reveal.js';
