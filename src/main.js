@@ -5,13 +5,16 @@ import './styles/experience.css';
 import './styles/perfumes.css';
 import './styles/viewer.css';
 import './styles/services.css';
+import './styles/reviews.css';
 
 import { initNav } from './js/nav.js';
 import { initReveal } from './js/reveal.js';
 import { initDemoLinks } from './js/toast.js';
 import { initPerfumes } from './js/perfumes.js';
+import { initCarousel } from './js/carousel.js';
 
 initNav();
 initReveal();
 initDemoLinks();
 initPerfumes();
+initCarousel();
