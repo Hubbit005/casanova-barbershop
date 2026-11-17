@@ -169,7 +169,9 @@
 /* ----- Pod sceną ----- */
 .perf__controls { display: none; }
 .perf__hint {
-  margin: clamp(8px, 1.5vw, 20px) auto 0; padding: 0 var(--gutter);
+  /* desktop: podpowiedź na wygaszonym dole sceny (ok. 80% jej wysokości) */
+  position: relative; z-index: 3;
+  margin: calc(-0.105 * min(100vw, 1680px, 86svh * 5504 / 3072)) auto 0; padding: 0 var(--gutter);
   text-align: center; font-size: .78rem; letter-spacing: .06em; color: rgba(200, 194, 184, .75);
 }
 .perf__hint--coarse { display: none; }
@@ -199,6 +201,7 @@
     -webkit-mask-image: none; mask-image: none;
   }
   .stage__caption { font-size: clamp(11px, .9cqw, 14px); }
+  .perf__hint { margin-top: 14px; }
   .perf__controls {
     display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap;
     margin-top: 18px; padding: 0 var(--gutter);

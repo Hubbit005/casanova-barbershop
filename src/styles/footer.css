@@ -19,7 +19,7 @@
   letter-spacing: .26em; text-transform: uppercase; color: var(--white); margin-bottom: 14px;
 }
 .footer__col li { min-height: 32px; display: flex; align-items: center; }
-.footer__col a { display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0; transition: color .2s ease; }
+.footer__col a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin: -6px 0; transition: color .2s ease; }
 .footer__col a:hover { color: var(--white); }
 .footer__todo { color: rgba(200, 194, 184, .62); }
 .footer__bar {
