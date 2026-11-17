@@ -4,8 +4,8 @@
    Flakon stoi w połowie głębokości blatu: podstawa na y = 61,3%. */
 .perf {
   --base: 61.3%;          /* linia podstawy flakonów (y) */
-  --spot-y: 47.6%;        /* środek reflektora (y): środek flakonu */
-  --bw: 8.15cqw;          /* szerokość flakonu (wysokość = 27% wysokości sceny) */
+  --spot-y: 46.8%;        /* środek reflektora (y): środek flakonu */
+  --bw: 8.75cqw;          /* szerokość flakonu (wysokość = 29% wysokości sceny) */
   position: relative;
   background: var(--black);
   padding-block: clamp(120px, 15vw, 240px);

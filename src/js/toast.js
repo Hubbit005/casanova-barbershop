@@ -28,3 +28,11 @@ export function initDemoLinks() {
     });
   });
 }
+
+// linki do profili społecznościowych [DO UZUPEŁNIENIA]
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-todo-link]');
+  if (!a || a.getAttribute('href') !== '#') return;
+  e.preventDefault();
+  toast(`${a.textContent.trim()}: link do uzupełnienia.`);
+});

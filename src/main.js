@@ -6,6 +6,7 @@ import './styles/perfumes.css';
 import './styles/viewer.css';
 import './styles/services.css';
 import './styles/reviews.css';
+import './styles/footer.css';
 
 import { initNav } from './js/nav.js';
 import { initReveal } from './js/reveal.js';
