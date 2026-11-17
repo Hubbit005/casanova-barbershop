@@ -4,6 +4,7 @@ import './styles/hero.css';
 import './styles/experience.css';
 import './styles/perfumes.css';
 import './styles/viewer.css';
+import './styles/services.css';
 
 import { initNav } from './js/nav.js';
 import { initReveal } from './js/reveal.js';
