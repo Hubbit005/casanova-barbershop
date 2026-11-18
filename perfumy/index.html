@@ -36,16 +36,255 @@
     </div>
   </header>
 
+  <!-- Scena 3D (Three.js, ładowana leniwie). Do czasu wczytania i przy ograniczonym ruchu: statyczny kadr. -->
+  <div class="pstage" aria-hidden="true" data-pstage>
+    <canvas class="pstage__canvas" data-pcanvas></canvas>
+    <div class="pstage__shade"></div>
+  </div>
+  <!-- opisy detali flakonu przyczepione do punktów modelu 3D (powielają listę z sekcji „Flakon”) -->
+  <div class="callouts" aria-hidden="true" data-callouts>
+    <span class="callout" data-callout="cap">Matowa czarna zakrętka</span>
+    <span class="callout" data-callout="cord">Czerwony jedwabny sznurek</span>
+    <span class="callout" data-callout="label">Kremowa etykieta</span>
+    <span class="callout" data-callout="base">Szkło z grubym dnem</span>
+  </div>
+
   <main id="tresc">
-    <section class="pintro" aria-labelledby="pintro-title" data-nav-solid-after>
+    <section class="pintro" aria-labelledby="pintro-title" data-nav-solid-after data-intro>
       <div class="pintro__text">
-        <span class="teaser__badge">Nowość</span>
-        <h1 class="h2 pintro__title" id="pintro-title">Kolekcja Nº</h1>
-        <p class="pintro__lead">Trzy zapachy z salonu Casanova.</p>
-        <p class="eyebrow pintro__hint">Wybierz zapach</p>
+        <span class="badge">Nowość</span>
+        <h1 class="pintro__title" id="pintro-title">Kolekcja Nº</h1>
+        <p class="pintro__lead">Trzy zapachy z salonu Casanova. Każdy z innej pory dnia.</p>
+      </div>
+      <div class="picker" role="group" aria-labelledby="picker-hint" data-picker>
+        <p class="eyebrow picker__hint" id="picker-hint">Wybierz zapach</p>
+        <button class="pick" type="button" data-pick="0"><span class="pick__no">Nº1</span> <span class="pick__name">Barber</span></button>
+        <button class="pick" type="button" data-pick="1"><span class="pick__no">Nº2</span> <span class="pick__name">Noir</span></button>
+        <button class="pick" type="button" data-pick="2"><span class="pick__no">Nº3</span> <span class="pick__name">Warta</span></button>
+      </div>
+      <span class="pintro__scroll" aria-hidden="true"></span>
+    </section>
+
+    <!-- ROZDZIAŁ Nº1 BARBER. [Z] Nuty, opis i historia: propozycja do potwierdzenia przez salon. -->
+    <article class="chapter" id="n1-barber" data-chapter="0" aria-labelledby="ch1-title">
+      <section class="panel panel--title" data-panel="title">
+        <div class="panel__box">
+          <p class="panel__no" aria-hidden="true">Nº1</p>
+          <h2 class="panel__name" id="ch1-title" tabindex="-1"><span class="visually-hidden">Nº1 </span>Barber</h2>
+          <p class="panel__tag">Zapach salonu po zamknięciu.</p>
+        </div>
+      </section>
+      <section class="panel panel--notes" data-panel="notes" aria-label="Nº1 Barber: nuty zapachowe">
+        <div class="panel__box">
+          <h3 class="panel__h">Nuty</h3>
+          <dl class="notes">
+              <div class="note">
+                <dt><span class="note__tier">Głowa</span> Bergamotka</dt>
+                <dd>Świeże, gorzkawe otwarcie. Czuć je w pierwszych minutach.</dd>
+              </div>
+              <div class="note">
+                <dt><span class="note__tier">Serce</span> Tytoń i skóra</dt>
+                <dd>Suche liście tytoniu i wyprawiona skóra fotela. Ciepło, które zostaje.</dd>
+              </div>
+              <div class="note">
+                <dt><span class="note__tier">Baza</span> Wanilia</dt>
+                <dd>Ciemna, mało słodka wanilia. Trzyma się skóry do wieczora.</dd>
+              </div>
+          </dl>
+        </div>
+      </section>
+      <section class="panel panel--story" data-panel="story" aria-label="Nº1 Barber: historia zapachu">
+        <div class="panel__box">
+          <h3 class="panel__h">Historia</h3>
+          <p class="panel__text">Nº1 powstał z zapachu, który znają stali klienci Casanovy. Wieczór, ostatni klient wychodzi, a w powietrzu zostaje skóra foteli, tytoń z czyjejś marynarki i kawa z ekspresu przy wejściu. Chcieliśmy zamknąć ten moment we flakonie. To zapach na co dzień: do pracy, na kolację, na spotkanie, na którym liczy się pierwsze wrażenie. Spokojny, ale wyraźny.</p>
+        </div>
+      </section>
+      <section class="panel panel--bottle" data-panel="bottle" aria-label="Nº1 Barber: flakon">
+        <div class="panel__box">
+          <h3 class="panel__h">Flakon</h3>
+          <ul class="details">
+            <li><strong>Szkło z grubym dnem.</strong> Prostokątny blok szkła, w którym światło załamuje się w dnie.</li>
+            <li><strong>Matowa czarna zakrętka.</strong> Prostokątna, ciężka w dłoni.</li>
+            <li><strong>Czerwony jedwabny sznurek.</strong> Zawiązany na szyjce, pod zakrętką.</li>
+            <li><strong>Kremowa etykieta.</strong> Papier z fakturą, czarny nadruk. Płyn: bursztynowo-koniakowy.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="panel panel--price" data-panel="price" aria-label="Nº1 Barber: pojemność, cena i premiera">
+        <div class="panel__box">
+          <p class="eyebrow panel__eyebrow">Eau de Parfum</p>
+          <dl class="facts">
+            <div><dt>Pojemność</dt><dd>100 ml</dd></div>
+            <!-- TODO [DO UZUPEŁNIENIA]: dokładna cena (przedział z briefu: 199–299 zł) -->
+            <div><dt>Cena</dt><dd class="todo">[Do uzupełnienia] <small>przedział 199–299 zł</small></dd></div>
+            <div><dt>Premiera</dt><dd>Wkrótce</dd></div>
+          </dl>
+          <a class="btn btn--red" href="#zapis" data-signup="n1">Zapisz się na premierę</a>
+        </div>
+      </section>
+    </article>
+    <!-- ROZDZIAŁ Nº2 NOIR. [Z] Nuty, opis i historia: propozycja do potwierdzenia przez salon. -->
+    <article class="chapter" id="n2-noir" data-chapter="1" aria-labelledby="ch2-title">
+      <section class="panel panel--title" data-panel="title">
+        <div class="panel__box">
+          <p class="panel__no" aria-hidden="true">Nº2</p>
+          <h2 class="panel__name" id="ch2-title" tabindex="-1"><span class="visually-hidden">Nº2 </span>Noir</h2>
+          <p class="panel__tag">Na wieczór, który się przeciąga.</p>
+        </div>
+      </section>
+      <section class="panel panel--notes" data-panel="notes" aria-label="Nº2 Noir: nuty zapachowe">
+        <div class="panel__box">
+          <h3 class="panel__h">Nuty</h3>
+          <dl class="notes">
+              <div class="note">
+                <dt><span class="note__tier">Głowa</span> Czarny pieprz</dt>
+                <dd>Ostry, suchy start. Budzi, zanim zapach się ułoży.</dd>
+              </div>
+              <div class="note">
+                <dt><span class="note__tier">Serce</span> Oud i kadzidło</dt>
+                <dd>Ciemne drewno i dym. Gęsto, poważnie, bez pośpiechu.</dd>
+              </div>
+              <div class="note">
+                <dt><span class="note__tier">Baza</span> Ambra</dt>
+                <dd>Ciepła, żywiczna ambra, wyczuwalna na skórze jeszcze rano.</dd>
+              </div>
+          </dl>
+        </div>
+      </section>
+      <section class="panel panel--story" data-panel="story" aria-label="Nº2 Noir: historia zapachu">
+        <div class="panel__box">
+          <h3 class="panel__h">Historia</h3>
+          <p class="panel__text">Nº2 to najciemniejszy zapach w kolekcji. Myśleliśmy o późnych godzinach w salonie, kiedy światło jest przygaszone, a rozmowy dłuższe. Czarny pieprz na otwarcie, potem oud i kadzidło, które budują głębię. Ambra w bazie sprawia, że zapach zostaje na długo. Dla mężczyzn, którzy wolą jeden mocny akcent niż kilka przypadkowych.</p>
+        </div>
+      </section>
+      <section class="panel panel--bottle" data-panel="bottle" aria-label="Nº2 Noir: flakon">
+        <div class="panel__box">
+          <h3 class="panel__h">Flakon</h3>
+          <ul class="details">
+            <li><strong>Szkło z grubym dnem.</strong> Prostokątny blok szkła, w którym światło załamuje się w dnie.</li>
+            <li><strong>Matowa czarna zakrętka.</strong> Prostokątna, ciężka w dłoni.</li>
+            <li><strong>Czerwony jedwabny sznurek.</strong> Zawiązany na szyjce, pod zakrętką.</li>
+            <li><strong>Kremowa etykieta.</strong> Papier z fakturą, czarny nadruk. Płyn: dymnie czarny z fioletowym odblaskiem.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="panel panel--price" data-panel="price" aria-label="Nº2 Noir: pojemność, cena i premiera">
+        <div class="panel__box">
+          <p class="eyebrow panel__eyebrow">Eau de Parfum</p>
+          <dl class="facts">
+            <div><dt>Pojemność</dt><dd>100 ml</dd></div>
+            <!-- TODO [DO UZUPEŁNIENIA]: dokładna cena (przedział z briefu: 199–299 zł) -->
+            <div><dt>Cena</dt><dd class="todo">[Do uzupełnienia] <small>przedział 199–299 zł</small></dd></div>
+            <div><dt>Premiera</dt><dd>Wkrótce</dd></div>
+          </dl>
+          <a class="btn btn--red" href="#zapis" data-signup="n2">Zapisz się na premierę</a>
+        </div>
+      </section>
+    </article>
+    <!-- ROZDZIAŁ Nº3 WARTA. [Z] Nuty, opis i historia: propozycja do potwierdzenia przez salon. -->
+    <article class="chapter" id="n3-warta" data-chapter="2" aria-labelledby="ch3-title">
+      <section class="panel panel--title" data-panel="title">
+        <div class="panel__box">
+          <p class="panel__no" aria-hidden="true">Nº3</p>
+          <h2 class="panel__name" id="ch3-title" tabindex="-1"><span class="visually-hidden">Nº3 </span>Warta</h2>
+          <p class="panel__tag">Poranek nad rzeką.</p>
+        </div>
+      </section>
+      <section class="panel panel--notes" data-panel="notes" aria-label="Nº3 Warta: nuty zapachowe">
+        <div class="panel__box">
+          <h3 class="panel__h">Nuty</h3>
+          <dl class="notes">
+              <div class="note">
+                <dt><span class="note__tier">Głowa</span> Zielona trawa</dt>
+                <dd>Rześko i chłodno, jak skoszona trawa o świcie.</dd>
+              </div>
+              <div class="note">
+                <dt><span class="note__tier">Serce</span> Wetiwer</dt>
+                <dd>Korzenny, lekko dymny. Porządkuje zieloną świeżość.</dd>
+              </div>
+              <div class="note">
+                <dt><span class="note__tier">Baza</span> Mech dębowy i piżmo</dt>
+                <dd>Wilgotny las i czysta skóra. Spokojne, długie wybrzmienie.</dd>
+              </div>
+          </dl>
+        </div>
+      </section>
+      <section class="panel panel--story" data-panel="story" aria-label="Nº3 Warta: historia zapachu">
+        <div class="panel__box">
+          <h3 class="panel__h">Historia</h3>
+          <p class="panel__text">Nº3 nosi nazwę rzeki, która przecina Gorzów. To zapach porannego spaceru bulwarem, zanim miasto się obudzi: zielona trawa, chłodne powietrze, mech na kamieniach przy brzegu. Najlżejszy w kolekcji, dobry na ciepłe dni i do biura. Świeży, ale nie sportowy.</p>
+        </div>
+      </section>
+      <section class="panel panel--bottle" data-panel="bottle" aria-label="Nº3 Warta: flakon">
+        <div class="panel__box">
+          <h3 class="panel__h">Flakon</h3>
+          <ul class="details">
+            <li><strong>Szkło z grubym dnem.</strong> Prostokątny blok szkła, w którym światło załamuje się w dnie.</li>
+            <li><strong>Matowa czarna zakrętka.</strong> Prostokątna, ciężka w dłoni.</li>
+            <li><strong>Czerwony jedwabny sznurek.</strong> Zawiązany na szyjce, pod zakrętką.</li>
+            <li><strong>Kremowa etykieta.</strong> Papier z fakturą, czarny nadruk. Płyn: jasnooliwkowy.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="panel panel--price" data-panel="price" aria-label="Nº3 Warta: pojemność, cena i premiera">
+        <div class="panel__box">
+          <p class="eyebrow panel__eyebrow">Eau de Parfum</p>
+          <dl class="facts">
+            <div><dt>Pojemność</dt><dd>100 ml</dd></div>
+            <!-- TODO [DO UZUPEŁNIENIA]: dokładna cena (przedział z briefu: 199–299 zł) -->
+            <div><dt>Cena</dt><dd class="todo">[Do uzupełnienia] <small>przedział 199–299 zł</small></dd></div>
+            <div><dt>Premiera</dt><dd>Wkrótce</dd></div>
+          </dl>
+          <a class="btn btn--red" href="#zapis" data-signup="n3">Zapisz się na premierę</a>
+        </div>
+      </section>
+    </article>
+
+    <!-- ZAPIS NA PREMIERĘ -->
+    <section class="signup" id="zapis" aria-labelledby="signup-title" data-signup-section>
+      <div class="signup__inner">
+        <h2 class="signup__title" id="signup-title" tabindex="-1">Zapisz się na premierę</h2>
+        <!-- TODO [DO UZUPEŁNIENIA]: wysokość rabatu premierowego -->
+        <p class="signup__lead">Damy znać e-mailem, kiedy Kolekcja Nº będzie dostępna. Zapisani dostaną rabat premierowy <span class="todo">[wysokość do uzupełnienia]</span>.</p>
+        <!-- TODO: integracja zapisu (np. newsletter lub formularz serwerowy). W demo dane nie są nigdzie wysyłane. -->
+        <form class="form" novalidate data-signup-form>
+          <div class="field">
+            <label class="field__label" for="f-email">E-mail</label>
+            <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" />
+            <p class="field__err" id="f-email-err" data-err="email"></p>
+          </div>
+          <fieldset class="field field--choice">
+            <legend class="field__label">Który zapach?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="perfume" value="n1" /> <span>Nº1 Barber</span></label>
+              <label class="choice"><input type="radio" name="perfume" value="n2" /> <span>Nº2 Noir</span></label>
+              <label class="choice"><input type="radio" name="perfume" value="n3" /> <span>Nº3 Warta</span></label>
+              <label class="choice"><input type="radio" name="perfume" value="all" checked /> <span>Wszystkie</span></label>
+            </div>
+          </fieldset>
+          <div class="field field--consent">
+            <label class="consent">
+              <input type="checkbox" name="consent" id="f-consent" required aria-describedby="f-consent-err" />
+              <!-- TODO [DO UZUPEŁNIENIA]: administrator danych i link do polityki prywatności -->
+              <span>Zgadzam się na kontakt e-mailowy w sprawie premiery Kolekcji Nº. Zgodę mogę wycofać w każdej chwili. Administrator danych: <span class="todo">[do uzupełnienia]</span>.</span>
+            </label>
+            <p class="field__err" id="f-consent-err" data-err="consent"></p>
+          </div>
+          <button class="btn btn--red form__submit" type="submit">Zapisz mnie</button>
+          <p class="form__done" role="status" aria-live="polite" data-done></p>
+        </form>
       </div>
     </section>
   </main>
+
+  <!-- przełącznik zapachów: powrót do widoku trzech flakonów i skok do rozdziału -->
+  <nav class="pnav" aria-label="Zapachy kolekcji" data-pnav>
+    <button type="button" data-go="-1">Kolekcja</button>
+    <button type="button" data-go="0">Nº1</button>
+    <button type="button" data-go="1">Nº2</button>
+    <button type="button" data-go="2">Nº3</button>
+    <button type="button" data-go="3">Zapis</button>
+  </nav>
 
   <!-- 4.7 STOPKA (cel linku „Kontakt”) -->
   <footer class="footer" id="kontakt" aria-labelledby="footer-brand">

@@ -1,44 +1,29 @@
-// Dane flakonów. [Z] Opisy i nuty to propozycja do potwierdzenia przez salon.
-// TODO [DO UZUPEŁNIENIA]: ceny i pojemność sprzedażowa.
+// Dane flakonów do sceny 3D (kolory płynu, etykiety). Teksty zapachów są w perfumy/index.html.
+// [Z] Kolory płynu według briefu; nuty i opisy to propozycja do potwierdzenia przez salon.
 import label1 from '../assets/perfumy/N1_barber_etykieta.jpg';
 import label2 from '../assets/perfumy/N2_noir_etykieta.jpg';
 import label3 from '../assets/perfumy/N3_warta_etykieta.jpg';
 
 export const PERFUMES = [
   {
-    id: 'n1',
-    no: 'Nº1',
-    name: 'Barber',
-    desc: 'Zapach salonu po zamknięciu: skórzane fotele, tytoń i ciepło wanilii. Klasyka na co dzień.',
-    notes: ['bergamotka', 'tytoń', 'skóra', 'wanilia'],
-    price: null, // [DO UZUPEŁNIENIA]
-    liquid: '#7a3606', // bursztynowo-koniakowy
-    liquidAttenuation: '#b8641a',
+    id: 'n1', no: 'Nº1', name: 'Barber',
+    liquid: '#7a3606',          // bursztynowo-koniakowy
+    glow: '#ffb46a',            // ciepły odblask światła w płynie
+    light: '#ffd9a8',           // barwa reflektora nad postumentem
     label: label1,
-    img: 'n1_barber',
   },
   {
-    id: 'n2',
-    no: 'Nº2',
-    name: 'Noir',
-    desc: 'Wieczorny i dymny. Czarny pieprz na otwarcie, oud i kadzidło w głębi, ambra na skórze do rana.',
-    notes: ['czarny pieprz', 'oud', 'kadzidło', 'ambra'],
-    price: null, // [DO UZUPEŁNIENIA]
-    liquid: '#170a1d', // dymnie czarny z fioletowym odblaskiem
-    liquidAttenuation: '#3a1846',
+    id: 'n2', no: 'Nº2', name: 'Noir',
+    liquid: '#1a0b22',          // dymnie czarny z fioletowym odblaskiem
+    glow: '#8a5ab8',
+    light: '#e8d8ff',
     label: label2,
-    img: 'n2_noir',
   },
   {
-    id: 'n3',
-    no: 'Nº3',
-    name: 'Warta',
-    desc: 'Zielony i chłodny jak poranek nad rzeką. Świeża trawa, wetiwer i mech dębowy, pod spodem czyste piżmo.',
-    notes: ['zielona trawa', 'wetiwer', 'mech dębowy', 'piżmo'],
-    price: null, // [DO UZUPEŁNIENIA]
-    liquid: '#6c7a1e', // jasnooliwkowy
-    liquidAttenuation: '#a7b04c',
+    id: 'n3', no: 'Nº3', name: 'Warta',
+    liquid: '#6f7c22',          // jasnooliwkowy
+    glow: '#c8d27a',
+    light: '#f1ffd8',
     label: label3,
-    img: 'n3_warta',
   },
 ];

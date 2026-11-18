@@ -54,7 +54,7 @@ export function initMotion() {
   // linki do kotwic na tej samej stronie: płynnie przez Lenisa
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || e.defaultPrevented) return;
     const id = a.getAttribute('href');
     if (id.length < 2) return;
     const el = document.querySelector(id);
