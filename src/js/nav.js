@@ -3,15 +3,17 @@ export function initNav() {
   const nav = document.querySelector('[data-nav]');
   const toggle = document.querySelector('[data-nav-toggle]');
   const menu = document.querySelector('[data-nav-menu]');
-  const hero = document.querySelector('.hero');
+  // element, po którego minięciu pasek dostaje tło (hero strony głównej, intro podstrony perfum)
+  const hero = document.querySelector('[data-nav-solid-after]');
   if (!nav) return;
 
-  // tło paska: obserwujemy hero
   if (hero && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(([e]) => {
       nav.classList.toggle('is-solid', !e.isIntersecting);
     }, { rootMargin: `-${nav.offsetHeight}px 0px 0px 0px`, threshold: 0 });
     io.observe(hero);
+  } else if (!hero) {
+    nav.classList.add('is-solid');
   }
 
   const mq = window.matchMedia('(max-width: 1023.98px)');

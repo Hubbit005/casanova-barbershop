@@ -1,0 +1,13 @@
+/* ===== Podstrona perfum ===== */
+.pintro {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  padding: var(--nav-h) var(--gutter) 64px;
+  text-align: center;
+  background: radial-gradient(ellipse 60% 55% at 50% 40%, #1b1713 0%, var(--black) 70%);
+}
+.pintro__text { display: grid; justify-items: center; gap: 16px; }
+.pintro__title { font-size: clamp(3rem, 2rem + 5vw, 6rem); }
+.pintro__lead { color: var(--beige-2); max-width: 40ch; }
+.pintro__hint { color: var(--beige-2); margin-top: 12px; }

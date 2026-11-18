@@ -35,7 +35,7 @@
       <nav class="nav__menu" id="nav-menu" aria-label="Główna nawigacja" data-nav-menu>
         <ul class="nav__links">
           <li><a href="#doswiadczenie">Doświadczenie</a></li>
-          <li><a href="#perfumy">Perfumy</a></li>
+          <li><a href="perfumy/">Perfumy</a></li>
           <li><a href="#uslugi">Usługi</a></li>
           <li><a href="#opinie">Opinie</a></li>
           <li><a href="#barberzy">Barberzy</a></li>
@@ -49,7 +49,7 @@
 
   <main id="tresc">
     <!-- 4.1 HERO -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title" data-nav-solid-after>
       <picture class="hero__bg">
         <source type="image/avif" srcset="img/hero-640.avif 640w, img/hero-960.avif 960w, img/hero-1280.avif 1280w, img/hero-1875.avif 1875w" sizes="100vw" />
         <source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1875.webp 1875w" sizes="100vw" />
@@ -63,7 +63,7 @@
         <p class="hero__sub">Barbershop <span aria-hidden="true">·</span> Gorzów Wielkopolski</p>
         <div class="hero__cta">
           <a class="btn btn--red" href="#" data-booksy>Zarezerwuj termin</a>
-          <a class="btn btn--ghost" href="#perfumy">Zobacz perfumy</a>
+          <a class="btn btn--ghost" href="perfumy/">Zobacz perfumy</a>
         </div>
       </div>
     </section>
@@ -71,7 +71,7 @@
     <!-- 4.2 DOŚWIADCZENIE -->
     <section class="exp" id="doswiadczenie" aria-labelledby="exp-title" data-loop>
       <div class="exp__hex loop" aria-hidden="true"></div>
-      <div class="exp__inner" data-reveal-group>
+      <div class="exp__inner">
         <div class="exp__intro">
           <h2 class="h2 exp__title" id="exp-title" data-reveal>Doświadczenie Casanova</h2>
           <p class="exp__lead" data-reveal style="--d:90ms">Barbershop dla mężczyzn, którzy cenią dobrą robotę i swój czas. Cztery salony w Gorzowie, zespół, który zna swój fach, i wizyta, po której wychodzisz gotowy na wszystko.</p>
@@ -92,92 +92,28 @@
           </li>
           <li class="feature" data-reveal style="--d:410ms">
             <img class="feature__img feature__img--booksy" src="./src/assets/ilustracje/03_booksy_50.svg" width="1000" height="1020" alt="" loading="lazy" decoding="async" />
-            <h3 class="feature__title">5,0 na Booksy</h3>
+            <h3 class="feature__title"><span data-count="5" data-decimals="1">5,0</span> na Booksy</h3>
             <span class="rule" aria-hidden="true"></span>
-            <p class="feature__text">Ok. 8&nbsp;000 opinii klientów. Najlepsza rekomendacja to ta, która wraca co miesiąc.</p>
+            <p class="feature__text">Ok. <span data-count="8000">8&nbsp;000</span> opinii klientów. Najlepsza rekomendacja to ta, która wraca co miesiąc.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 4.3 PERFUMY: KOLEKCJA Nº -->
-    <section class="perf" id="perfumy" aria-labelledby="perf-title" data-loop>
-      <div class="perf__head" data-reveal-group>
-        <span class="perf__badge" data-reveal>Nowość</span>
-        <h2 class="h2 perf__title" id="perf-title" data-reveal style="--d:100ms">Kolekcja Nº</h2>
-        <p class="eyebrow perf__sub" data-reveal style="--d:200ms">Trzy zapachy z salonu Casanova</p>
+    <!-- 3. PERFUMY: zapowiedź (wejście na podstronę /perfumy/) -->
+    <section class="teaser" id="perfumy" aria-labelledby="teaser-title">
+      <div class="teaser__head">
+        <span class="teaser__badge" data-reveal>Nowość</span>
+        <h2 class="h2 teaser__title" id="teaser-title" data-reveal>Kolekcja Nº</h2>
+        <p class="eyebrow teaser__sub" data-reveal>Trzy zapachy z salonu Casanova</p>
       </div>
-
-      <div class="perf__viewport" data-perf-viewport>
-        <!-- Scena i flakony w jednym kontenerze o proporcjach obrazu (5504/3072): flakony nie odjeżdżają od półek -->
-        <div class="stage" data-stage>
-          <picture class="stage__bg">
-            <source type="image/avif" srcset="img/scena-800.avif 800w, img/scena-1280.avif 1280w, img/scena-1920.avif 1920w, img/scena-2752.avif 2752w, img/scena-3600.avif 3600w" sizes="(max-width: 599.98px) 360vw, (max-width: 819.98px) 220vw, min(100vw, 1680px)" />
-            <source type="image/webp" srcset="img/scena-800.webp 800w, img/scena-1280.webp 1280w, img/scena-1920.webp 1920w, img/scena-2752.webp 2752w, img/scena-3600.webp 3600w" sizes="(max-width: 599.98px) 360vw, (max-width: 819.98px) 220vw, min(100vw, 1680px)" />
-            <img src="img/scena-1920.jpg" srcset="img/scena-800.jpg 800w, img/scena-1280.jpg 1280w, img/scena-1920.jpg 1920w, img/scena-2752.jpg 2752w, img/scena-3600.jpg 3600w" sizes="(max-width: 599.98px) 360vw, (max-width: 819.98px) 220vw, min(100vw, 1680px)"
-                 width="5504" height="3072" loading="lazy" decoding="async" draggable="false"
-                 alt="Kamienna ściana z trzema podświetlonymi drewnianymi półkami, po bokach czerwone kurtyny." />
-          </picture>
-          <div class="stage__bottles">
-            <button class="bottle" type="button" style="--x:24.62" data-bottle="0" aria-label="Nº1 Barber. Zobacz flakon w 3D">
-              <span class="bottle__shadow" aria-hidden="true"></span>
-              <span class="bottle__lift" aria-hidden="true">
-                <span class="bottle__sway">
-                <picture>
-                  <source type="image/avif" srcset="img/n1_barber-200.avif 200w, img/n1_barber-300.avif 300w, img/n1_barber-450.avif 450w, img/n1_barber-600.avif 600w" sizes="(max-width: 599.98px) 32vw, (max-width: 819.98px) 20vw, min(9vw, 150px)" />
-                  <img src="img/n1_barber-300.webp" srcset="img/n1_barber-200.webp 200w, img/n1_barber-300.webp 300w, img/n1_barber-450.webp 450w, img/n1_barber-600.webp 600w" sizes="(max-width: 599.98px) 32vw, (max-width: 819.98px) 20vw, min(9vw, 150px)" width="494" height="913" alt="" loading="lazy" decoding="async" draggable="false" />
-                </picture>
-                </span>
-              </span>
-            </button>
-            <button class="bottle" type="button" style="--x:50.08" data-bottle="1" aria-label="Nº2 Noir. Zobacz flakon w 3D">
-              <span class="bottle__shadow" aria-hidden="true"></span>
-              <span class="bottle__lift" aria-hidden="true">
-                <span class="bottle__sway">
-                <picture>
-                  <source type="image/avif" srcset="img/n2_noir-200.avif 200w, img/n2_noir-300.avif 300w, img/n2_noir-450.avif 450w, img/n2_noir-600.avif 600w" sizes="(max-width: 599.98px) 32vw, (max-width: 819.98px) 20vw, min(9vw, 150px)" />
-                  <img src="img/n2_noir-300.webp" srcset="img/n2_noir-200.webp 200w, img/n2_noir-300.webp 300w, img/n2_noir-450.webp 450w, img/n2_noir-600.webp 600w" sizes="(max-width: 599.98px) 32vw, (max-width: 819.98px) 20vw, min(9vw, 150px)" width="494" height="913" alt="" loading="lazy" decoding="async" draggable="false" />
-                </picture>
-                </span>
-              </span>
-            </button>
-            <button class="bottle" type="button" style="--x:75.22" data-bottle="2" aria-label="Nº3 Warta. Zobacz flakon w 3D">
-              <span class="bottle__shadow" aria-hidden="true"></span>
-              <span class="bottle__lift" aria-hidden="true">
-                <span class="bottle__sway">
-                <picture>
-                  <source type="image/avif" srcset="img/n3_warta-200.avif 200w, img/n3_warta-300.avif 300w, img/n3_warta-450.avif 450w, img/n3_warta-600.avif 600w" sizes="(max-width: 599.98px) 32vw, (max-width: 819.98px) 20vw, min(9vw, 150px)" />
-                  <img src="img/n3_warta-300.webp" srcset="img/n3_warta-200.webp 200w, img/n3_warta-300.webp 300w, img/n3_warta-450.webp 450w, img/n3_warta-600.webp 600w" sizes="(max-width: 599.98px) 32vw, (max-width: 819.98px) 20vw, min(9vw, 150px)" width="494" height="913" alt="" loading="lazy" decoding="async" draggable="false" />
-                </picture>
-                </span>
-              </span>
-            </button>
-          </div>
-          <div class="stage__spot" aria-hidden="true" data-spot>
-            <div class="spot__dark"></div>
-            <div class="spot__plug"></div>
-            <div class="spot__beam"><div class="spot__cone"></div><canvas class="spot__dust" data-dust></canvas></div>
-            <div class="spot__glow"></div>
-          </div>
-          <div class="stage__captions" aria-hidden="true"><span class="stage__caption" style="--x:24.62" data-caption="0">Nº1 <span>Barber</span></span><span class="stage__caption" style="--x:50.08" data-caption="1">Nº2 <span>Noir</span></span><span class="stage__caption" style="--x:75.22" data-caption="2">Nº3 <span>Warta</span></span></div>
-          <span class="stage__snap" style="--x:24.62"></span><span class="stage__snap" style="--x:50.08"></span><span class="stage__snap" style="--x:75.22"></span>
-        </div>
-      </div>
-
-      <div class="perf__controls" data-perf-controls>
-        <div class="perf__switch" role="group" aria-label="Wybierz zapach">
-          <button type="button" data-pick="0" aria-pressed="false">Nº1</button>
-          <button type="button" data-pick="1" aria-pressed="true">Nº2</button>
-          <button type="button" data-pick="2" aria-pressed="false">Nº3</button>
-        </div>
-        <button type="button" class="btn btn--ghost btn--sm" data-perf-open>Zobacz w 3D</button>
-      </div>
-      <p class="perf__hint"><span class="perf__hint--fine">Najedź na flakon, aby go oświetlić. Kliknij, aby obejrzeć go w 3D.</span><span class="perf__hint--coarse">Przesuń scenę, aby wybrać zapach. Dotknij flakonu jeszcze raz, aby obejrzeć go w 3D.</span></p>
+      <!-- scena z trzema flakonami: krok 6 etapu 1 -->
+      <p class="teaser__more" data-reveal><a class="btn btn--ghost" href="perfumy/">Zobacz kolekcję</a></p>
     </section>
 
     <!-- 4.4 USŁUGI -->
     <section class="services" id="uslugi" aria-labelledby="services-title" data-loop>
-      <div class="services__inner" data-reveal-group>
+      <div class="services__inner">
         <header class="section-head">
           <h2 class="h2" id="services-title" data-reveal>Usługi</h2>
           <p class="eyebrow services__sub" data-reveal style="--d:100ms">Ceny 75–220 zł <span aria-hidden="true">·</span> Rezerwacja przez Booksy</p>
@@ -220,7 +156,7 @@
     <!-- 4.5 OPINIE -->
     <section class="reviews" id="opinie" aria-labelledby="reviews-title" data-loop>
       <div class="reviews__inner">
-        <header class="section-head" data-reveal-group>
+        <header class="section-head">
           <h2 class="h2" id="reviews-title" data-reveal>Casanova w opiniach</h2>
           <p class="eyebrow reviews__sub" data-reveal style="--d:100ms"><span class="reviews__star"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span> 5,0 <span aria-hidden="true">·</span> Ok. 8&nbsp;000 opinii na Booksy</p>
         </header>
@@ -304,7 +240,7 @@
         <h2 class="footer__h" id="f-strona">Strona</h2>
         <ul>
           <li><a href="#doswiadczenie">Doświadczenie</a></li>
-          <li><a href="#perfumy">Perfumy</a></li>
+          <li><a href="perfumy/">Perfumy</a></li>
           <li><a href="#uslugi">Usługi</a></li>
           <li><a href="#opinie">Opinie</a></li>
           <li><a href="#barberzy">Barberzy</a></li>
