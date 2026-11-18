@@ -34,6 +34,9 @@ const fallback = (g) => {
 };
 document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { if (!app) fallback(Number(b.dataset.pick)); }));
 document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { if (!app) fallback(Number(b.dataset.go)); }));
+// przełącznik zapachów widoczny po zjechaniu z wstępu także bez 3D (sterowanie przejmuje scena, jeśli się wczyta)
+const pnav = document.querySelector('[data-pnav]');
+window.addEventListener('scroll', () => { if (!app) pnav?.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.5); }, { passive: true });
 
 // Scena 3D: ładowana leniwie, dopiero po wczytaniu strony (Three.js nie blokuje pierwszego ekranu)
 if (!reducedMotion()) {
