@@ -10,6 +10,7 @@ Referencje: `source/salon/salon_nova_park_1.jpg`, `source/salon/salon_nova_park_
 | 3 | `hero_B_4k.png` (5504×3072) | Nano Banana 2.1, 4K 16:9, edycja kadru A (usunięcie fotela) | 3 | 12 |
 | 4 | `scena_proba_c923d702.png`, `scena_proba_68174022.png` | Nano Banana 2.1, 1K 16:9, 2 warianty, ref. przód i 3/4 trzech flakonów | 3 | 15 |
 | 5 | `scena_4k.png` (5504×3072) | Nano Banana 2.1, 4K 16:9, edycja wariantu c923d702 + przody flakonów | 3 | 18 |
+| 6 | `n1_klatka_2k.png` (2752×1536) | Nano Banana 2.1, 2K 16:9, edycja sceny + przód i etykieta Nº1 | 2 | 20 |
 
 ## 1. Hero, próba kompozycji (16:9, 1K, 4 warianty)
 
@@ -42,3 +43,7 @@ Wybrany wariant: `c923d702` (wierne etykiety, duże flakony).
 ## 5. Scena perfum, wersja finalna (4K)
 
 > Recreate the first reference image exactly, at maximum detail and sharpness: identical composition, camera, framing, lighting, the three perfume bottles on black marble cube pedestals with brushed brass top edges, dark studio backdrop with overhead spotlights. The three bottles must match the other reference images exactly (glass shape, thick glass base, chrome collar, matte black square cap, red cord knot, cream label). Labels must read cleanly and sharply: left CASANOVA / No1 / BARBER / EAU DE PARFUM · 100 ML, centre CASANOVA / No2 / NOIR / EAU DE PARFUM · 100 ML, right CASANOVA / No3 / WARTA / EAU DE PARFUM · 100 ML. Liquid colours: amber cognac, smoky near-black with violet glints, pale olive. Photorealistic luxury perfume commercial photography, rich blacks, fine marble veining, crisp glass reflections, no people, no extra text, no watermark.
+
+## 6. Nº1, pierwsza i ostatnia klatka filmu (2K)
+
+> Same luxury perfume studio scene as the first reference image, but the camera has moved in close to the left bottle CASANOVA No1 BARBER standing on its black marble pedestal with brushed brass top edge. The bottle is centered horizontally, upright, front label facing the camera, occupying about 60 percent of the frame height; the top of the pedestal and its brass edge are visible at the bottom of the frame; the other bottles are out of frame. The bottle must be identical to the second reference image (amber cognac liquid, thick clear glass base, chrome collar, matte black square cap, red cord tied in a knot) and the label identical to the third reference image: CASANOVA, No1, BARBER, EAU DE PARFUM · 100 ML, crisp and legible. Same lighting: soft overhead spotlight, warm glow through the liquid, subtle rim light, dark charcoal backdrop fading to black, generous dark negative space on both sides. Photorealistic luxury perfume commercial, no people, no extra text, no watermark.
