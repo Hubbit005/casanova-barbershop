@@ -8,6 +8,7 @@ Referencje: `source/salon/salon_nova_park_1.jpg`, `source/salon/salon_nova_park_
 | 1 | `hero_proba_27c6512a.png`, `hero_proba_2fcaf33b.png`, `hero_proba_87e79de4.png`, `hero_proba_8f192d3f.png` | Nano Banana 2.1, 1K 16:9, 4 warianty, ref. 2 zdjęcia salonu | 6 | 6 |
 | 2 | `hero_A_4k.png` (5504×3072) | Nano Banana 2.1, 4K 16:9, edycja wariantu 27c6512a | 3 | 9 |
 | 3 | `hero_B_4k.png` (5504×3072) | Nano Banana 2.1, 4K 16:9, edycja kadru A (usunięcie fotela) | 3 | 12 |
+| 4 | `scena_proba_c923d702.png`, `scena_proba_68174022.png` | Nano Banana 2.1, 1K 16:9, 2 warianty, ref. przód i 3/4 trzech flakonów | 3 | 15 |
 
 ## 1. Hero, próba kompozycji (16:9, 1K, 4 warianty)
 
@@ -28,3 +29,11 @@ Uwaga: model lekko oddalił kadr (B nie pokrywa się z A piksel w piksel). Nie p
 ## Pliki pochodne (bez kosztu)
 
 - `hero_wide_fotel.png`: fotel wycięty z kadru A (OpenCV GrabCut z ręcznymi wskazówkami), `scripts/hero_layers.py`.
+
+## 4. Scena perfum, próba (1K, 2 warianty)
+
+Referencje: `source/perfumy/ujecia/` (przód i 3/4 Nº1, Nº2, Nº3).
+
+> Luxury perfume advertisement photograph. Three perfume bottles standing side by side like monuments, each on its own tall rectangular pedestal of polished black marble with fine white veining and a thin brushed brass edge around the top. The bottles must be exactly the bottles from the reference images, identical in shape, cap, red cord and label text: left the amber cognac-coloured bottle labeled CASANOVA No1 BARBER, centre the smoky near-black purple bottle labeled CASANOVA No2 NOIR, right the pale olive bottle labeled CASANOVA No3 WARTA. Each bottle stands upright, front label facing the camera. Minimalist dark studio: deep charcoal matte backdrop fading to black, soft overhead spotlight above each bottle creating a gentle pool of light on the pedestal top and a glow through the liquid, subtle rim light, faint haze in the light beams, dark glossy floor with soft reflections. Symmetrical frontal composition, eye level slightly below the bottles, generous empty dark space above. Photorealistic, high-end commercial product photography, rich blacks, no people, no extra text, no watermark.
+
+Wybrany wariant: `c923d702` (wierne etykiety, duże flakony).
