@@ -36,37 +36,54 @@
     </div>
   </header>
 
-  <!-- Scena 3D (Three.js, ładowana leniwie). Do czasu wczytania i przy ograniczonym ruchu: statyczny kadr. -->
-  <div class="pstage" aria-hidden="true" data-pstage>
-    <canvas class="pstage__canvas" data-pcanvas></canvas>
-    <div class="pstage__shade"></div>
-  </div>
-  <!-- opisy detali flakonu przyczepione do punktów modelu 3D (powielają listę z sekcji „Flakon”) -->
-  <div class="callouts" aria-hidden="true" data-callouts>
-    <span class="callout" data-callout="cap">Matowa czarna zakrętka</span>
-    <span class="callout" data-callout="cord">Czerwony jedwabny sznurek</span>
-    <span class="callout" data-callout="label">Kremowa etykieta</span>
-    <span class="callout" data-callout="base">Szkło z grubym dnem</span>
-  </div>
-
   <main id="tresc">
+    <!-- WSTĘP: trzy flakony na postumentach (scena z Higgsfield, source/higgsfield/scena_4k.png) -->
     <section class="pintro" aria-labelledby="pintro-title" data-nav-solid-after data-intro>
+      <div class="pscene" data-pscene>
+        <div class="pscene__stage" data-pscene-stage>
+          <picture class="pscene__img">
+            <source type="image/avif" srcset="../img/scena-perf-960.avif 960w, ../img/scena-perf-1440.avif 1440w, ../img/scena-perf-1920.avif 1920w, ../img/scena-perf-2752.avif 2752w" sizes="(min-aspect-ratio: 43/24) 100vw, 179svh" />
+            <source type="image/webp" srcset="../img/scena-perf-960.webp 960w, ../img/scena-perf-1440.webp 1440w, ../img/scena-perf-1920.webp 1920w, ../img/scena-perf-2752.webp 2752w" sizes="(min-aspect-ratio: 43/24) 100vw, 179svh" />
+            <img src="../img/scena-perf-1920.jpg" srcset="../img/scena-perf-960.jpg 960w, ../img/scena-perf-1440.jpg 1440w, ../img/scena-perf-1920.jpg 1920w, ../img/scena-perf-2752.jpg 2752w" sizes="(min-aspect-ratio: 43/24) 100vw, 179svh" width="5504" height="3072" fetchpriority="high" decoding="async" draggable="false"
+                 alt="Trzy flakony Kolekcji Nº na postumentach z czarnego marmuru z mosiężną krawędzią, oświetlone z góry: Nº1 Barber, Nº2 Noir, Nº3 Warta." />
+          </picture>
+          <div class="pscene__dim" aria-hidden="true" data-pscene-dim></div>
+          <div class="picker" role="group" aria-labelledby="picker-hint" data-picker>
+          <button class="pick" type="button" data-pick="0" style="--x:21.6">
+            <span class="pick__glow" aria-hidden="true"></span>
+            <span class="pick__label"><span class="pick__no">Nº1</span> <span class="pick__name">Barber</span></span>
+          </button>
+          <button class="pick" type="button" data-pick="1" style="--x:50">
+            <span class="pick__glow" aria-hidden="true"></span>
+            <span class="pick__label"><span class="pick__no">Nº2</span> <span class="pick__name">Noir</span></span>
+          </button>
+          <button class="pick" type="button" data-pick="2" style="--x:78.4">
+            <span class="pick__glow" aria-hidden="true"></span>
+            <span class="pick__label"><span class="pick__no">Nº3</span> <span class="pick__name">Warta</span></span>
+          </button>
+          </div>
+        </div>
+      </div>
       <div class="pintro__text">
         <span class="badge">Nowość</span>
         <h1 class="pintro__title" id="pintro-title">Kolekcja Nº</h1>
         <p class="pintro__lead">Trzy zapachy z salonu Casanova. Każdy z innej pory dnia.</p>
       </div>
-      <div class="picker" role="group" aria-labelledby="picker-hint" data-picker>
-        <p class="eyebrow picker__hint" id="picker-hint">Wybierz zapach</p>
-        <button class="pick" type="button" data-pick="0"><span class="pick__no">Nº1</span> <span class="pick__name">Barber</span></button>
-        <button class="pick" type="button" data-pick="1"><span class="pick__no">Nº2</span> <span class="pick__name">Noir</span></button>
-        <button class="pick" type="button" data-pick="2"><span class="pick__no">Nº3</span> <span class="pick__name">Warta</span></button>
-      </div>
-      <span class="pintro__scroll" aria-hidden="true"></span>
+      <p class="eyebrow pintro__hint" id="picker-hint">Wybierz zapach</p>
     </section>
 
     <!-- ROZDZIAŁ Nº1 BARBER. [Z] Nuty, opis i historia: propozycja do potwierdzenia przez salon. -->
     <article class="chapter" id="n1-barber" data-chapter="0" aria-labelledby="ch1-title">
+      <div class="cstage" aria-hidden="true">
+        <div class="cstage__media" data-cstage="n1">
+          <picture class="cstage__poster">
+            <source type="image/avif" srcset="../media/n1/poster-720.avif 720w, ../media/n1/poster-1280.avif 1280w, ../media/n1/poster-1920.avif 1920w" sizes="(max-aspect-ratio: 85/100) 100vw, max(100vw, 178svh)" />
+            <img src="../media/n1/poster-1280.webp" srcset="../media/n1/poster-720.webp 720w, ../media/n1/poster-1280.webp 1280w, ../media/n1/poster-1920.webp 1920w" sizes="(max-aspect-ratio: 85/100) 100vw, max(100vw, 178svh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" draggable="false" />
+          </picture>
+          <canvas class="cstage__canvas" data-frames="n1"></canvas>
+        </div>
+      </div>
+      <div class="chapter__panels">
       <section class="panel panel--title" data-panel="title">
         <div class="panel__box">
           <p class="panel__no" aria-hidden="true">Nº1</p>
@@ -122,9 +139,20 @@
           <a class="btn btn--red" href="#zapis" data-signup="n1">Zapisz się na premierę</a>
         </div>
       </section>
+      </div>
     </article>
     <!-- ROZDZIAŁ Nº2 NOIR. [Z] Nuty, opis i historia: propozycja do potwierdzenia przez salon. -->
     <article class="chapter" id="n2-noir" data-chapter="1" aria-labelledby="ch2-title">
+      <div class="cstage" aria-hidden="true">
+        <div class="cstage__media" data-cstage="n2">
+          <picture class="cstage__poster">
+            <source type="image/avif" srcset="../media/n2/poster-720.avif 720w, ../media/n2/poster-1280.avif 1280w, ../media/n2/poster-1920.avif 1920w" sizes="(max-aspect-ratio: 85/100) 100vw, max(100vw, 178svh)" />
+            <img src="../media/n2/poster-1280.webp" srcset="../media/n2/poster-720.webp 720w, ../media/n2/poster-1280.webp 1280w, ../media/n2/poster-1920.webp 1920w" sizes="(max-aspect-ratio: 85/100) 100vw, max(100vw, 178svh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" draggable="false" />
+          </picture>
+          <canvas class="cstage__canvas" data-frames="n2"></canvas>
+        </div>
+      </div>
+      <div class="chapter__panels">
       <section class="panel panel--title" data-panel="title">
         <div class="panel__box">
           <p class="panel__no" aria-hidden="true">Nº2</p>
@@ -180,9 +208,20 @@
           <a class="btn btn--red" href="#zapis" data-signup="n2">Zapisz się na premierę</a>
         </div>
       </section>
+      </div>
     </article>
     <!-- ROZDZIAŁ Nº3 WARTA. [Z] Nuty, opis i historia: propozycja do potwierdzenia przez salon. -->
     <article class="chapter" id="n3-warta" data-chapter="2" aria-labelledby="ch3-title">
+      <div class="cstage" aria-hidden="true">
+        <div class="cstage__media" data-cstage="n3">
+          <picture class="cstage__poster">
+            <source type="image/avif" srcset="../media/n3/poster-720.avif 720w, ../media/n3/poster-1280.avif 1280w, ../media/n3/poster-1920.avif 1920w" sizes="(max-aspect-ratio: 85/100) 100vw, max(100vw, 178svh)" />
+            <img src="../media/n3/poster-1280.webp" srcset="../media/n3/poster-720.webp 720w, ../media/n3/poster-1280.webp 1280w, ../media/n3/poster-1920.webp 1920w" sizes="(max-aspect-ratio: 85/100) 100vw, max(100vw, 178svh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" draggable="false" />
+          </picture>
+          <canvas class="cstage__canvas" data-frames="n3"></canvas>
+        </div>
+      </div>
+      <div class="chapter__panels">
       <section class="panel panel--title" data-panel="title">
         <div class="panel__box">
           <p class="panel__no" aria-hidden="true">Nº3</p>
@@ -238,6 +277,7 @@
           <a class="btn btn--red" href="#zapis" data-signup="n3">Zapisz się na premierę</a>
         </div>
       </section>
+      </div>
     </article>
 
     <!-- ZAPIS NA PREMIERĘ -->

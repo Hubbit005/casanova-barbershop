@@ -3,31 +3,25 @@
 .page-perfume main, .page-perfume .footer { position: relative; z-index: 1; }
 .todo { color: var(--beige-2); font-style: italic; }
 
-/* ----- scena 3D: stałe tło całej podstrony ----- */
-.pstage {
-  position: fixed; inset: 0; z-index: 0;
-  background:
-    radial-gradient(ellipse 55% 45% at 50% 52%, rgba(120, 86, 56, .32), rgba(7, 6, 5, 0) 70%),
-    #070605;
-}
-.pstage__canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  opacity: 0; transition: opacity 1.6s var(--ease);
-}
-.pstage.is-ready .pstage__canvas { opacity: 1; }
-.pstage__shade {
-  position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(7, 6, 5, .55) 0%, rgba(7, 6, 5, 0) 18%, rgba(7, 6, 5, 0) 78%, rgba(7, 6, 5, .5) 100%);
-}
-
-/* ----- wstęp: widok trzech flakonów ----- */
+/* ----- wstęp: scena trzech flakonów (zdjęcie z Higgsfield) ----- */
 .pintro {
-  position: relative; overflow-x: clip;
+  position: relative; overflow: hidden; isolation: isolate;
   min-height: 100vh; min-height: 100svh;
-  padding: calc(var(--nav-h) + clamp(16px, 5svh, 56px)) var(--gutter) 0;
+  padding: calc(var(--nav-h) + clamp(12px, 4svh, 48px)) var(--gutter) 0;
   text-align: center;
 }
-.pintro__text { position: relative; z-index: 2; display: grid; justify-items: center; gap: clamp(10px, 1.6svh, 16px); }
+.pscene { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.pscene__stage {
+  --r: 1.7917;
+  --w: max(100vw, 100svh * var(--r));
+  position: absolute; width: var(--w); aspect-ratio: 5504 / 3072;
+  left: calc((100vw - var(--w)) / 2);
+  top: calc((100svh - var(--w) / var(--r)) / 2);
+}
+.pscene__img, .pscene__img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pscene__img img { object-fit: cover; }
+.pscene__dim { position: absolute; inset: 0; background: #050404; opacity: 0; pointer-events: none; }
+.pintro__text { position: relative; z-index: 2; display: grid; justify-items: center; gap: clamp(8px, 1.4svh, 14px); }
 .badge {
   display: inline-block; padding: 7px 14px 6px;
   border: 1px solid rgba(229, 66, 60, .7); color: var(--red-text-dark);
@@ -35,50 +29,40 @@
 }
 .pintro__title {
   font-family: var(--serif); font-weight: 500; line-height: 1;
-  font-size: clamp(3rem, 1.6rem + 5vw, 6.2rem); letter-spacing: .01em;
+  font-size: clamp(2.8rem, 1.4rem + 4.6vw, 5.6rem); letter-spacing: .01em;
 }
 .pintro__lead { color: var(--beige-2); max-width: 38ch; }
-.pintro__scroll {
-  position: absolute; left: 50%; bottom: 0; z-index: 2;
-  width: 1px; height: max(5svh, 28px);
-  background: linear-gradient(rgba(247, 245, 241, 0), rgba(247, 245, 241, .5));
-}
-
-/* wybór flakonu: bez 3D przyciski w rzędzie; z 3D przezroczyste pola nad flakonami (pozycja z JS) */
-.picker {
-  position: absolute; left: 0; right: 0; bottom: clamp(48px, 10svh, 110px); z-index: 2;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 var(--gutter);
-}
-.picker__hint { flex-basis: 100%; color: var(--beige-2); margin-bottom: 8px; }
-.pick {
-  display: inline-flex; align-items: baseline; gap: .5em;
-  min-height: 48px; padding: 0 22px;
-  border: 1px solid rgba(247, 245, 241, .35);
-  font-size: .74rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
-  transition: border-color .3s var(--ease), background-color .3s var(--ease);
-}
-.pick:hover { border-color: var(--white); background: rgba(247, 245, 241, .06); }
-.pick__no { color: var(--red-text-dark); }
-
-.picker.is-3d { position: absolute; inset: 0; bottom: auto; height: 100%; display: block; padding: 0; pointer-events: none; }
-.picker.is-3d .picker__hint {
-  position: absolute; left: 0; right: 0; bottom: clamp(36px, 7svh, 80px); margin: 0;
-  animation: hint-pulse 3.2s ease-in-out infinite;
+.pintro__hint {
+  position: absolute; left: 0; right: 0; bottom: clamp(20px, 4svh, 44px); z-index: 2;
+  color: var(--beige-2); animation: hint-pulse 3.2s ease-in-out infinite;
 }
 @keyframes hint-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-.picker.is-3d .pick {
-  position: absolute; left: 0; top: 0;
-  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px;
-  padding: 0 0 6px; border: 0; background: none; pointer-events: auto;
-  font-size: .68rem; letter-spacing: .26em;
-  transition: opacity .4s var(--ease);
-  will-change: transform;
+
+/* przyciski na flakonach: pole flakonu z postumentem, światło przy najechaniu, podpis na postumencie */
+.picker { position: absolute; inset: 0; }
+.pick {
+  position: absolute; top: 20%; height: 74%;
+  left: calc(var(--x) * 1% - 9.5%); width: 19%;
+  border-radius: 2px;
 }
-.picker.is-3d .pick:hover, .picker.is-3d .pick:focus-visible { background: none; }
-.picker.is-3d .pick__name { color: rgba(247, 245, 241, .62); transition: color .3s var(--ease); }
-.picker.is-3d .pick:hover .pick__name, .picker.is-3d .pick:focus-visible .pick__name { color: #fff; }
-.picker.is-3d .pick:focus-visible { outline: 1px solid rgba(255, 255, 255, .7); outline-offset: 6px; }
-.picker.is-hidden .pick, .picker.is-hidden .picker__hint { opacity: 0; visibility: hidden; }
+.pick__glow {
+  position: absolute; left: 50%; top: 2%; width: 150%; height: 70%; transform: translateX(-50%);
+  background: radial-gradient(ellipse 45% 55% at 50% 45%, rgba(255, 214, 160, .26), rgba(255, 214, 160, 0) 70%);
+  mix-blend-mode: screen; opacity: 0; transition: opacity .5s var(--ease);
+  pointer-events: none;
+}
+.pick__label {
+  position: absolute; left: 0; right: 0; top: 56%;
+  font-size: clamp(.58rem, .5rem + .25vw, .72rem); font-weight: 500; letter-spacing: .26em; text-transform: uppercase;
+  color: rgba(247, 245, 241, .66); transition: color .3s var(--ease);
+}
+.pick__no { color: var(--red-text-dark); }
+.pick:hover .pick__glow, .pick:focus-visible .pick__glow { opacity: 1; }
+.pick:hover .pick__label, .pick:focus-visible .pick__label { color: #fff; }
+.pick:focus-visible { outline: 1px solid rgba(255, 255, 255, .7); outline-offset: -6px; }
+
+/* szybkie przejście między zapachami */
+.pfade { position: fixed; inset: 0; z-index: 90; background: #050404; opacity: 0; pointer-events: none; }
 
 /* ----- rozdziały zapachów: panele tekstu, flakon po drugiej stronie ekranu ----- */
 .chapter { position: relative; overflow-x: clip; }
@@ -140,23 +124,18 @@
 .facts dd { margin: 0; font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; }
 .facts dd small { display: block; font-family: var(--sans); font-size: .78rem; font-style: normal; margin-top: 4px; color: var(--beige-2); }
 
-/* ----- opisy detali przy modelu 3D ----- */
-.callouts { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-.callout {
-  position: absolute; left: 0; top: 0;
-  padding-left: 74px;
-  font-size: .66rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap;
-  color: var(--white); text-shadow: 0 1px 10px rgba(0, 0, 0, .8);
-  opacity: 0; will-change: transform, opacity;
+/* ----- scena rozdziału: film flakonu przyklejony do ekranu, panele tekstu przewijają się nad nim ----- */
+.cstage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; z-index: 0; background: #070605; }
+.cstage__media { position: absolute; inset: 0; }
+.cstage__poster img, .cstage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cstage__poster img { object-fit: cover; will-change: transform; }
+.cstage__canvas { opacity: 0; transition: opacity .6s var(--ease); }
+.cstage__canvas.is-ready { opacity: 1; }
+.cstage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(7, 6, 5, .5) 0%, rgba(7, 6, 5, 0) 16%, rgba(7, 6, 5, 0) 80%, rgba(7, 6, 5, .6) 100%);
 }
-.callout::before {
-  content: ''; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
-  border-radius: 50%; background: var(--white); box-shadow: 0 0 0 4px rgba(247, 245, 241, .18);
-}
-.callout::after { content: ''; position: absolute; left: 10px; top: 50%; width: 56px; height: 1px; background: rgba(247, 245, 241, .6); }
-.callout.is-left { padding-left: 0; padding-right: 74px; }
-.callout.is-left::before { left: auto; right: -4px; }
-.callout.is-left::after { left: auto; right: 10px; }
+.chapter__panels { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
 
 /* ----- przełącznik zapachów ----- */
 .pnav {
@@ -223,6 +202,11 @@
 
 /* ----- telefon i mały tablet: flakon w górnej części ekranu, tekst na dole ----- */
 @media (max-aspect-ratio: 85/100) {
+  /* telefon: cała trójka flakonów w kadrze (scena szersza niż ekran, środek kadru) */
+  .pscene__stage { --w: 150vw; top: auto; bottom: 9svh; }
+  .pick__label { letter-spacing: .14em; }
+  /* film w górnej części ekranu, tekst na dole */
+  .cstage__media { bottom: auto; top: calc(var(--nav-h) + 1svh); height: 60svh; }
   .panel { align-items: flex-end; padding-bottom: 12svh; min-height: 120svh; }
   .panel--story { justify-content: flex-start; }
   .panel__box { max-width: none; width: 100%; }
@@ -236,5 +220,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pnav { transform: translate3d(-50%, 0, 0); opacity: 1; }
-  .picker.is-3d .picker__hint { animation: none; }
+  .pintro__hint { animation: none; }
 }
