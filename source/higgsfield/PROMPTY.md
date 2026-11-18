@@ -13,6 +13,10 @@ Referencje: `source/salon/salon_nova_park_1.jpg`, `source/salon/salon_nova_park_
 | 6 | `n1_klatka_2k.png` (2752×1536) | Nano Banana 2.1, 2K 16:9, edycja sceny + przód i etykieta Nº1 | 2 | 20 |
 | 7 | `n1_film_proba_480p.mp4` (864×496, 6 s) | Seedance 2.0 fast, 480p, start=end=klatka Nº1, 5 ujęć Nº1 jako referencje | 6 | 26 |
 | 8 | `n1_film.mp4` (720p, 8 s) | Seedance 2.0 std, 720p, start=end=klatka Nº1, 5 ujęć Nº1 jako referencje | 36 | 62 |
+| 9 | `h1_zawis_4k.png`, `h2_zawis_4k.png`, `h3_zawis_4k.png` | Nano Banana 2.1, 4K, klatki zawisu (H1 powtórzone 2× z powodu złego układu) | 18 | — |
+| 10 | `lot/a1.mp4`, `lot/a2.mp4`, `lot/a3.mp4` | Kling 3.0 4K, 5 s, start = scena, koniec = zawis (A3 powtórzone: zbyt gwałtowny tor) | 120 | — |
+| 11 | `lot/b1.mp4`, `lot/b2.mp4`, `lot/b3.mp4` | Seedance 2.0 std 1080p, 8 s, start = koniec = zawis, ref. tył, boki, 3/4, etykieta (B2 powtórzone: płyn zmieniał kolor) | 384 | — |
+| 12 | (nieużyte) próba B2 w Kling 3.0 4K, 8 s | porównanie modeli | ok. 45 | — |
 
 ## 1. Hero, próba kompozycji (16:9, 1K, 4 warianty)
 
@@ -62,3 +66,26 @@ Ocena: pełny obrót 360°, kształt i etykieta wierne; kadr szerszy niż klatka
 
 Wejścia jak w generacji 7. Prompt jak w generacji 7, z dodanym zdaniem: „The liquid stays a rich, deep amber cognac colour in every frame.”
 Na stronie: klatki WebP odtwarzane przewijaniem (`scripts/perfume_media.py`).
+
+## 9–12. Lot perfum (scroll-craft, worldflight)
+
+Przebieg: scena (3 flakony) → a1 uniesienie Nº1 → b1 obrót 360° → r1 powrót (odwrócone a1) → a2 → b2 → r2 → a3 → b3 → r3 → scena z formularzem.
+Spoiny: wspólne klatki start/koniec (scena_4k, h1–h3) + przenikanie silnika. Zmierzona średnia różnica klatek na spoinach: 0,6–6,7 / 255.
+
+Klatki zawisu (Nano Banana 2.1, 4K, ref. scena_4k + przód, 3/4 i etykieta danego flakonu):
+
+> Same dark luxury perfume studio as the first reference image. The CASANOVA NoN NAME bottle has risen off its black marble pedestal and now levitates in mid-air close to the camera, centered in the frame and large (about 68 percent of the frame height), seen at a three-quarter angle (turned about 25 degrees so the front label and the right side of the glass are both visible) and gently tilted about 8 degrees, as if floating weightlessly in dark space. Far behind it, low in the frame and softly out of focus, the black marble pedestals with brass edges and the two other bottles. [opis flakonu i etykiety] Photorealistic luxury perfume commercial, no people, no extra text, no watermark.
+
+Dla Nº1 wersja z wyraźnym układem (lewy postument pusty, Nº2 na środku, Nº3 po prawej).
+
+Odcinki a (Kling 3.0 4K, start = scena_4k, koniec = zawis):
+
+> Luxury perfume commercial, one continuous shot. Three perfume bottles stand on black marble pedestals with brass edges in a dark studio. The [left/centre/right] bottle, CASANOVA NoN NAME, slowly lifts off its pedestal, rises and glides forward toward the camera, turning to a three-quarter angle and tilting slightly, until it levitates large and close in front of the camera exactly as in the final frame. The other two bottles stay on their pedestals and fall softly out of focus. The camera pushes in gently. Weightless, smooth, elegant motion with a soft ease-out; the bottle shape, cap, red cord and label stay identical throughout. No cuts, no people, no added text.
+
+(A3, wersja 2: „gently lifts a little above its pedestal and then glides slowly and steadily forward toward the camera along a smooth, straight, low path, never rising high and never leaving the frame … no bounce, no sudden moves”.)
+
+Odcinki b (Seedance 2.0 std 1080p, 8 s, start = koniec = zawis):
+
+> Luxury perfume commercial. The CASANOVA NoN NAME bottle levitates weightlessly in dark space in front of the camera and slowly rotates a full 360 degrees around its own vertical axis at a perfectly constant speed, keeping its slight tilt and its position, with a very gentle floating bob; it ends exactly in the starting pose. [kolor płynu stały w każdej klatce, tylko wąskie odblaski] The bottle shape, thick clear glass base, chrome collar, matte black square cap, red cord knot and the label text stay identical to the reference images. The out-of-focus pedestals behind stay still, camera locked. Smooth, cinematic, no cuts, no people, no added text.
+
+Odrzucone (poza repozytorium): H1 v1 i v2a (zły układ scenerii), A3 v1 (flakon wylatywał z kadru), B2 v1 (płyn zmieniał kolor na lawendowy).
