@@ -1,141 +1,95 @@
-/* ===== Podstrona perfum ===== */
-.page-perfume { background: #070605; }
-.page-perfume main, .page-perfume .footer { position: relative; z-index: 1; }
+/* ===== Podstrona perfum: jeden przypięty film (scroll-craft, worldflight) ===== */
+.page-perfume {
+  /* tokeny silnika scroll-craft w barwach marki */
+  --sc-canvas: #070605; --sc-surface: #121010;
+  --sc-ink: #F7F5F1; --sc-ink-soft: #C8C2B8;
+  --sc-accent: #C8231F; --sc-accent-ink: #fff;
+  --sc-font-display: var(--serif); --sc-font-text: var(--sans);
+  background: #070605;
+}
+.page-perfume .footer { position: relative; z-index: 30; }
 .todo { color: var(--beige-2); font-style: italic; }
-
-/* ----- wstęp: scena trzech flakonów (zdjęcie z Higgsfield) ----- */
-.pintro {
-  position: relative; overflow: hidden; isolation: isolate;
-  min-height: 100vh; min-height: 100svh;
-  padding: calc(var(--nav-h) + clamp(12px, 4svh, 48px)) var(--gutter) 0;
-  text-align: center;
-}
-.pscene { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.pscene__stage {
-  --r: 1.7917;
-  --w: max(100vw, 100svh * var(--r));
-  position: absolute; width: var(--w); aspect-ratio: 5504 / 3072;
-  left: calc((100vw - var(--w)) / 2);
-  top: calc((100svh - var(--w) / var(--r)) / 2);
-}
-.pscene__img, .pscene__img img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pscene__img img { object-fit: cover; }
-.pscene__dim { position: absolute; inset: 0; background: #050404; opacity: 0; pointer-events: none; }
-.pintro__text { position: relative; z-index: 2; display: grid; justify-items: center; gap: clamp(8px, 1.4svh, 14px); }
 .badge {
   display: inline-block; padding: 7px 14px 6px;
   border: 1px solid rgba(229, 66, 60, .7); color: var(--red-text-dark);
   font-size: .66rem; font-weight: 500; letter-spacing: .3em; margin-right: -.3em; text-transform: uppercase;
 }
-.pintro__title {
-  font-family: var(--serif); font-weight: 500; line-height: 1;
-  font-size: clamp(2.8rem, 1.4rem + 4.6vw, 5.6rem); letter-spacing: .01em;
-}
-.pintro__lead { color: var(--beige-2); max-width: 38ch; }
-.pintro__hint {
-  position: absolute; left: 0; right: 0; bottom: clamp(20px, 4svh, 44px); z-index: 2;
-  color: var(--beige-2); animation: hint-pulse 3.2s ease-in-out infinite;
-}
-@keyframes hint-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
-/* przyciski na flakonach: pole flakonu z postumentem, światło przy najechaniu, podpis na postumencie */
-.picker { position: absolute; inset: 0; }
-.pick {
-  position: absolute; top: 20%; height: 74%;
-  left: calc(var(--x) * 1% - 9.5%); width: 19%;
-  border-radius: 2px;
+/* nieruchome kadry (otwarcie, formularz): bez najazdu plakatu, żeby spoina z filmem była czysta */
+.pflight__still .sc-world__poster { transform: none !important; }
+
+/* ----- teksty nad filmem ----- */
+.fcopy {
+  position: absolute; top: 50%; translate: 0 -50%;
+  width: min(420px, 34vw);
+  text-shadow: 0 1px 16px rgba(0, 0, 0, .6);
 }
-.pick__glow {
-  position: absolute; left: 50%; top: 2%; width: 150%; height: 70%; transform: translateX(-50%);
-  background: radial-gradient(ellipse 45% 55% at 50% 45%, rgba(255, 214, 160, .26), rgba(255, 214, 160, 0) 70%);
-  mix-blend-mode: screen; opacity: 0; transition: opacity .5s var(--ease);
-  pointer-events: none;
+.fcopy::before {
+  content: ''; position: absolute; inset: -22% -34%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(7, 6, 5, .74), rgba(7, 6, 5, 0));
 }
-.pick__label {
-  position: absolute; left: 0; right: 0; top: 56%;
+.fcopy--right { right: max(var(--gutter), 6vw); }
+.fcopy--left { left: max(var(--gutter), 6vw); }
+.fcopy--hero {
+  top: calc(var(--nav-h) + 3svh); translate: none; left: 0; right: 0; width: auto;
+  display: grid; justify-items: center; gap: 12px; text-align: center; padding: 0 var(--gutter);
+}
+.fcopy--hero::before { inset: -20% 10%; }
+.fcopy__title { font-family: var(--serif); font-weight: 500; line-height: 1; font-size: clamp(2.8rem, 1.4rem + 4.6vw, 5.6rem); }
+.fcopy__title:focus, .fcopy__name:focus { outline: none; }
+.fcopy__lead { color: var(--beige-2); max-width: 38ch; }
+.fcopy__hint { color: var(--beige-2); margin-top: 6px; }
+.fcopy__no { font-size: .78rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--red-text-dark); margin-bottom: 6px; }
+.fcopy__name { font-family: var(--serif); font-weight: 500; line-height: .95; font-size: clamp(3.4rem, 1.8rem + 5vw, 7rem); }
+.fcopy__tag { margin-top: 16px; color: var(--beige-2); font-size: 1.05rem; }
+.fcopy__h { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1; margin-bottom: 22px; }
+.fcopy__text { color: rgba(247, 245, 241, .88); line-height: 1.75; }
+.fcopy__eyebrow { color: var(--beige-2); margin-bottom: 16px; }
+.fnotes { display: grid; gap: 18px; }
+.fnote dt { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; }
+.fnote__tier { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: .64rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--red-text-dark); }
+.fnote dd { margin: 4px 0 0; color: rgba(247, 245, 241, .8); font-size: .94rem; }
+.fdetails { display: grid; gap: 12px; color: rgba(247, 245, 241, .82); font-size: .94rem; }
+.fdetails li { position: relative; padding-left: 18px; }
+.fdetails li::before { content: ''; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--red); }
+.fdetails strong { color: var(--white); font-weight: 500; }
+.ffacts { display: grid; gap: 16px; margin-bottom: 30px; }
+.ffacts div { display: grid; grid-template-columns: 7.5em 1fr; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(247, 245, 241, .14); }
+.ffacts dt { font-size: .68rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--beige-2); }
+.ffacts dd { margin: 0; font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; }
+.ffacts dd small { display: block; font-family: var(--sans); font-size: .78rem; font-style: normal; margin-top: 4px; color: var(--beige-2); }
+
+/* formularz na końcu lotu, na środku kadru trzech flakonów */
+.fcopy--form { left: 50%; translate: -50% -50%; width: min(560px, calc(100vw - 2 * var(--gutter))); }
+.fcopy--form::before { inset: -14% -20%; background: radial-gradient(closest-side, rgba(7, 6, 5, .9), rgba(7, 6, 5, 0)); }
+.signup__title { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem); line-height: 1.05; }
+.signup__title:focus { outline: none; }
+.signup__lead { margin: 14px 0 26px; color: rgba(247, 245, 241, .82); }
+
+/* wybór flakonu na otwarciu: pola nad flakonami w kadrze o proporcjach filmu (jak object-fit: cover) */
+.fcover { position: absolute; inset: 0; }
+.fcover__box {
+  --w: max(100vw, 100svh * 16 / 9);
+  position: absolute; width: var(--w); aspect-ratio: 16 / 9;
+  left: calc((100vw - var(--w)) / 2); top: calc((100svh - var(--w) * 9 / 16) / 2);
+}
+.fpick { position: absolute; top: 20%; height: 72%; left: calc(var(--x) * 1% - 9.5%); width: 19%; }
+.fpick__label {
+  position: absolute; left: 0; right: 0; top: 58%;
   font-size: clamp(.58rem, .5rem + .25vw, .72rem); font-weight: 500; letter-spacing: .26em; text-transform: uppercase;
-  color: rgba(247, 245, 241, .66); transition: color .3s var(--ease);
+  color: rgba(247, 245, 241, .7); transition: color .3s var(--ease);
 }
-.pick__no { color: var(--red-text-dark); }
-.pick:hover .pick__glow, .pick:focus-visible .pick__glow { opacity: 1; }
-.pick:hover .pick__label, .pick:focus-visible .pick__label { color: #fff; }
-.pick:focus-visible { outline: 1px solid rgba(255, 255, 255, .7); outline-offset: -6px; }
+.fpick__no { color: var(--red-text-dark); }
+.fpick:hover .fpick__label, .fpick:focus-visible .fpick__label { color: #fff; }
+.fpick::after {
+  content: ''; position: absolute; left: 50%; top: 0; width: 150%; height: 62%; translate: -50% 0; pointer-events: none;
+  background: radial-gradient(ellipse 45% 55% at 50% 45%, rgba(255, 214, 160, .2), rgba(255, 214, 160, 0) 70%);
+  mix-blend-mode: screen; opacity: 0; transition: opacity .5s var(--ease);
+}
+.fpick:hover::after, .fpick:focus-visible::after { opacity: 1; }
+.fpick:focus-visible { outline: 1px solid rgba(255, 255, 255, .7); outline-offset: -6px; }
 
-/* szybkie przejście między zapachami */
 .pfade { position: fixed; inset: 0; z-index: 90; background: #050404; opacity: 0; pointer-events: none; }
-
-/* ----- rozdziały zapachów: panele tekstu, flakon po drugiej stronie ekranu ----- */
-.chapter { position: relative; overflow-x: clip; }
-.panel {
-  position: relative;
-  min-height: 110vh; min-height: 110svh;
-  display: flex; align-items: center;
-  padding: var(--nav-h) var(--gutter);
-}
-.panel__box {
-  position: relative; max-width: 440px;
-  text-shadow: 0 1px 18px rgba(0, 0, 0, .55);
-}
-/* miękkie przyciemnienie pod tekstem (bez ramki) */
-.panel__box::before {
-  content: ''; position: absolute; inset: -18% -30%; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(7, 6, 5, .72), rgba(7, 6, 5, 0));
-}
-.panel--story { justify-content: flex-end; }
-@media (min-width: 900px) {
-  .panel { padding-left: max(var(--gutter), 7vw); padding-right: max(var(--gutter), 7vw); }
-  .panel--bottle { align-items: flex-end; padding-bottom: 12svh; }
-  .panel--bottle .panel__box { max-width: 360px; }
-}
-.panel__no {
-  font-size: .78rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase;
-  color: var(--red-text-dark); margin-bottom: 6px;
-}
-.panel__name {
-  font-family: var(--serif); font-weight: 500; line-height: .95;
-  font-size: clamp(3.6rem, 2rem + 6vw, 8rem);
-}
-.panel__name:focus { outline: none; }
-.panel__tag { margin-top: 18px; color: var(--beige-2); font-size: 1.05rem; }
-.panel__h {
-  font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 1.4rem + 1.8vw, 2.8rem);
-  line-height: 1; margin-bottom: 26px;
-}
-.panel__text { color: rgba(247, 245, 241, .86); font-size: 1.02rem; line-height: 1.75; }
-.panel__eyebrow { color: var(--beige-2); margin-bottom: 18px; }
-
-.notes { display: grid; gap: 22px; }
-.note dt { font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; }
-.note__tier {
-  display: block; margin-bottom: 6px;
-  font-family: var(--sans); font-size: .66rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
-  color: var(--red-text-dark);
-}
-.note dd { margin: 6px 0 0; color: rgba(247, 245, 241, .78); font-size: .95rem; }
-
-.details { display: grid; gap: 14px; color: rgba(247, 245, 241, .8); font-size: .95rem; }
-.details li { padding-left: 18px; position: relative; }
-.details li::before { content: ''; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--red); }
-.details strong { color: var(--white); font-weight: 500; }
-
-.facts { display: grid; gap: 18px; margin-bottom: 34px; }
-.facts div { display: grid; grid-template-columns: 7.5em 1fr; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(247, 245, 241, .14); }
-.facts dt { font-size: .68rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--beige-2); }
-.facts dd { margin: 0; font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; }
-.facts dd small { display: block; font-family: var(--sans); font-size: .78rem; font-style: normal; margin-top: 4px; color: var(--beige-2); }
-
-/* ----- scena rozdziału: film flakonu przyklejony do ekranu, panele tekstu przewijają się nad nim ----- */
-.cstage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; z-index: 0; background: #070605; }
-.cstage__media { position: absolute; inset: 0; }
-.cstage__poster img, .cstage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cstage__poster img { object-fit: cover; will-change: transform; }
-.cstage__canvas { opacity: 0; transition: opacity .6s var(--ease); }
-.cstage__canvas.is-ready { opacity: 1; }
-.cstage::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(7, 6, 5, .5) 0%, rgba(7, 6, 5, 0) 16%, rgba(7, 6, 5, 0) 80%, rgba(7, 6, 5, .6) 100%);
-}
-.chapter__panels { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
 
 /* ----- przełącznik zapachów ----- */
 .pnav {
@@ -156,18 +110,7 @@
 .pnav button[aria-current] { color: #fff; background: rgba(247, 245, 241, .1); }
 .pnav button:first-child { border-right: 1px solid rgba(247, 245, 241, .12); }
 
-/* ----- zapis na premierę ----- */
-.signup {
-  position: relative;
-  min-height: 100vh; min-height: 100svh;
-  display: grid; place-items: center;
-  padding: calc(var(--nav-h) + 40px) var(--gutter) 120px;
-  background: linear-gradient(to bottom, rgba(7, 6, 5, 0) 0%, rgba(7, 6, 5, .72) 35%, rgba(7, 6, 5, .9) 100%);
-}
-.signup__inner { width: min(100%, 560px); }
-.signup__title { font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); line-height: 1.05; }
-.signup__title:focus { outline: none; }
-.signup__lead { margin: 18px 0 40px; color: rgba(247, 245, 241, .8); }
+/* ----- formularz zapisu ----- */
 .form { display: grid; gap: 30px; }
 .field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .field__label {
@@ -200,25 +143,24 @@
 .form__done { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; }
 .form__done:empty { display: none; }
 
-/* ----- telefon i mały tablet: flakon w górnej części ekranu, tekst na dole ----- */
-@media (max-aspect-ratio: 85/100) {
-  /* telefon: cała trójka flakonów w kadrze (scena szersza niż ekran, środek kadru) */
-  .pscene__stage { --w: 150vw; top: auto; bottom: 9svh; }
-  .pick__label { letter-spacing: .14em; }
-  /* film w górnej części ekranu, tekst na dole */
-  .cstage__media { bottom: auto; top: calc(var(--nav-h) + 1svh); height: 60svh; }
-  .panel { align-items: flex-end; padding-bottom: 12svh; min-height: 120svh; }
-  .panel--story { justify-content: flex-start; }
-  .panel__box { max-width: none; width: 100%; }
-  .panel__box::before { inset: -40px calc(-1 * var(--gutter)) -60px; background: linear-gradient(to top, rgba(7, 6, 5, .92) 55%, rgba(7, 6, 5, 0)); }
-  .panel__name { font-size: clamp(3.4rem, 16vw, 5rem); }
-  .facts dd { font-size: 1.45rem; }
+/* ----- telefon (pionowo): film 16:9 na całą szerokość w górnej części, tekst pod nim ----- */
+@media (max-aspect-ratio: 4/5) {
+  .page-perfume .sc-world__seg > :is(video, img) {
+    inset: auto 0 auto 0; top: calc(var(--nav-h) + 4svh); height: auto; aspect-ratio: 16 / 9;
+  }
+  .fcover__box { --w: 100vw; top: calc(var(--nav-h) + 4svh); }
+  .fcopy, .fcopy--right, .fcopy--left {
+    left: var(--gutter); right: var(--gutter); width: auto;
+    top: auto; bottom: max(84px, 11svh); translate: none;
+  }
+  .fcopy::before { inset: -40px calc(-1 * var(--gutter)) -90px; background: linear-gradient(to top, rgba(7, 6, 5, .94) 55%, rgba(7, 6, 5, 0)); }
+  .fcopy--hero { top: auto; bottom: max(90px, 14svh); }
+  .fcopy--form { left: var(--gutter); translate: none; top: calc(var(--nav-h) + 2svh); bottom: auto; }
+  .fcopy__name { font-size: clamp(3rem, 15vw, 4.4rem); }
+  .ffacts dd { font-size: 1.35rem; }
+  .fnote dt { font-size: 1.35rem; }
+  .fnotes { gap: 12px; }
   .pnav button { padding: 0 10px; letter-spacing: .14em; }
 }
-@media (max-width: 479.98px) {
-  .pnav button:first-child { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pnav { transform: translate3d(-50%, 0, 0); opacity: 1; }
-  .pintro__hint { animation: none; }
-}
+@media (max-width: 479.98px) { .pnav button:first-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pnav { transform: translate3d(-50%, 0, 0); opacity: 1; } }
