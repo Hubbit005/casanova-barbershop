@@ -13,14 +13,14 @@
   border-bottom: 1px solid rgba(247, 245, 241, .06);
   opacity: 0; transition: opacity .3s ease;
 }
-.nav.is-solid::before { opacity: 1; }
+.nav.is-solid::before, .nav.is-solid-forced::before { opacity: 1; }
 /* Delikatny gradient nad hero, żeby linki były czytelne na jasnych fragmentach zdjęcia */
 .nav::after {
   content: ''; position: absolute; inset: 0 0 -40px 0; z-index: -2; pointer-events: none;
   background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, 0));
   transition: opacity .3s ease;
 }
-.nav.is-solid::after { opacity: 0; }
+.nav.is-solid::after, .nav.is-solid-forced::after { opacity: 0; }
 
 .nav__bar {
   height: var(--nav-h);

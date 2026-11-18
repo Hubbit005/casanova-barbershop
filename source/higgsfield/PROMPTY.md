@@ -7,6 +7,7 @@ Referencje: `source/salon/salon_nova_park_1.jpg`, `source/salon/salon_nova_park_
 |---|---|---|---|---|
 | 1 | `hero_proba_27c6512a.png`, `hero_proba_2fcaf33b.png`, `hero_proba_87e79de4.png`, `hero_proba_8f192d3f.png` | Nano Banana 2.1, 1K 16:9, 4 warianty, ref. 2 zdjęcia salonu | 6 | 6 |
 | 2 | `hero_A_4k.png` (5504×3072) | Nano Banana 2.1, 4K 16:9, edycja wariantu 27c6512a | 3 | 9 |
+| 3 | `hero_B_4k.png` (5504×3072) | Nano Banana 2.1, 4K 16:9, edycja kadru A (usunięcie fotela) | 3 | 12 |
 
 ## 1. Hero, próba kompozycji (16:9, 1K, 4 warianty)
 
@@ -17,3 +18,13 @@ Wybrany wariant: `27c6512a` (ciepłe światło, najszersze oparcie fotela, symet
 ## 2. Hero A, wersja finalna (4K, edycja wariantu 27c6512a)
 
 > Recreate this exact photograph at maximum detail and sharpness, keeping the identical composition, camera position, perspective, framing, lighting and every object in the same place: the black leather barber chair seen from behind in the centered foreground, the honeycomb hexagonal LED ceiling, the mirrors with LED edges, the oak shelves, the concrete walls and the back wall. Only changes: the white race-car body panels on the back wall must have only clean blue and red racing stripes with absolutely no letters, words or logo on them; product bottles have plain unreadable labels. Photorealistic architectural interior photography, warm low-key cinematic light, rich blacks, fine leather and concrete texture, no people, no text, no watermark.
+
+## 3. Hero B: czyste tło bez fotela (4K, edycja kadru A)
+
+> Edit this exact photograph: completely remove the black leather barber chair in the centered foreground (its headrest, backrest and both armrests at the bottom edge). Fill the area where it stood with the continuation of what is behind it: the light-oak wooden floor of the central aisle receding into the room and the lower part of the oak reception desk, with matching perspective, plank direction, warm lighting and soft shadows. Keep everything else absolutely identical and in the same pixel positions: framing, camera, perspective, ceiling with hexagonal LED lights, mirrors, shelves, the other barber chairs at the sides, walls, colours and exposure. Photorealistic, no people, no text, no watermark.
+
+Uwaga: model lekko oddalił kadr (B nie pokrywa się z A piksel w piksel). Nie przeszkadza to, bo fotel jest ucięty dolną krawędzią kadru i nie widać jego styku z podłogą.
+
+## Pliki pochodne (bez kosztu)
+
+- `hero_wide_fotel.png`: fotel wycięty z kadru A (OpenCV GrabCut z ręcznymi wskazówkami), `scripts/hero_layers.py`.

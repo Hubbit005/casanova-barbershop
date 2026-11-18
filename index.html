@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preload" as="image" type="image/avif"
-        imagesrcset="img/hero-640.avif 640w, img/hero-960.avif 960w, img/hero-1280.avif 1280w, img/hero-1875.avif 1875w"
-        imagesizes="100vw" fetchpriority="high" />
+        imagesrcset="img/hero-wide-bg-960.avif 960w, img/hero-wide-bg-1440.avif 1440w, img/hero-wide-bg-1920.avif 1920w, img/hero-wide-bg-2752.avif 2752w"
+        imagesizes="(min-aspect-ratio: 43/24) 100vw, 179svh" fetchpriority="high" />
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script type="module" src="/src/main.js"></script>
 </head>
@@ -48,23 +48,47 @@
   </header>
 
   <main id="tresc">
-    <!-- 4.1 HERO -->
-    <section class="hero" aria-labelledby="hero-title" data-nav-solid-after>
-      <picture class="hero__bg">
-        <source type="image/avif" srcset="img/hero-640.avif 640w, img/hero-960.avif 960w, img/hero-1280.avif 1280w, img/hero-1875.avif 1875w" sizes="100vw" />
-        <source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1875.webp 1875w" sizes="100vw" />
-        <img src="img/hero-1280.jpg" srcset="img/hero-640.jpg 640w, img/hero-960.jpg 960w, img/hero-1280.jpg 1280w, img/hero-1875.jpg 1875w" sizes="100vw"
-             width="1875" height="1250" fetchpriority="high" decoding="async"
-             alt="Wnętrze salonu Casanova w NoVa Park: fotele barberskie, regały z kosmetykami i sufitowe lampy LED." />
-      </picture>
-      <div class="hero__shade" aria-hidden="true"></div>
-      <div class="hero__content">
-        <h1 class="hero__title" id="hero-title" data-text="CASANOVA">CASANOVA</h1>
-        <p class="hero__sub">Barbershop <span aria-hidden="true">·</span> Gorzów Wielkopolski</p>
-        <div class="hero__cta">
-          <a class="btn btn--red" href="#" data-booksy>Zarezerwuj termin</a>
-          <a class="btn btn--ghost" href="perfumy/">Zobacz perfumy</a>
+    <!-- 1. HERO: trzy warstwy (tło salonu, napis, fotel na pierwszym planie).
+         Kadr i fotel: Higgsfield (source/higgsfield/), warstwy: scripts/hero_layers.py -->
+    <section class="hero" aria-labelledby="hero-title" data-hero data-nav-solid-after>
+      <div class="hero__pin" data-hero-pin>
+        <div class="hero__stage" data-hero-stage>
+          <div class="hero__layer hero__layer--bg" data-depth="0.25">
+            <div class="hero__move" data-hero-bg>
+              <picture class="hero__bg">
+                <source type="image/avif" srcset="img/hero-wide-bg-960.avif 960w, img/hero-wide-bg-1440.avif 1440w, img/hero-wide-bg-1920.avif 1920w, img/hero-wide-bg-2752.avif 2752w" sizes="(min-aspect-ratio: 43/24) 100vw, 179svh" />
+                <source type="image/webp" srcset="img/hero-wide-bg-960.webp 960w, img/hero-wide-bg-1440.webp 1440w, img/hero-wide-bg-1920.webp 1920w, img/hero-wide-bg-2752.webp 2752w" sizes="(min-aspect-ratio: 43/24) 100vw, 179svh" />
+                <img src="img/hero-wide-bg-1920.jpg" srcset="img/hero-wide-bg-960.jpg 960w, img/hero-wide-bg-1440.jpg 1440w, img/hero-wide-bg-1920.jpg 1920w, img/hero-wide-bg-2752.jpg 2752w" sizes="(min-aspect-ratio: 43/24) 100vw, 179svh"
+                     width="5504" height="3072" fetchpriority="high" decoding="async" draggable="false"
+                     alt="Wnętrze barbershopu Casanova: sufit z sześciokątnymi lampami LED, lustra w czarnych ramach, dębowe półki, fotele barberskie i ściana z patynowanej blachy." />
+              </picture>
+              <div class="hero__shade" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="hero__layer hero__layer--title" data-depth="0.6">
+            <div class="hero__move hero__move--title" data-hero-title>
+              <h1 class="hero__title" id="hero-title"><span class="hero__word" data-text="CASANOVA">CASANOVA</span></h1>
+            </div>
+          </div>
+          <div class="hero__layer hero__layer--chair" data-depth="1">
+            <div class="hero__move hero__move--chair" data-hero-chair>
+              <picture class="hero__chair">
+                <source type="image/avif" srcset="img/hero-wide-fotel-482.avif 482w, img/hero-wide-fotel-723.avif 723w, img/hero-wide-fotel-964.avif 964w, img/hero-wide-fotel-1382.avif 1382w" sizes="(min-aspect-ratio: 43/24) 50.2vw, 90svh" />
+                <img src="img/hero-wide-fotel-964.webp" srcset="img/hero-wide-fotel-482.webp 482w, img/hero-wide-fotel-723.webp 723w, img/hero-wide-fotel-964.webp 964w, img/hero-wide-fotel-1382.webp 1382w" sizes="(min-aspect-ratio: 43/24) 50.2vw, 90svh"
+                     width="1382" height="626" decoding="async" draggable="false" alt="" />
+              </picture>
+            </div>
+          </div>
         </div>
+        <div class="hero__fade" aria-hidden="true" data-hero-fade></div>
+        <div class="hero__content" data-hero-content>
+          <p class="hero__sub">Barbershop <span aria-hidden="true">·</span> Gorzów Wielkopolski</p>
+          <div class="hero__cta">
+            <a class="btn btn--red" href="#" data-booksy>Zarezerwuj termin</a>
+            <a class="btn btn--ghost" href="perfumy/">Zobacz perfumy</a>
+          </div>
+        </div>
+        <span class="hero__scroll" aria-hidden="true" data-hero-scroll></span>
       </div>
     </section>
 

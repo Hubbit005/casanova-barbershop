@@ -21,7 +21,7 @@ export function initCounters() {
     el.textContent = fmt(0, decimals);
     ScrollTrigger.create({
       trigger: el,
-      start: 'top 88%',
+      start: 'top 94%',
       once: true,
       onEnter: () => gsap.to(state, {
         v: to, duration: to > 100 ? 2.2 : 1.6, ease: 'power2.out',
