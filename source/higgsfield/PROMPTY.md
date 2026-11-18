@@ -11,6 +11,7 @@ Referencje: `source/salon/salon_nova_park_1.jpg`, `source/salon/salon_nova_park_
 | 4 | `scena_proba_c923d702.png`, `scena_proba_68174022.png` | Nano Banana 2.1, 1K 16:9, 2 warianty, ref. przód i 3/4 trzech flakonów | 3 | 15 |
 | 5 | `scena_4k.png` (5504×3072) | Nano Banana 2.1, 4K 16:9, edycja wariantu c923d702 + przody flakonów | 3 | 18 |
 | 6 | `n1_klatka_2k.png` (2752×1536) | Nano Banana 2.1, 2K 16:9, edycja sceny + przód i etykieta Nº1 | 2 | 20 |
+| 7 | `n1_film_proba_480p.mp4` (864×496, 6 s) | Seedance 2.0 fast, 480p, start=end=klatka Nº1, 5 ujęć Nº1 jako referencje | 6 | 26 |
 
 ## 1. Hero, próba kompozycji (16:9, 1K, 4 warianty)
 
@@ -47,3 +48,11 @@ Wybrany wariant: `c923d702` (wierne etykiety, duże flakony).
 ## 6. Nº1, pierwsza i ostatnia klatka filmu (2K)
 
 > Same luxury perfume studio scene as the first reference image, but the camera has moved in close to the left bottle CASANOVA No1 BARBER standing on its black marble pedestal with brushed brass top edge. The bottle is centered horizontally, upright, front label facing the camera, occupying about 60 percent of the frame height; the top of the pedestal and its brass edge are visible at the bottom of the frame; the other bottles are out of frame. The bottle must be identical to the second reference image (amber cognac liquid, thick clear glass base, chrome collar, matte black square cap, red cord tied in a knot) and the label identical to the third reference image: CASANOVA, No1, BARBER, EAU DE PARFUM · 100 ML, crisp and legible. Same lighting: soft overhead spotlight, warm glow through the liquid, subtle rim light, dark charcoal backdrop fading to black, generous dark negative space on both sides. Photorealistic luxury perfume commercial, no people, no extra text, no watermark.
+
+## 7. Nº1, film próbny (Seedance 2.0 fast, 480p, 6 s)
+
+Wejścia: klatka startowa i końcowa `n1_klatka_2k.png`; referencje: tył, lewy bok, prawy bok, 3/4, etykieta Nº1 (`source/perfumy/ujecia/`).
+
+> Luxury perfume commercial, product turntable. The CASANOVA No1 BARBER perfume bottle stands on the black marble pedestal with brass edge and slowly rotates a full 360 degrees around its vertical axis at a perfectly constant speed, ending exactly where it started with the front label facing the camera. During the turn we see the right side, the back through the amber liquid, the left side, and the front again; the bottle shape, thick glass base, chrome collar, matte black square cap, red cord knot and the label text CASANOVA No1 BARBER EAU DE PARFUM 100 ML stay identical to the reference images. The camera is locked off with a very slow, subtle push-in; a soft highlight glides across the glass as it turns, warm light glowing through the liquid. Pedestal and dark backdrop stay still. Smooth, elegant, cinematic, no cuts, no people, no added text.
+
+Ocena: pełny obrót 360°, kształt i etykieta wierne; kadr szerszy niż klatka startowa; w części klatek płyn blednie (tryb fast, 480p).
