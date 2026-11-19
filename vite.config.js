@@ -59,6 +59,10 @@ export default defineConfig({
         lokalizacje: resolve(root, 'lokalizacje/index.html'),
         'opinie-i-kontakt': resolve(root, 'opinie-i-kontakt/index.html'),
       },
+      output: {
+        // biblioteki ruchu w osobnym pliku (wspólny dla wszystkich stron, dobrze się cache'uje)
+        manualChunks: { motion: ['gsap', 'gsap/ScrollTrigger', 'lenis'] },
+      },
     },
   },
 });

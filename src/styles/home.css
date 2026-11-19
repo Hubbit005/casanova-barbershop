@@ -1,0 +1,67 @@
+/* ===== Strona główna v2 (makieta 01_strona_glowna.png, wymiary dla 1440 px) ===== */
+
+/* Sekcje po hero przykrywają przypiętą scenę */
+.hero ~ section { position: relative; z-index: 2; }
+
+/* --- 2. Doświadczenie Casanova (kremowe, ok. 520 px) --- */
+.exp { padding-top: clamp(64px, 7.6vw, 146px); padding-bottom: clamp(64px, 7.6vw, 146px); }
+.exp__title .mega__line { display: block; transform-origin: 0 100%; }
+.exp__rows { --split: 43.75%; margin-top: clamp(36px, 3.5vw, 67px); }
+.exp__cta { margin-top: clamp(28px, 2.6vw, 50px); }
+
+/* --- 3. Perfumy (czarne): tytuł leży na zdjęciu, zdjęcie zaczyna się 110 px pod górą tytułu --- */
+.perf { overflow: clip; text-align: center; padding-top: clamp(72px, 7.6vw, 146px); padding-bottom: clamp(72px, 6.9vw, 132px); }
+.perf__badge { margin-bottom: clamp(18px, 1.8vw, 34px); }
+.perf__stage { --fs: clamp(2.25rem, 13.2vw, 253px); position: relative; }
+.perf__title { position: relative; z-index: 2; font-size: var(--fs); }
+.perf__scene {
+  position: relative; z-index: 1;
+  width: 77.8vw; aspect-ratio: 2752 / 1536;
+  /* 110 px pod górą tytułu przy 190 px: .58em; pole tytułu ma .86em wysokości */
+  margin: calc(var(--fs) * -.28) auto 0;
+  /* krawędzie mocno wtopione w czerń ze wszystkich stron */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 24%, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 24%, #000 70%, transparent 100%);
+  mask-composite: intersect;
+}
+.perf__scene img { width: 100%; height: 100%; object-fit: cover; }
+.perf__cta { margin-top: clamp(8px, 1.4vw, 28px); }
+
+/* --- 4. Casanova w opiniach (kremowe) --- */
+.rev { overflow: clip; padding-top: clamp(64px, 6.25vw, 120px); }
+.rev__label { text-align: center; }
+.marquee { margin: clamp(20px, 2.1vw, 40px) calc(-1 * var(--pad)) 0; }
+.marquee__row { overflow: hidden; white-space: nowrap; }
+.marquee__track { display: inline-flex; will-change: transform; }
+.marquee__track span {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(48px, 7.64vw, 147px);
+  line-height: 1.12; letter-spacing: -.01em; text-transform: uppercase;
+}
+.rev__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 2.8vw, 54px);
+  margin-top: clamp(56px, 6.25vw, 120px);
+}
+.quote__line { display: block; height: 1px; background: var(--fg); transform-origin: 0 50%; }
+.quote__text {
+  margin-top: clamp(16px, 1.4vw, 28px);
+  font-family: var(--display); font-size: clamp(19px, 1.67vw, 32px); line-height: 1.3;
+}
+.quote__who { margin-top: clamp(18px, 1.7vw, 32px); }
+.stars { letter-spacing: .1em; }
+.rev__cta { margin-top: clamp(48px, 5.4vw, 104px); }
+
+@media (max-width: 1023.98px) {
+  .exp__rows { --split: 46%; }
+}
+@media (max-width: 767.98px) {
+  .rev__grid { grid-template-columns: 1fr; }
+  .perf__scene { width: 128vw; margin-left: -14vw; margin-right: -14vw; max-width: none; }
+  .perf__stage { --fs: 14.2vw; }
+}

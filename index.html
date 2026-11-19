@@ -19,6 +19,7 @@
   <link rel="preload" as="image" type="image/avif"
         imagesrcset="img/hero-wide-bg-960.avif 960w, img/hero-wide-bg-1440.avif 1440w, img/hero-wide-bg-1920.avif 1920w, img/hero-wide-bg-2752.avif 2752w"
         imagesizes="(min-aspect-ratio: 43/24) 100vw, 179svh" fetchpriority="high" />
+  <!-- @include head -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script type="module" src="/src/pages/home.js"></script>
 </head>
@@ -28,7 +29,7 @@
   <main id="tresc">
     <!-- 1. HERO: trzy warstwy (tło salonu, napis, fotel na pierwszym planie).
          Kadr i fotel: Higgsfield (source/higgsfield/), warstwy: scripts/hero_layers.py -->
-    <section class="hero" aria-labelledby="hero-title" data-hero data-nav-solid-after>
+    <section class="hero" aria-labelledby="hero-title" data-hero data-theme="dark" data-nav-hero>
       <div class="hero__pin" data-hero-pin>
         <div class="hero__stage" data-hero-stage>
           <div class="hero__layer hero__layer--bg" data-depth="0.25">
@@ -60,200 +61,86 @@
         </div>
         <div class="hero__fade" aria-hidden="true" data-hero-fade></div>
         <div class="hero__content" data-hero-content>
-          <p class="hero__sub">Barbershop <span aria-hidden="true">·</span> Gorzów Wielkopolski</p>
           <div class="hero__cta">
-            <a class="btn btn--red" href="#" data-booksy>Zarezerwuj termin</a>
-            <a class="btn btn--ghost" href="perfumy/">Zobacz perfumy</a>
+            <!-- TODO [DO UZUPEŁNIENIA]: link do profilu Booksy -->
+            <a class="btn btn--red" href="#" data-booksy>Zarezerwuj</a>
+            <a class="btn btn--ghost" href="perfumy/">Perfumy</a>
           </div>
         </div>
         <span class="hero__scroll" aria-hidden="true" data-hero-scroll></span>
       </div>
     </section>
 
-    <!-- 4.2 DOŚWIADCZENIE -->
-    <section class="exp" id="doswiadczenie" aria-labelledby="exp-title" data-loop>
-      <div class="exp__hex loop" aria-hidden="true"></div>
-      <div class="exp__inner">
-        <div class="exp__intro">
-          <h2 class="h2 exp__title" id="exp-title" data-reveal>Doświadczenie Casanova</h2>
-          <p class="exp__lead" data-reveal style="--d:90ms">Barbershop dla mężczyzn, którzy cenią dobrą robotę i swój czas. Cztery salony w Gorzowie, zespół, który zna swój fach, i wizyta, po której wychodzisz gotowy na wszystko.</p>
-          <a class="btn btn--red" href="#" data-booksy data-reveal style="--d:180ms">Zarezerwuj termin</a>
-        </div>
-        <ul class="exp__features">
-          <li class="feature" data-reveal style="--d:150ms">
-            <img class="feature__img feature__img--wnetrze" src="./src/assets/ilustracje/01_wnetrze.svg" width="1205" height="1790" alt="" loading="lazy" decoding="async" />
-            <h3 class="feature__title">Wnętrze premium</h3>
-            <span class="rule" aria-hidden="true"></span>
-            <p class="feature__text">Skóra, drewno i światło jak w dobrym klubie. Kawa przy wejściu, spokój na fotelu.</p>
-          </li>
-          <li class="feature" data-reveal style="--d:280ms">
-            <img class="feature__img feature__img--barber" src="./src/assets/ilustracje/02_barberzy.svg" width="970" height="1369" alt="" loading="lazy" decoding="async" />
-            <h3 class="feature__title">Doświadczeni barberzy</h3>
-            <span class="rule" aria-hidden="true"></span>
-            <p class="feature__text">Klasyczne cięcia, fade i golenie brzytwą. Jeden standard w każdym salonie.</p>
-          </li>
-          <li class="feature" data-reveal style="--d:410ms">
-            <img class="feature__img feature__img--booksy" src="./src/assets/ilustracje/03_booksy_50.svg" width="1000" height="1020" alt="" loading="lazy" decoding="async" />
-            <h3 class="feature__title"><span data-count="5" data-decimals="1">5,0</span> na Booksy</h3>
-            <span class="rule" aria-hidden="true"></span>
-            <p class="feature__text">Ok. <span data-count="8000">8&nbsp;000</span> opinii klientów. Najlepsza rekomendacja to ta, która wraca co miesiąc.</p>
-          </li>
-        </ul>
-      </div>
+    <!-- 2. DOŚWIADCZENIE CASANOVA: pasmo w stylu listy usług, bez zdjęcia (hover: linia czerwona) -->
+    <section class="exp sec" id="doswiadczenie" data-theme="light" aria-labelledby="exp-title">
+      <h2 class="h-sec exp__title" id="exp-title" data-title-in><span class="mega__line">Doświadczenie</span><span class="mega__line">Casanova</span></h2>
+      <ul class="rows exp__rows">
+        <li class="row">
+          <span class="row__head"><span class="row__name">Wnętrze premium</span><span class="row__note">(skóra, drewno i światło jak w dobrym klubie)</span></span>
+          <span class="row__line" aria-hidden="true" data-line></span>
+          <span class="row__value">Kawa przy wejściu</span>
+        </li>
+        <li class="row">
+          <span class="row__head"><span class="row__name">Doświadczeni barberzy</span><span class="row__note">(klasyczne cięcia, fade, golenie brzytwą)</span></span>
+          <span class="row__line" aria-hidden="true" data-line></span>
+          <span class="row__value">Jeden standard</span>
+        </li>
+        <li class="row">
+          <span class="row__head"><span class="row__name">5,0 na Booksy</span><span class="row__note">(najlepsza rekomendacja to ta, która wraca co miesiąc)</span></span>
+          <span class="row__line" aria-hidden="true" data-line></span>
+          <span class="row__value">ok. 8&nbsp;000 opinii</span>
+        </li>
+      </ul>
+      <p class="exp__cta" data-reveal><a class="btn btn--outline" href="#" data-booksy>Zarezerwuj termin</a></p>
     </section>
 
-    <!-- 3. PERFUMY: zapowiedź (wejście na podstronę /perfumy/) -->
-    <section class="teaser" id="perfumy" aria-labelledby="teaser-title">
-      <div class="teaser__head">
-        <span class="teaser__badge" data-reveal>Nowość</span>
-        <h2 class="h2 teaser__title" id="teaser-title" data-reveal>Kolekcja Nº</h2>
-        <p class="eyebrow teaser__sub" data-reveal>Trzy zapachy z salonu Casanova</p>
-      </div>
-      <!-- trzy flakony na postumentach (CSS + wycinki flakonów; pełna scena 3D jest na podstronie) -->
-      <div class="teaser__stage" data-teaser>
-        <ul class="teaser__row">
-          <li class="tb" style="--i:0">
-            <a class="tb__link" href="perfumy/#n1-barber" aria-label="Nº1 Barber: zobacz zapach">
-              <span class="tb__beam" aria-hidden="true"></span>
-              <picture class="tb__bottle">
-                <source type="image/avif" srcset="img/n1_barber-200.avif 200w, img/n1_barber-300.avif 300w, img/n1_barber-450.avif 450w, img/n1_barber-600.avif 600w" sizes="(max-width: 599.98px) 24vw, (max-width: 1023.98px) 16vw, 150px" />
-                <img src="img/n1_barber-300.webp" srcset="img/n1_barber-200.webp 200w, img/n1_barber-300.webp 300w, img/n1_barber-450.webp 450w, img/n1_barber-600.webp 600w" sizes="(max-width: 599.98px) 24vw, (max-width: 1023.98px) 16vw, 150px" width="494" height="913" alt="" loading="lazy" decoding="async" draggable="false" />
-              </picture>
-              <span class="tb__plinth" aria-hidden="true"></span>
-              <span class="tb__name"><span>Nº1</span> Barber</span>
-            </a>
-          </li>
-          <li class="tb" style="--i:1">
-            <a class="tb__link" href="perfumy/#n2-noir" aria-label="Nº2 Noir: zobacz zapach">
-              <span class="tb__beam" aria-hidden="true"></span>
-              <picture class="tb__bottle">
-                <source type="image/avif" srcset="img/n2_noir-200.avif 200w, img/n2_noir-300.avif 300w, img/n2_noir-450.avif 450w, img/n2_noir-600.avif 600w" sizes="(max-width: 599.98px) 24vw, (max-width: 1023.98px) 16vw, 150px" />
-                <img src="img/n2_noir-300.webp" srcset="img/n2_noir-200.webp 200w, img/n2_noir-300.webp 300w, img/n2_noir-450.webp 450w, img/n2_noir-600.webp 600w" sizes="(max-width: 599.98px) 24vw, (max-width: 1023.98px) 16vw, 150px" width="494" height="913" alt="" loading="lazy" decoding="async" draggable="false" />
-              </picture>
-              <span class="tb__plinth" aria-hidden="true"></span>
-              <span class="tb__name"><span>Nº2</span> Noir</span>
-            </a>
-          </li>
-          <li class="tb" style="--i:2">
-            <a class="tb__link" href="perfumy/#n3-warta" aria-label="Nº3 Warta: zobacz zapach">
-              <span class="tb__beam" aria-hidden="true"></span>
-              <picture class="tb__bottle">
-                <source type="image/avif" srcset="img/n3_warta-200.avif 200w, img/n3_warta-300.avif 300w, img/n3_warta-450.avif 450w, img/n3_warta-600.avif 600w" sizes="(max-width: 599.98px) 24vw, (max-width: 1023.98px) 16vw, 150px" />
-                <img src="img/n3_warta-300.webp" srcset="img/n3_warta-200.webp 200w, img/n3_warta-300.webp 300w, img/n3_warta-450.webp 450w, img/n3_warta-600.webp 600w" sizes="(max-width: 599.98px) 24vw, (max-width: 1023.98px) 16vw, 150px" width="494" height="913" alt="" loading="lazy" decoding="async" draggable="false" />
-              </picture>
-              <span class="tb__plinth" aria-hidden="true"></span>
-              <span class="tb__name"><span>Nº3</span> Warta</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-      <p class="teaser__more" data-reveal><a class="btn btn--ghost" href="perfumy/">Zobacz kolekcję</a></p>
-    </section>
-
-    <!-- 4.4 USŁUGI -->
-    <section class="services" id="uslugi" aria-labelledby="services-title" data-loop>
-      <div class="services__inner">
-        <header class="section-head">
-          <h2 class="h2" id="services-title" data-reveal>Usługi</h2>
-          <p class="eyebrow services__sub" data-reveal style="--d:100ms">Ceny 75–220 zł <span aria-hidden="true">·</span> Rezerwacja przez Booksy</p>
-        </header>
-        <ul class="services__list">
-          <li class="service" data-reveal style="--d:150ms">
-            <picture class="service__art">
-              <source type="image/avif" srcset="img/strzyzenie-360.avif 360w, img/strzyzenie-540.avif 540w, img/strzyzenie-720.avif 720w" sizes="(max-width: 639.98px) min(78vw, 340px), (max-width: 1023.98px) 30vw, 340px" />
-              <img src="img/strzyzenie-540.webp" srcset="img/strzyzenie-360.webp 360w, img/strzyzenie-540.webp 540w, img/strzyzenie-720.webp 720w" sizes="(max-width: 639.98px) min(78vw, 340px), (max-width: 1023.98px) 30vw, 340px" width="720" height="720" alt="Ilustracja: barber strzyże klienta maszynką." loading="lazy" decoding="async" />
-            </picture>
-            <h3 class="service__name">Strzyżenie</h3>
-            <p class="service__price">Od 75 zł</p>
-            <p class="service__text">Konsultacja, strzyżenie, mycie i stylizacja.</p>
-          </li>
-          <li class="service" data-reveal style="--d:280ms">
-            <picture class="service__art">
-              <source type="image/avif" srcset="img/broda-360.avif 360w, img/broda-540.avif 540w, img/broda-720.avif 720w" sizes="(max-width: 639.98px) min(78vw, 340px), (max-width: 1023.98px) 30vw, 340px" />
-              <img src="img/broda-540.webp" srcset="img/broda-360.webp 360w, img/broda-540.webp 540w, img/broda-720.webp 720w" sizes="(max-width: 639.98px) min(78vw, 340px), (max-width: 1023.98px) 30vw, 340px" width="720" height="720" alt="Ilustracja: mężczyzna z zadbaną brodą, ręka z brzytwą przy policzku." loading="lazy" decoding="async" />
-            </picture>
-            <h3 class="service__name">Broda i golenie</h3>
-            <!-- TODO [DO UZUPEŁNIENIA]: cena usługi Broda i golenie -->
-            <p class="service__price">[Cena do uzupełnienia]</p>
-            <p class="service__text">Trymowanie, kontur, gorący ręcznik i brzytwa.</p>
-          </li>
-          <li class="service" data-reveal style="--d:410ms">
-            <div class="service__art service__art--crown">
-              <span class="service__glow loop" aria-hidden="true"></span>
-              <img src="./src/assets/ilustracje/06_pakiet.svg" width="1143" height="1170" alt="Ilustracja: korona." loading="lazy" decoding="async" />
-            </div>
-            <h3 class="service__name">Pakiet Casanova</h3>
-            <p class="service__price">Do 220 zł</p>
-            <p class="service__text">Włosy, broda i pełna pielęgnacja w jednej wizycie.</p>
-          </li>
-        </ul>
-        <!-- TODO [DO UZUPEŁNIENIA]: link do pełnego cennika w Booksy -->
-        <p class="services__more" data-reveal><a class="btn btn--line" href="#" data-booksy>Pełny cennik</a></p>
-      </div>
-    </section>
-
-    <!-- 4.5 OPINIE -->
-    <section class="reviews" id="opinie" aria-labelledby="reviews-title" data-loop>
-      <div class="reviews__inner">
-        <header class="section-head">
-          <h2 class="h2" id="reviews-title" data-reveal>Casanova w opiniach</h2>
-          <p class="eyebrow reviews__sub" data-reveal style="--d:100ms"><span class="reviews__star"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span> 5,0 <span aria-hidden="true">·</span> Ok. 8&nbsp;000 opinii na Booksy</p>
-        </header>
-        <div class="carousel" data-carousel aria-roledescription="karuzela" aria-label="Opinie klientów" role="region">
-          <div class="carousel__viewport" data-viewport>
-            <div class="carousel__track" data-track aria-live="off">
-            <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 1 (treść i imię, za zgodą autora) -->
-            <div class="review" role="group" aria-roledescription="slajd" aria-label="Opinia 1 z 5">
-              <p class="review__stars" role="img" aria-label="Ocena 5 na 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></p>
-              <blockquote class="review__text"><p>[Treść opinii z Booksy nr 1: do uzupełnienia. Tu pojawi się prawdziwa opinia klienta, skopiowana z profilu salonu.]</p></blockquote>
-              <p class="review__who"><span>[Imię]</span> <span aria-hidden="true">·</span> Booksy</p>
-            </div>
-            <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 2 (treść i imię, za zgodą autora) -->
-            <div class="review" role="group" aria-roledescription="slajd" aria-label="Opinia 2 z 5">
-              <p class="review__stars" role="img" aria-label="Ocena 5 na 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></p>
-              <blockquote class="review__text"><p>[Treść opinii z Booksy nr 2: do uzupełnienia. Tu pojawi się prawdziwa opinia klienta, skopiowana z profilu salonu.]</p></blockquote>
-              <p class="review__who"><span>[Imię]</span> <span aria-hidden="true">·</span> Booksy</p>
-            </div>
-            <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 3 (treść i imię, za zgodą autora) -->
-            <div class="review" role="group" aria-roledescription="slajd" aria-label="Opinia 3 z 5">
-              <p class="review__stars" role="img" aria-label="Ocena 5 na 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></p>
-              <blockquote class="review__text"><p>[Treść opinii z Booksy nr 3: do uzupełnienia. Tu pojawi się prawdziwa opinia klienta, skopiowana z profilu salonu.]</p></blockquote>
-              <p class="review__who"><span>[Imię]</span> <span aria-hidden="true">·</span> Booksy</p>
-            </div>
-            <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 4 (treść i imię, za zgodą autora) -->
-            <div class="review" role="group" aria-roledescription="slajd" aria-label="Opinia 4 z 5">
-              <p class="review__stars" role="img" aria-label="Ocena 5 na 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></p>
-              <blockquote class="review__text"><p>[Treść opinii z Booksy nr 4: do uzupełnienia. Tu pojawi się prawdziwa opinia klienta, skopiowana z profilu salonu.]</p></blockquote>
-              <p class="review__who"><span>[Imię]</span> <span aria-hidden="true">·</span> Booksy</p>
-            </div>
-            <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 5 (treść i imię, za zgodą autora) -->
-            <div class="review" role="group" aria-roledescription="slajd" aria-label="Opinia 5 z 5">
-              <p class="review__stars" role="img" aria-label="Ocena 5 na 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></p>
-              <blockquote class="review__text"><p>[Treść opinii z Booksy nr 5: do uzupełnienia. Tu pojawi się prawdziwa opinia klienta, skopiowana z profilu salonu.]</p></blockquote>
-              <p class="review__who"><span>[Imię]</span> <span aria-hidden="true">·</span> Booksy</p>
-            </div>
-            </div>
-          </div>
-          <div class="carousel__nav">
-            <button type="button" class="carousel__arrow" data-prev aria-label="Poprzednia opinia">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7M8 12h12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-            </button>
-            <div class="carousel__dots" data-dots role="group" aria-label="Wybierz opinię"></div>
-            <button type="button" class="carousel__arrow" data-next aria-label="Następna opinia">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7M16 12H4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-            </button>
-          </div>
+    <!-- 3. PERFUMY: tytuł leży na zdjęciu trzech flakonów, krawędzie zdjęcia wtopione w czerń -->
+    <section class="perf sec" id="perfumy" data-theme="dark" aria-labelledby="perf-title">
+      <p class="label label--accent perf__badge" data-reveal>Nowość · przedsprzedaż</p>
+      <div class="perf__stage">
+        <h2 class="mega perf__title" id="perf-title" style="--s:13.2" data-title-in data-speed="0.9"><span class="mega__line">Kolekcja Nº</span></h2>
+        <div class="perf__scene" data-speed="1.12">
+          <picture>
+            <source type="image/avif" srcset="img/scena-perf-960.avif 960w, img/scena-perf-1440.avif 1440w, img/scena-perf-1920.avif 1920w, img/scena-perf-2752.avif 2752w" sizes="(max-width: 767.98px) 120vw, 78vw" />
+            <source type="image/webp" srcset="img/scena-perf-960.webp 960w, img/scena-perf-1440.webp 1440w, img/scena-perf-1920.webp 1920w, img/scena-perf-2752.webp 2752w" sizes="(max-width: 767.98px) 120vw, 78vw" />
+            <img src="img/scena-perf-1440.jpg" srcset="img/scena-perf-960.jpg 960w, img/scena-perf-1440.jpg 1440w, img/scena-perf-1920.jpg 1920w, img/scena-perf-2752.jpg 2752w" sizes="(max-width: 767.98px) 120vw, 78vw"
+                 width="2752" height="1536" loading="lazy" decoding="async" draggable="false"
+                 alt="Trzy flakony perfum Casanova: Nº1 Barber, Nº2 Noir i Nº3 Warta na ciemnych marmurowych postumentach." />
+          </picture>
         </div>
       </div>
+      <p class="cta-row perf__cta" data-reveal><a class="btn btn--outline" href="perfumy/">Zobacz kolekcję</a></p>
     </section>
 
-    <!-- 4.6 BARBERZY: sekcja celowo pusta (miejsce na przyszłe karty) -->
-    <section class="barbers" id="barberzy" aria-labelledby="barbers-title">
-      <div class="barbers__inner">
-        <h2 class="h2" id="barbers-title" data-reveal>Barberzy</h2>
-        <!-- TODO [DO UZUPEŁNIENIA]: karty barberów (zdjęcie, imię, salon) od salonu -->
-        <div class="barbers__grid" data-barbers></div>
+    <!-- 4. CASANOVA W OPINIACH: dwa paski bez końca (górny w lewo, dolny w prawo) i trzy opinie -->
+    <section class="rev sec" id="opinie" data-theme="light" aria-labelledby="rev-title">
+      <h2 class="label rev__label" id="rev-title" data-reveal>Casanova w opiniach</h2>
+      <p class="visually-hidden">Ocena 5,0 na Booksy, około 8&nbsp;000 opinii.</p>
+      <div class="marquee" aria-hidden="true" data-marquee data-loop>
+        <div class="marquee__row" data-dir="-1"><div class="marquee__track"><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span></div></div>
+        <div class="marquee__row" data-dir="1"><div class="marquee__track"><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span></div></div>
       </div>
+      <ul class="rev__grid">
+          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 1 (treść i imię, za zgodą autora) -->
+          <li class="quote">
+            <span class="quote__line" aria-hidden="true" data-line></span>
+            <blockquote class="quote__text" data-lines><p>„Treść opinii z Booksy nr 1 [DO UZUPEŁNIENIA]. Krótko, prawdziwy cytat klienta.”</p></blockquote>
+            <p class="quote__who label"><span>[Imię]</span> · Booksy · <span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span></p>
+          </li>
+          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 2 (treść i imię, za zgodą autora) -->
+          <li class="quote">
+            <span class="quote__line" aria-hidden="true" data-line></span>
+            <blockquote class="quote__text" data-lines><p>„Treść opinii z Booksy nr 2 [DO UZUPEŁNIENIA]. Krótko, prawdziwy cytat klienta.”</p></blockquote>
+            <p class="quote__who label"><span>[Imię]</span> · Booksy · <span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span></p>
+          </li>
+          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 3 (treść i imię, za zgodą autora) -->
+          <li class="quote">
+            <span class="quote__line" aria-hidden="true" data-line></span>
+            <blockquote class="quote__text" data-lines><p>„Treść opinii z Booksy nr 3 [DO UZUPEŁNIENIA]. Krótko, prawdziwy cytat klienta.”</p></blockquote>
+            <p class="quote__who label"><span>[Imię]</span> · Booksy · <span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span></p>
+          </li>
+      </ul>
+      <p class="cta-row rev__cta" data-reveal><a class="btn btn--outline" href="opinie-i-kontakt/">Wszystkie opinie</a></p>
     </section>
   </main>
 
