@@ -16,12 +16,75 @@
   <!-- @include nav active="opinie" theme="light" -->
 
   <main id="tresc">
-    <header class="page-head sec" data-theme="light">
-      <h1 class="mega" style="--s:15.3" data-page-title><span class="mega__line">Opinie</span><span class="mega__line">i kontakt</span></h1>
+    <header class="page-head op-head" data-theme="light">
+      <h1 class="mega" id="page-title" style="--s:15.3" data-page-title><span class="mega__line">Opinie</span><span class="mega__line">i kontakt</span></h1>
     </header>
+
+    <!-- OPINIE: średnia po lewej, pięć opinii jako wiersze z linią -->
+    <section class="op sec" data-theme="light" aria-labelledby="op-title">
+      <h2 class="visually-hidden" id="op-title">Opinie klientów</h2>
+      <div class="op__score">
+        <p class="op__num" data-title-in><span class="mega__line">5,0</span></p>
+        <p class="label op__caption" data-reveal>Średnia ocen na Booksy<br />ok. 8&nbsp;000 opinii klientów</p>
+      </div>
+      <ul class="op__list">
+          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 1 (treść i imię, za zgodą autora) -->
+          <li class="op-row">
+            <span class="op-row__line" aria-hidden="true" data-line></span>
+            <blockquote class="op-row__text" data-lines><p>„Treść opinii z Booksy nr 1 [DO UZUPEŁNIENIA].”</p></blockquote>
+            <p class="label op-row__who">[Imię] · Booksy</p>
+          </li>
+          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 2 (treść i imię, za zgodą autora) -->
+          <li class="op-row">
+            <span class="op-row__line" aria-hidden="true" data-line></span>
+            <blockquote class="op-row__text" data-lines><p>„Treść opinii z Booksy nr 2 [DO UZUPEŁNIENIA].”</p></blockquote>
+            <p class="label op-row__who">[Imię] · Booksy</p>
+          </li>
+          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 3 (treść i imię, za zgodą autora) -->
+          <li class="op-row">
+            <span class="op-row__line" aria-hidden="true" data-line></span>
+            <blockquote class="op-row__text" data-lines><p>„Treść opinii z Booksy nr 3 [DO UZUPEŁNIENIA].”</p></blockquote>
+            <p class="label op-row__who">[Imię] · Booksy</p>
+          </li>
+          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 4 (treść i imię, za zgodą autora) -->
+          <li class="op-row">
+            <span class="op-row__line" aria-hidden="true" data-line></span>
+            <blockquote class="op-row__text" data-lines><p>„Treść opinii z Booksy nr 4 [DO UZUPEŁNIENIA].”</p></blockquote>
+            <p class="label op-row__who">[Imię] · Booksy</p>
+          </li>
+          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 5 (treść i imię, za zgodą autora) -->
+          <li class="op-row">
+            <span class="op-row__line" aria-hidden="true" data-line></span>
+            <blockquote class="op-row__text" data-lines><p>„Treść opinii z Booksy nr 5 [DO UZUPEŁNIENIA].”</p></blockquote>
+            <p class="label op-row__who">[Imię] · Booksy</p>
+          </li>
+      </ul>
+    </section>
+
+    <!-- KONTAKT: czarny blok, bez formularza [Z]: rezerwacje przez Booksy, reszta telefonicznie -->
+    <section class="contact sec" data-theme="dark" id="kontakt" aria-labelledby="contact-title">
+      <div class="contact__main">
+        <h2 class="label" id="contact-title" data-reveal>Kontakt</h2>
+        <p class="contact__lead" data-lines>Najszybciej zarezerwujesz przez Booksy. W&nbsp;innych sprawach zadzwoń lub napisz.</p>
+        <!-- TODO [DO UZUPEŁNIENIA]: link do profilu Booksy -->
+        <p class="contact__cta" data-reveal><a class="btn btn--red" href="#" data-booksy>Zarezerwuj</a></p>
+      </div>
+      <dl class="contact__grid">
+        <!-- TODO [DO UZUPEŁNIENIA]: telefon, e-mail kontaktowy salonu i profil Instagram -->
+        <div><dt class="label">Telefon</dt><dd>[DO UZUPEŁNIENIA]</dd></div>
+        <div><dt class="label">E-mail</dt><dd>[DO UZUPEŁNIENIA]</dd></div>
+        <div><dt class="label">Instagram</dt><dd><a href="#" data-todo-link>@[profil]</a></dd></div>
+        <div><dt class="label">Salony</dt><dd>
+          <a href="../lokalizacje/">NoVa Park</a><br />
+          <!-- TODO [DO UZUPEŁNIENIA]: nazwy pozostałych salonów -->
+          <a href="../lokalizacje/">[Salon 2]</a><br />
+          <a href="../lokalizacje/">[Salon 3]</a><br />
+          <a href="../lokalizacje/">[Salon 4]</a>
+        </dd></div>
+      </dl>
+    </section>
   </main>
 
-  
   <!-- @include footer theme="light" -->
 </body>
 </html>
