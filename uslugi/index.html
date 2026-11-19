@@ -16,12 +16,57 @@
   <!-- @include nav active="uslugi" theme="light" -->
 
   <main id="tresc">
-    <header class="page-head sec" data-theme="light">
-      <h1 class="mega" style="--s:16.7" data-page-title><span class="mega__line">Usługi</span></h1>
+    <header class="page-head svc-head" data-theme="light">
+      <h1 class="mega" id="page-title" style="--s:16.7" data-page-title><span class="mega__line">Usługi</span></h1>
     </header>
+
+    <!-- Lista usług z cenami. Hover: okrągłe, lekko przezroczyste zdjęcie przy kursorze, linia wiersza czerwona.
+         Na telefonie zdjęcie aktywnego wiersza stoi nad listą. Wiersze prowadzą do rezerwacji w Booksy. -->
+    <section class="svc sec" data-theme="light" aria-labelledby="svc-title">
+      <h2 class="h-sec svc__title" id="svc-title" data-title-in><span class="mega__line">Usługi</span><span class="mega__line">Master Barber</span></h2>
+      <div class="svc__list" data-hover-media>
+        <div class="hover-media" aria-hidden="true" data-hover-media-el>
+          <picture class="hover-media__item" data-key="strzyzenie">
+            <source type="image/avif" srcset="../img/strzyzenie-360.avif 360w, ../img/strzyzenie-540.avif 540w, ../img/strzyzenie-720.avif 720w" sizes="(max-width: 767.98px) 60vw, 21vw" />
+            <img src="../img/strzyzenie-540.webp" srcset="../img/strzyzenie-360.webp 360w, ../img/strzyzenie-540.webp 540w, ../img/strzyzenie-720.webp 720w" sizes="(max-width: 767.98px) 60vw, 21vw" width="720" height="720" loading="lazy" decoding="async" alt="" />
+          </picture>
+          <picture class="hover-media__item" data-key="broda">
+            <source type="image/avif" srcset="../img/broda-360.avif 360w, ../img/broda-540.avif 540w, ../img/broda-720.avif 720w" sizes="(max-width: 767.98px) 60vw, 21vw" />
+            <img src="../img/broda-540.webp" srcset="../img/broda-360.webp 360w, ../img/broda-540.webp 540w, ../img/broda-720.webp 720w" sizes="(max-width: 767.98px) 60vw, 21vw" width="720" height="720" loading="lazy" decoding="async" alt="" />
+          </picture>
+          <div class="hover-media__item hover-media__item--crown" data-key="pakiet">
+            <img src="/src/assets/ilustracje/06_pakiet.svg" width="1143" height="1170" loading="lazy" decoding="async" alt="" />
+          </div>
+        </div>
+        <ul class="rows svc__rows">
+          <li>
+            <a class="row" href="#" data-booksy data-media="strzyzenie">
+              <span class="row__head"><span class="row__name">Strzyżenie</span><span class="row__note">(konsultacja, mycie, stylizacja)</span></span>
+              <span class="row__line" aria-hidden="true" data-line></span>
+              <span class="row__value">od 75 zł</span>
+            </a>
+          </li>
+          <li><!-- TODO [DO UZUPEŁNIENIA]: cena usługi Broda i golenie -->
+            <a class="row" href="#" data-booksy data-media="broda">
+              <span class="row__head"><span class="row__name">Broda i golenie</span><span class="row__note">(trymowanie, kontur, gorący ręcznik, brzytwa)</span></span>
+              <span class="row__line" aria-hidden="true" data-line></span>
+              <span class="row__value">[cena]</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="#" data-booksy data-media="pakiet">
+              <span class="row__head"><span class="row__name">Pakiet Casanova</span><span class="row__note">(włosy, broda i pełna pielęgnacja)</span></span>
+              <span class="row__line" aria-hidden="true" data-line></span>
+              <span class="row__value">do 220 zł</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- TODO [DO UZUPEŁNIENIA]: link do pełnego cennika w Booksy -->
+      <p class="cta-row svc__cta" data-reveal><a class="btn btn--outline" href="#" data-booksy>Pełny cennik</a></p>
+    </section>
   </main>
 
-  
   <!-- @include footer theme="light" -->
 </body>
 </html>

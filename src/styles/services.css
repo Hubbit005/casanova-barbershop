@@ -1,0 +1,36 @@
+/* ===== Usługi (makieta 04_uslugi.png, kremowe, wąska strona) ===== */
+.svc-head { text-align: center; padding-inline: var(--pad); }
+.svc { padding-top: clamp(72px, 9vw, 172px); }
+.svc__list { position: relative; margin-top: clamp(28px, 2.8vw, 54px); }
+.svc__rows { --split: 37.5%; }
+.svc__cta { margin-top: clamp(64px, 7.6vw, 146px); }
+
+/* Okrągłe, lekko przezroczyste zdjęcie usługi (300 px przy 1440, krycie .85) */
+.hover-media {
+  --size: clamp(180px, 20.8vw, 400px);
+  position: absolute; left: 0; top: 0; z-index: 3;
+  width: var(--size); aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%; overflow: hidden;
+  background: var(--black);
+  pointer-events: none;
+  opacity: 0; scale: .7;
+  transition: opacity .45s var(--ease), scale .6s var(--ease);
+}
+.hover-media.is-visible { opacity: .85; scale: 1; }
+.hover-media__item { position: absolute; inset: 0; opacity: 0; transition: opacity .35s var(--ease); }
+.hover-media__item.is-on { opacity: 1; }
+.hover-media__item img { width: 100%; height: 100%; object-fit: cover; }
+.hover-media__item--crown { display: grid; place-items: center; background: var(--black); }
+.hover-media__item--crown img { width: 58%; height: auto; object-fit: contain; }
+
+/* Dotyk: zdjęcie aktywnego wiersza stoi nad listą */
+.hover-media.is-static {
+  --size: min(60vw, 300px);
+  position: relative; display: block;
+  translate: none; scale: 1;
+  margin: 0 auto clamp(24px, 6vw, 40px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-media { scale: 1; }
+}
