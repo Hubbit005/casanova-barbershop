@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "images": "python3 scripts/cut_bottles.py && python3 scripts/build_images.py && python3 scripts/hero_layers.py && node scripts/crop_svgs.mjs",
+    "images": "python3 scripts/cut_bottles.py && python3 scripts/build_images.py && python3 scripts/hero_layers.py && node scripts/crop_svgs.mjs && python3 scripts/salon_images.py",
     "screens": "node scripts/screens.mjs"
   },
   "repository": {

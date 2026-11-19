@@ -1,0 +1,64 @@
+/* ===== O nas (makieta 02_o_nas.png, czarne, wymiary dla 1440 px) ===== */
+
+/* 1–3. CASANOVA (210 px) / zdjęcie 640 × 820 od y ≈ 300 / BARBERSHOP (190 px) na dolnej krawędzi zdjęcia */
+.ab-hero { --f1: clamp(2.25rem, 14.6vw, 280px); --f2: clamp(2.25rem, 13.2vw, 253px); text-align: center; padding-inline: var(--pad); padding-bottom: clamp(80px, 8.3vw, 160px); overflow: clip; }
+.ab-hero__t1, .ab-hero__t2 { position: relative; z-index: 2; }
+.ab-hero__t1 { font-size: var(--f1); }
+.ab-hero__t2 { font-size: var(--f2); }
+.ab-hero__photo {
+  position: relative; z-index: 1;
+  width: 44.4vw; aspect-ratio: 640 / 820;
+  /* zdjęcie zaczyna się ok. 125 px pod górą napisu (.6em), pole napisu ma .86em */
+  margin: calc(var(--f1) * -.26) auto 0;
+}
+.ab-hero__photo img { object-position: 52% 50%; }
+/* BARBERSHOP nachodzi na dolną krawędź zdjęcia */
+.ab-hero__t2 { margin-top: calc(var(--f2) * -.5); }
+.ab-hero__since { margin-top: clamp(28px, 3.5vw, 67px); }
+.ab-hero__story { max-width: 50vw; margin: clamp(28px, 3vw, 58px) auto 0; text-align: center; }
+
+/* 4. Tekst (Bodoni 30 px) po lewej, zdjęcie 720 × 520 po prawej */
+.ab-club {
+  display: grid; grid-template-columns: minmax(0, 1fr) 50vw;
+  gap: clamp(32px, 7.6vw, 146px); align-items: start;
+}
+.ab-club__text { max-width: 26vw; padding-top: clamp(0px, 1.5vw, 30px); }
+.ab-club__photo { aspect-ratio: 720 / 520; }
+
+/* 5. Hasło (Bodoni 80 px) i zdjęcie na pełną szerokość (820 px wysokości) */
+.ab-four { padding-top: clamp(64px, 6.25vw, 120px); }
+.ab-four__title {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase; text-align: center;
+  font-size: clamp(2rem, 5.56vw, 107px); line-height: .98; letter-spacing: -.01em;
+  color: #FBF8F2; text-shadow: var(--glow);
+  padding-inline: var(--pad);
+  perspective: 80vw;
+}
+.ab-four__photo { margin-top: clamp(48px, 5vw, 96px); height: 56.9vw; }
+
+/* 6. Barberzy: zdjęcie 560 × 720 i tekst, na zmianę stron */
+.ab-barbers { padding-top: clamp(80px, 9vw, 172px); }
+.barber {
+  display: grid; grid-template-columns: 38.9vw minmax(0, 1fr);
+  gap: clamp(32px, 9vw, 172px); align-items: center;
+  margin-top: clamp(56px, 6.25vw, 120px);
+}
+.barber--right { grid-template-columns: minmax(0, 1fr) 38.9vw; }
+.barber--right .barber__photo { order: 2; }
+.barber__photo { aspect-ratio: 560 / 720; }
+.barber__text { max-width: 32vw; }
+.barber__name { color: var(--fg); }
+.barber__role { margin-top: 6px; }
+.barber__bio { margin-top: clamp(20px, 1.8vw, 34px); }
+
+@media (max-width: 767.98px) {
+  .ab-hero__photo { width: 78vw; }
+  .ab-hero__story { max-width: none; }
+  .ab-club { grid-template-columns: 1fr; }
+  .ab-club__text { max-width: none; }
+  .ab-four__photo { height: 110vw; }
+  .barber, .barber--right { grid-template-columns: 1fr; }
+  .barber--right .barber__photo { order: 0; }
+  .barber__photo { width: 78vw; }
+  .barber__text { max-width: none; }
+}
