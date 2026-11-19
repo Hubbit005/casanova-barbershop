@@ -1,11 +1,12 @@
-// Fundament ruchu całej strony: Lenis (płynne przewijanie) + GSAP ScrollTrigger.
-// Zasady: tylko transform/opacity, spokojne tempo, lżejsza wersja na telefonie,
-// przy prefers-reduced-motion brak sekwencji i płynnego scrolla, treść widoczna od razu.
+// Fundament ruchu wszystkich stron: Lenis (płynne przewijanie) + GSAP ScrollTrigger.
+// Punkt 15 README: to samo wygaszanie wszędzie (power3.out = cubic-bezier(.215,.61,.355,1) w CSS).
+// Przy prefers-reduced-motion: bez Lenisa i sekwencji, treść widoczna od razu.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+gsap.defaults({ ease: 'power3.out', duration: 1 });
 
 const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mqSmall = window.matchMedia('(max-width: 767.98px)');
@@ -16,16 +17,18 @@ export const isSmall = () => mqSmall.matches;
 export const isCoarse = () => mqCoarse.matches;
 export { gsap, ScrollTrigger };
 
+const easeOut3 = (t) => 1 - Math.pow(1 - t, 3); // power3.out
+
 let lenis = null;
 export const getLenis = () => lenis;
 
 const navOffset = () => -(document.querySelector('[data-nav]')?.offsetHeight || 0);
 
 // Przewinięcie do elementu lub pozycji (z Lenisem płynnie, bez niego natychmiast)
-export function scrollTo(target, { offset, duration = 1.6, immediate = false, onComplete } = {}) {
+export function scrollTo(target, { offset, duration = 1.4, immediate = false, onComplete } = {}) {
   const off = offset ?? navOffset();
   if (lenis) {
-    lenis.scrollTo(target, { offset: off, duration, immediate, onComplete, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    lenis.scrollTo(target, { offset: off, duration, immediate, onComplete, easing: easeOut3 });
     return;
   }
   const el = typeof target === 'string' ? document.querySelector(target) : target;
@@ -64,36 +67,14 @@ export function initMotion() {
     history.replaceState(null, '', id);
   });
 
-  initReveal();
   initLoops();
-  initParallax();
 
   // po załadowaniu fontów i obrazów przelicz pozycje wyzwalaczy
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
-// Wejście treści: elementy [data-reveal] wysuwają się partiami, w rytmie przewijania
-function initReveal() {
-  const items = gsap.utils.toArray('[data-reveal]');
-  if (!items.length) return;
-  if (reducedMotion()) {
-    gsap.set(items, { clearProps: 'all', opacity: 1 });
-    return;
-  }
-  const dist = isSmall() ? 22 : 40;
-  gsap.set(items, { opacity: 0, y: dist });
-  ScrollTrigger.batch(items, {
-    start: 'top 90%',
-    once: true,
-    onEnter: (batch) => gsap.to(batch, {
-      opacity: 1, y: 0, duration: isSmall() ? 0.9 : 1.2, ease: 'power3.out',
-      stagger: 0.11, overwrite: true,
-    }),
-  });
-}
-
-// Pętle CSS (np. tło z sześciokątów) pauzują poza ekranem
+// Pętle (paski opinii, animacje CSS) pauzują poza ekranem
 function initLoops() {
   const els = document.querySelectorAll('[data-loop]');
   if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-active')); return; }
@@ -104,17 +85,4 @@ function initLoops() {
     }
   }, { rootMargin: '80px 0px' });
   els.forEach((el) => io.observe(el));
-}
-
-// Paralaksa: [data-parallax="0.15"] przesuwa element wolniej/szybciej niż treść
-function initParallax() {
-  if (reducedMotion()) return;
-  gsap.utils.toArray('[data-parallax]').forEach((el) => {
-    const k = parseFloat(el.dataset.parallax) || 0.1;
-    const amount = (isSmall() ? 0.5 : 1) * k * 100;
-    gsap.fromTo(el, { yPercent: amount }, {
-      yPercent: -amount, ease: 'none',
-      scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: true },
-    });
-  });
 }

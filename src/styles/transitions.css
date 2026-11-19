@@ -1,0 +1,24 @@
+/* ===== Przejścia między podstronami (punkt 1 README, src/js/transitions.js) ===== */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+/* tło między stronami w trakcie przejścia (bez białego błysku) */
+html { background: #0A0A0A; }
+/* pasek nawigacji nie odjeżdża razem ze stroną, tylko się przenika */
+.nav { view-transition-name: cv-nav; }
+/* stara strona jedzie w górę i znika (0,6 s), nowa wysuwa się od dołu */
+::view-transition-old(root) { animation: cv-out .6s cubic-bezier(.55, .055, .675, .19) both; }
+::view-transition-new(root) { animation: cv-in .95s cubic-bezier(.215, .61, .355, 1) .18s both; }
+::view-transition-group(cv-nav) { animation-duration: .5s; }
+@keyframes cv-out { to { transform: translate3d(0, -14vh, 0); opacity: 0; } }
+@keyframes cv-in { from { transform: translate3d(0, 100vh, 0); } }
+
+/* Tytuł strony czeka na swoje wejście (klasa z <head>); zabezpieczenie: po 3 s i tak się pokaże */
+.cv-title-wait [data-page-title] .mega__line { opacity: 0; animation: cv-failsafe .01s linear 3s forwards; }
+@keyframes cv-failsafe { to { opacity: 1; } }
+/* Awaryjne wejście GSAP (przeglądarki bez View Transitions między dokumentami) */
+.is-entering body > main, .is-entering body > .dalej, .is-entering body > .footer { opacity: 0; }
+
+/* „Dalej” gotowe do przejścia (koniec strony): napis lekko się rozjaśnia */
+.dalej.is-armed .dalej__title { opacity: .88; }

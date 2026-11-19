@@ -76,3 +76,7 @@ a.row:focus-visible { outline-offset: 6px; }
 .frame { position: relative; overflow: hidden; }
 .frame > img, .frame > picture, .frame > picture img { width: 100%; height: 100%; object-fit: cover; }
 .frame--ph { background: var(--placeholder); }
+/* paralaksa wewnętrzna (punkt 11): zdjęcie wyższe od ramki o 14%, przesuwane przez GSAP (yPercent ±6) */
+.frame--px img { height: 114% !important; translate: 0 -7%; }
+/* linie tekstu w maskach (SplitText, punkt 12) */
+.split-line { display: block; }

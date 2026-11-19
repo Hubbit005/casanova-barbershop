@@ -1,3 +1,13 @@
-<!-- wstawka src/partials/head.html: preload fontów nagłówków i tekstu (podzbiór latin) -->
+<!-- wstawka src/partials/head.html: stan startowy ruchu (przed pierwszym malowaniem) i preload fontów -->
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.replace('no-js', 'js');
+    try { if (sessionStorage.getItem('cv-enter')) { sessionStorage.removeItem('cv-enter'); d.classList.add('is-entering'); } } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('cv-title-wait');
+    else d.classList.remove('is-entering');
+    window.addEventListener('pagereveal', function (e) { if (e.viewTransition) d.classList.add('vt-in'); });
+  })();
+</script>
 <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/bodoni-moda-latin-400-normal.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/inter-latin-500-normal.woff2" crossorigin />
