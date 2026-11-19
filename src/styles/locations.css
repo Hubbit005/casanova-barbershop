@@ -1,0 +1,60 @@
+/* ===== Lokalizacje (makieta 05_lokalizacje.png, kremowe) ===== */
+.loc-head { text-align: center; padding-inline: var(--pad); }
+
+/* --- Karuzela: środkowe zdjęcie 1040 × 520 (72,2vw), sąsiednie wystają z boków --- */
+.car { --w: 72.2vw; --gap: clamp(14px, 1.7vw, 32px); padding-top: clamp(40px, 4.2vw, 80px); }
+.car__viewport {
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+.car__viewport::-webkit-scrollbar { display: none; }
+.car__viewport.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.car__viewport:focus-visible { outline-offset: -4px; }
+.car__track {
+  display: flex; gap: var(--gap);
+  padding-inline: calc((100vw - var(--w)) / 2);
+  width: max-content;
+}
+.car__slide { flex: 0 0 var(--w); scroll-snap-align: center; }
+.car__frame { aspect-ratio: 1040 / 520; overflow: hidden; }
+.car__frame img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: scale 1s var(--ease); }
+.car__slide:not(.is-current) .car__frame img { scale: 1.04; }
+.car__hint { margin-top: 14px; text-align: center; font-size: 10px; }
+
+/* --- Blok salonu --- */
+.salon { padding: clamp(80px, 8.3vw, 160px) var(--pad) 0; }
+.salon:last-child { padding-bottom: clamp(40px, 4vw, 80px); }
+.salon__bar { position: relative; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 10px; }
+.salon__link { color: var(--fg); min-height: 44px; display: inline-flex; align-items: flex-end; padding-bottom: 2px; }
+.salon__link:hover { color: var(--red); }
+.salon__rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--fg); transform-origin: 0 50%; }
+.salon__name { margin-top: clamp(20px, 2.1vw, 40px); position: relative; z-index: 2; }
+.salon__body {
+  display: grid; grid-template-columns: 38.9vw minmax(0, 1fr);
+  gap: clamp(32px, 4.2vw, 80px);
+  margin-top: clamp(28px, 2.8vw, 54px);
+}
+.salon--right .salon__body { grid-template-columns: minmax(0, 1fr) 38.9vw; }
+.salon--right .salon__photo { order: 2; }
+.salon__photo { aspect-ratio: 560 / 700; position: relative; z-index: 1; }
+.salon__text { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 4px; max-width: 46vw; }
+.salon__info {
+  display: grid; grid-template-columns: minmax(80px, 30%) 1fr; gap: 16px;
+  padding-top: 14px; border-top: 1px solid var(--line-strong);
+  font-size: clamp(11px, .76vw, 14px); font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  line-height: 1.6;
+}
+.salon__info dd { margin: 0; display: grid; gap: 10px; }
+.salon__wide { margin: clamp(48px, 5vw, 96px) calc(-1 * var(--pad)) 0; height: 56.9vw; max-height: 1100px; }
+
+@media (max-width: 767.98px) {
+  .car { --w: 86vw; }
+  .salon__body, .salon--right .salon__body { grid-template-columns: 1fr; }
+  .salon--right .salon__photo { order: 0; }
+  .salon__text { max-width: none; }
+  .salon__wide { height: 80vw; }
+}

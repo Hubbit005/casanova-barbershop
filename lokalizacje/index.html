@@ -16,9 +16,163 @@
   <!-- @include nav active="lokalizacje" theme="light" -->
 
   <main id="tresc">
-    <header class="page-head sec" data-theme="light">
-      <h1 class="mega" style="--s:14.6" data-page-title><span class="mega__line">Nasze</span><span class="mega__line">Salony</span></h1>
+    <header class="page-head loc-head" data-theme="light">
+      <h1 class="mega" id="page-title" style="--s:14.6" data-page-title><span class="mega__line">Nasze</span><span class="mega__line">Salony</span></h1>
     </header>
+
+    <!-- KARUZELA: środkowe zdjęcie 1040 × 520, sąsiednie wystają z boków. Przeciąganie myszą i palcem, przewijanie w bok. -->
+    <section class="car" data-theme="light" aria-label="Zdjęcia salonów">
+      <div class="car__viewport" tabindex="0" role="region" aria-roledescription="karuzela" aria-label="Zdjęcia salonów: przeciągnij lub przewiń w bok" data-carousel>
+        <ul class="car__track">
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 1 z 3">
+            <div class="car__frame">
+            <picture>
+              <source type="image/avif" srcset="../img/salon-lustro-640.avif 640w, ../img/salon-lustro-960.avif 960w, ../img/salon-lustro-1320.avif 1320w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/salon-lustro-640.webp 640w, ../img/salon-lustro-960.webp 960w, ../img/salon-lustro-1320.webp 1320w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/salon-lustro-960.jpg" srcset="../img/salon-lustro-640.jpg 640w, ../img/salon-lustro-960.jpg 960w, ../img/salon-lustro-1320.jpg 1320w" sizes="(max-width: 767.98px) 86vw, 72vw" width="1320" height="1914" loading="lazy" decoding="async" draggable="false" style="object-position:50% 62%"
+                   alt="Stanowisko barberskie w salonie NoVa Park: lustro w czarnej ramie, fotel i półki." />
+            </picture>
+            </div>
+          </li>
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 2 z 3">
+            <div class="car__frame">
+            <picture>
+              <source type="image/avif" srcset="../img/salon-stanowiska-640.avif 640w, ../img/salon-stanowiska-960.avif 960w, ../img/salon-stanowiska-1440.avif 1440w, ../img/salon-stanowiska-1875.avif 1875w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/salon-stanowiska-640.webp 640w, ../img/salon-stanowiska-960.webp 960w, ../img/salon-stanowiska-1440.webp 1440w, ../img/salon-stanowiska-1875.webp 1875w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/salon-stanowiska-1440.jpg" srcset="../img/salon-stanowiska-640.jpg 640w, ../img/salon-stanowiska-960.jpg 960w, ../img/salon-stanowiska-1440.jpg 1440w, ../img/salon-stanowiska-1875.jpg 1875w" sizes="(max-width: 767.98px) 86vw, 72vw" width="1875" height="1250" loading="lazy" decoding="async" draggable="false" style="object-position:50% 60%"
+                   alt="Salon NoVa Park: stanowiska z lustrami, czarne fotele i ściana z logo Martini." />
+            </picture>
+            </div>
+          </li>
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 3 z 3">
+            <div class="car__frame">
+            <picture>
+              <source type="image/avif" srcset="../img/hero-wide-bg-960.avif 960w, ../img/hero-wide-bg-1440.avif 1440w, ../img/hero-wide-bg-1920.avif 1920w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/hero-wide-bg-960.webp 960w, ../img/hero-wide-bg-1440.webp 1440w, ../img/hero-wide-bg-1920.webp 1920w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/hero-wide-bg-1440.jpg" srcset="../img/hero-wide-bg-960.jpg 960w, ../img/hero-wide-bg-1440.jpg 1440w, ../img/hero-wide-bg-1920.jpg 1920w" sizes="(max-width: 767.98px) 86vw, 72vw" width="5504" height="3072" loading="lazy" decoding="async" draggable="false"
+                   alt="Wnętrze w stylu Casanovy: sześciokątne lampy LED, fotele barberskie i dębowe półki (wizualizacja)." />
+            </picture>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <p class="label car__hint" aria-hidden="true">Przeciągnij lub przewiń w bok</p>
+    </section>
+
+    <!-- SALON 1: NoVa Park -->
+    <article class="salon salon--left" data-theme="light" aria-labelledby="salon-1">
+      <div class="salon__bar">
+        <!-- TODO [DO UZUPEŁNIENIA]: link do rezerwacji w salonie NoVa Park (Booksy) -->
+        <a class="label salon__link" href="#" data-booksy>Zarezerwuj wizytę</a>
+        <!-- [Z] mapa: wyszukiwanie centrum handlowego NoVa Park w Mapach Google (bez wymyślonego adresu) -->
+        <a class="label salon__link" href="https://www.google.com/maps/search/?api=1&amp;query=NoVa+Park+Gorz%C3%B3w+Wielkopolski" target="_blank" rel="noopener">Zobacz na mapie<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+        <span class="salon__rule" aria-hidden="true" data-line></span>
+      </div>
+      <h2 class="mega salon__name" id="salon-1" style="--s:11.8" data-title-in data-speed="0.9"><span class="mega__line">NoVa Park</span></h2>
+      <div class="salon__body">
+        <div class="salon__photo frame" data-img data-speed="1.08">
+            <picture>
+              <source type="image/avif" srcset="../img/salon-lustro-640.avif 640w, ../img/salon-lustro-960.avif 960w, ../img/salon-lustro-1320.avif 1320w" sizes="(max-width: 767.98px) 86vw, 39vw" />
+              <source type="image/webp" srcset="../img/salon-lustro-640.webp 640w, ../img/salon-lustro-960.webp 960w, ../img/salon-lustro-1320.webp 1320w" sizes="(max-width: 767.98px) 86vw, 39vw" />
+              <img src="../img/salon-lustro-960.jpg" srcset="../img/salon-lustro-640.jpg 640w, ../img/salon-lustro-960.jpg 960w, ../img/salon-lustro-1320.jpg 1320w" sizes="(max-width: 767.98px) 86vw, 39vw" width="1320" height="1914" loading="lazy" decoding="async" draggable="false"
+                   alt="Salon NoVa Park: lustro w czarnej ramie z podświetleniem, fotel barberski i półki z kosmetykami." />
+            </picture>
+        </div>
+        <div class="salon__text">
+          <!-- TODO [DO UZUPEŁNIENIA]: opis salonu NoVa Park (3–4 zdania) -->
+          <p class="lead lead--lg" data-lines>[DO UZUPEŁNIENIA: 3–4 zdania o&nbsp;salonie w&nbsp;NoVa Park: od kiedy działa, czym się wyróżnia, co klient zobaczy w&nbsp;środku.]</p>
+          <!-- TODO [DO UZUPEŁNIENIA]: adres, telefon i godziny otwarcia salonu NoVa Park -->
+          <dl class="salon__info">
+            <dt class="label">Info</dt>
+            <dd>
+              <p>NoVa Park, [adres]<br />Gorzów Wielkopolski</p>
+              <p>[telefon]</p>
+              <p>pon–pt [godziny] · sob [godziny]</p>
+            </dd>
+          </dl>
+        </div>
+      </div>
+      <div class="salon__wide frame" data-img>
+            <picture>
+              <source type="image/avif" srcset="../img/salon-stanowiska-640.avif 640w, ../img/salon-stanowiska-960.avif 960w, ../img/salon-stanowiska-1440.avif 1440w, ../img/salon-stanowiska-1875.avif 1875w" sizes="100vw" />
+              <source type="image/webp" srcset="../img/salon-stanowiska-640.webp 640w, ../img/salon-stanowiska-960.webp 960w, ../img/salon-stanowiska-1440.webp 1440w, ../img/salon-stanowiska-1875.webp 1875w" sizes="100vw" />
+              <img src="../img/salon-stanowiska-1440.jpg" srcset="../img/salon-stanowiska-640.jpg 640w, ../img/salon-stanowiska-960.jpg 960w, ../img/salon-stanowiska-1440.jpg 1440w, ../img/salon-stanowiska-1875.jpg 1875w" sizes="100vw" width="1875" height="1250" loading="lazy" decoding="async" draggable="false" style="object-position:50% 58%"
+                   alt="Salon NoVa Park: rząd stanowisk z dębowymi blatami, fotele w pelerynach Casanova i recepcja przed ścianą z logo Martini." />
+            </picture>
+      </div>
+    </article>
+
+    <!-- SALON 2: TODO [DO UZUPEŁNIENIA] nazwa, zdjęcia, opis, adres, telefon, godziny -->
+    <article class="salon salon--right" data-theme="light" aria-labelledby="salon-2">
+      <div class="salon__bar">
+        <a class="label salon__link" href="#" data-booksy>Zarezerwuj wizytę</a>
+        <a class="label salon__link" href="#" data-todo-link>Zobacz na mapie</a>
+        <span class="salon__rule" aria-hidden="true" data-line></span>
+      </div>
+      <h2 class="mega salon__name" id="salon-2" style="--s:11.8" data-title-in><span class="mega__line">[Salon 2]</span></h2>
+      <div class="salon__body">
+        <div class="salon__photo frame frame--ph ph" data-img><span class="label">[Zdjęcie salonu 2: do uzupełnienia]</span></div>
+        <div class="salon__text">
+          <p class="lead lead--lg" data-lines>[DO UZUPEŁNIENIA: opis salonu 2.]</p>
+          <dl class="salon__info">
+            <dt class="label">Info</dt>
+            <dd>
+              <p>[adres]</p>
+              <p>[telefon]</p>
+              <p>[godziny]</p>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- SALON 3: TODO [DO UZUPEŁNIENIA] nazwa, zdjęcia, opis, adres, telefon, godziny -->
+    <article class="salon salon--left" data-theme="light" aria-labelledby="salon-3">
+      <div class="salon__bar">
+        <a class="label salon__link" href="#" data-booksy>Zarezerwuj wizytę</a>
+        <a class="label salon__link" href="#" data-todo-link>Zobacz na mapie</a>
+        <span class="salon__rule" aria-hidden="true" data-line></span>
+      </div>
+      <h2 class="mega salon__name" id="salon-3" style="--s:11.8" data-title-in><span class="mega__line">[Salon 3]</span></h2>
+      <div class="salon__body">
+        <div class="salon__photo frame frame--ph ph" data-img><span class="label">[Zdjęcie salonu 3: do uzupełnienia]</span></div>
+        <div class="salon__text">
+          <p class="lead lead--lg" data-lines>[DO UZUPEŁNIENIA: opis salonu 3.]</p>
+          <dl class="salon__info">
+            <dt class="label">Info</dt>
+            <dd>
+              <p>[adres]</p>
+              <p>[telefon]</p>
+              <p>[godziny]</p>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- SALON 4: TODO [DO UZUPEŁNIENIA] nazwa, zdjęcia, opis, adres, telefon, godziny -->
+    <article class="salon salon--right" data-theme="light" aria-labelledby="salon-4">
+      <div class="salon__bar">
+        <a class="label salon__link" href="#" data-booksy>Zarezerwuj wizytę</a>
+        <a class="label salon__link" href="#" data-todo-link>Zobacz na mapie</a>
+        <span class="salon__rule" aria-hidden="true" data-line></span>
+      </div>
+      <h2 class="mega salon__name" id="salon-4" style="--s:11.8" data-title-in><span class="mega__line">[Salon 4]</span></h2>
+      <div class="salon__body">
+        <div class="salon__photo frame frame--ph ph" data-img><span class="label">[Zdjęcie salonu 4: do uzupełnienia]</span></div>
+        <div class="salon__text">
+          <p class="lead lead--lg" data-lines>[DO UZUPEŁNIENIA: opis salonu 4.]</p>
+          <dl class="salon__info">
+            <dt class="label">Info</dt>
+            <dd>
+              <p>[adres]</p>
+              <p>[telefon]</p>
+              <p>[godziny]</p>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </article>
   </main>
 
   <!-- @include dalej href="opinie-i-kontakt/" label="Opinie" theme="light" -->
