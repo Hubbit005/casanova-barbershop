@@ -6,14 +6,20 @@ Projekt koncepcyjny strony Casanova Barbershop z Gorzowa Wielkopolskiego z zapow
 - Oryginalne materiały: `source/` (nie są linkowane na stronie)
 - Generacje Higgsfield i prompty: `source/higgsfield/PROMPTY.md`
 
-## Stan: etap 1 (hero, fundament ruchu, podstrona perfum)
+## Stan: etap v2 (strona wielostronicowa, układ w stylu Hagi)
 
-| Część | Co jest |
-|---|---|
-| Ruch (cała strona) | Lenis (płynne przewijanie) + GSAP ScrollTrigger: wejścia treści, paralaksa, liczniki „5,0” i „8 000”. Na telefonie krótsze sekwencje, przy `prefers-reduced-motion` brak sekwencji i płynnego scrolla. |
-| Hero | Kadr salonu z Higgsfield w trzech warstwach: tło, napis CASANOVA (prawdziwy `h1`), fotel na pierwszym planie, którego zagłówek zasłania dół liter. Wejście: powolny zoom, zapalenie napisu, paralaksa kursora. Przewijanie: scena przypięta, kamera wjeżdża w salon (warstwy z różną prędkością), fotel zjeżdża, napis odpływa, a sekcja Doświadczenie nasuwa się na przyciemnioną scenę. |
-| Zapowiedź perfum | Trzy flakony na postumentach (CSS + wycinki flakonów), światło z góry, wejście przy przewijaniu, przycisk „Zobacz kolekcję”. |
-| `/perfumy/` | Jeden przypięty film sterowany przewijaniem (skill scroll-craft, tryb worldflight, silnik w `src/vendor/scrollcraft/`). Start: trzy flakony na postumentach z czarnego marmuru. Dla każdego zapachu: flakon unosi się i wyjeżdża do widza, zawisa lekko przekrzywiony, obraca się o 360°, obok wjeżdżają nuty, historia, flakon, 100 ml, cena i premiera; potem wraca na postument. Kolejne odcinki łączą wspólne klatki start/koniec i przenikanie. Klik flakonu lub Nº1/Nº2/Nº3 w pasku: szybki skok do obrotu tego flakonu. Na końcu formularz zapisu (walidacja, bez wysyłki). Telefon: film 16:9 w górnej części ekranu, wersje 720p. |
+Źródło prawdy: `docs/projekt-v2/README.md` i plansze PNG w tym folderze (makieta z Penpota).
+
+| Strona | Adres (dev) | Co jest |
+|---|---|---|
+| Strona główna | `/casanova-barbershop/` | Hero z napisem CASANOVA (Bodoni Moda) za fotelem i ruchem kamery, kremowe pasmo „Doświadczenie Casanova” (lista z linią, hover: czerwona linia), KOLEKCJA Nº na zdjęciu flakonów, opinie z dwoma paskami bez końca i trzema cytatami. |
+| O nas | `/o-nas/` | CASANOVA i BARBERSHOP na zdjęciu salonu, historia, wnętrze, „Cztery salony. Jeden standard.”, BARBERZY (placeholdery), „Dalej: Perfumy”. |
+| Perfumy | `/perfumy/` | Lot flakonów z etapu 1 bez zmian; nowa nawigacja i stopka. |
+| Usługi | `/uslugi/` | USŁUGI, lista z cenami, okrągłe zdjęcie usługi przy kursorze, „Pełny cennik”. |
+| Lokalizacje | `/lokalizacje/` | NASZE SALONY, karuzela zdjęć (przeciąganie, przewijanie w bok), NoVa Park + salony 2–4, „Dalej: Opinie”. |
+| Opinie i kontakt | `/opinie-i-kontakt/` | 5,0 i pięć opinii, czarny blok kontaktu z przyciskiem Booksy. |
+
+Ruch (README v2, sekcja 5, punkty 1–15): przejścia między podstronami (View Transitions, awaryjnie GSAP), tytuły wstające z przechylenia, zdjęcia odsłaniane od dołu z paralaksą wewnętrzną, tekst linijka po linijce, linie rysowane od lewej, „Dalej” przewijaniem, pasek chowany przy przewijaniu w dół, Lenis wszędzie. Telefon: lżejsze wersje. `prefers-reduced-motion`: bez przejść, paralaksy i ruchu pasków.
 
 ## Uruchomienie
 
@@ -28,7 +34,7 @@ npm run dev       # http://localhost:5173/casanova-barbershop/
 ```
 
 ```bash
-npm run build     # build produkcyjny do dist/ (strona główna + perfumy/)
+npm run build     # build produkcyjny do dist/ (6 stron)
 ```
 
 ```bash
@@ -54,35 +60,37 @@ npm run images
 | `scripts/build_images.py` | Obraz Open Graph, wycinki flakonów i ilustracje usług (AVIF + WebP, `srcset`). |
 | `scripts/cut_bottles.py` | Wycina flakony i etykiety z kart katalogowych (`source/perfumy/`). |
 | `scripts/crop_svgs.mjs` | Przycina ilustracje SVG. |
+| `scripts/salon_images.py` | Warianty zdjęć salonu NoVa Park z `source/salon/` (AVIF/WebP/JPEG) dla stron v2. |
 | `scripts/shots.mjs`, `scripts/shots-perfume.mjs` | Zrzuty kadrów (Playwright) w punktach przewijania i kluczowych momentach podstrony perfum. |
 
 ## Struktura
 
 ```
-index.html                  strona główna
-perfumy/index.html          podstrona perfum (rozdziały zapachów, formularz)
+index.html, o-nas/, perfumy/, uslugi/, lokalizacje/, opinie-i-kontakt/   strony (index.html w każdym folderze)
+vite.config.js              wejścia stron + plugin wstawek HTML (<!-- @include nav active="o-nas" -->)
 src/
-  main.js, perfumy.js       wejścia obu stron
+  partials/                 head, nav, footer, dalej: wspólne kawałki HTML (bez kopiowania między stronami)
+  pages/                    wejście JS każdej strony (home, o-nas, perfumy, uslugi, lokalizacje, opinie-i-kontakt)
   js/
-    motion.js               Lenis + ScrollTrigger, reduced-motion, wejścia treści, paralaksa
+    common.js               wspólny start: style bazowe, Lenis, nawigacja, stopka, przejścia, wejścia treści
+    motion.js               Lenis + ScrollTrigger, jedno wygaszanie (power3.out), reduced motion
+    transitions.js          przejścia między podstronami, „Dalej” przewijaniem
+    reveal.js               tytuły z przechylenia, zdjęcia od dołu, linie tekstu, linie 1 px, paralaksa
+    nav.js                  kolor paska wg sekcji, chowanie przy przewijaniu, menu pełnoekranowe
     hero.js                 wjazd kamery w salon, paralaksa kursora
-    counters.js, teaser.js  liczniki, zapowiedź perfum
-    nav.js, toast.js, carousel.js
-    perfumes-data.js        kolory płynów i etykiety do 3D
-    perfume/
-      app.js                start sceny, przyciski nad flakonami, opisy detali, przełącznik
-      scene.js              scena Three.js (postumenty, światła, snopy, kurz)
-      bottle.js             model flakonu
-      sequence.js           oś czasu przewijania (klatki kluczowe przy panelach, przeloty)
-      form.js               formularz zapisu na premierę
-  styles/                   base, nav, hero, experience, teaser, services, reviews, footer, perfume-page
+    marquee.js              paski opinii
+    hover-media.js          okrągłe zdjęcie przy kursorze (Usługi)
+    salon-carousel.js       karuzela salonów
+    newsletter.js, toast.js zapis e-mail w stopce, linki demo
+    perfume/                lot flakonów i formularz (etap 1)
+  styles/                   fonts, base (tokeny, motywy), nav, components, footer, transitions + po pliku na stronę
 public/img/                 obrazy strony (AVIF/WebP/JPEG)
-source/higgsfield/          oryginały z Higgsfield + PROMPTY.md (koszty, prompty)
+source/                     oryginały (nie są linkowane)
 ```
 
 ## Higgsfield
 
-Prompty, pliki i koszty: `source/higgsfield/PROMPTY.md`. Łącznie wydane **629 kredytów** (saldo 661,83 → 32,83).
+Prompty, pliki i koszty: `source/higgsfield/PROMPTY.md`. Łącznie wydane **629 kredytów** (saldo 661,83 → 32,83). Etap v2: **0 kredytów** (bez generacji, tylko zdjęcia z repozytorium).
 
 | Co | Model | Kredyty |
 |---|---|---|
@@ -96,37 +104,38 @@ W kodzie każde miejsce ma komentarz `TODO [DO UZUPEŁNIENIA]` i czytelny placeh
 
 | Co | Gdzie |
 |---|---|
-| Link do profilu Booksy (wszystkie „Zarezerwuj”, „Pełny cennik”) | `BOOKSY_URL` w `src/js/toast.js` |
-| Dokładna cena perfum (brief: 199–299 zł) | `perfumy/index.html`, panele „Cena” |
-| Wysokość rabatu premierowego | `perfumy/index.html`, sekcja Zapis |
-| Termin premiery (teraz „Wkrótce”) | `perfumy/index.html` |
-| Nuty, opisy i historie zapachów (obecnie propozycja [Z]) | `perfumy/index.html` |
-| Gdzie trafiają zapisy na premierę, administrator danych, polityka prywatności | `src/js/perfume/form.js`, `perfumy/index.html` |
-| Cena usługi „Broda i golenie” | `index.html`, sekcja Usługi |
-| Prawdziwe opinie z Booksy (3–5) | `index.html`, sekcja Opinie |
-| Barberzy: imiona, specjalizacje, zdjęcia, linki | `index.html`, `[data-barbers]` |
-| Adresy i godziny trzech pozostałych salonów, telefon, Instagram, Facebook | `index.html`, stopka |
-| Opis efektu hero z filmu referencyjnego | brief, etap 1 |
+| Link do profilu Booksy (Rezerwacja, Zarezerwuj, Pełny cennik, wiersze usług) | `BOOKSY_URL` w `src/js/toast.js` |
+| Adresy profili Instagram i Facebook, polityka prywatności | `src/partials/footer.html`, `opinie-i-kontakt/` |
+| Usługa zapisu e-mail w stopce i zgoda RODO | `src/js/newsletter.js`, `src/partials/footer.html` |
+| Cena usługi „Broda i golenie” | `uslugi/index.html` |
+| Prawdziwe opinie z Booksy (3 na stronie głównej, 5 na Opiniach) | `index.html`, `opinie-i-kontakt/index.html` |
+| Rok założenia i historia salonu | `o-nas/index.html` |
+| Barberzy: zdjęcia, imiona, role, opisy | `o-nas/index.html` |
+| NoVa Park: opis, adres, telefon, godziny | `lokalizacje/index.html` |
+| Salony 2–4: nazwy, zdjęcia, opisy, adresy, telefony, godziny, mapy | `lokalizacje/index.html`, `opinie-i-kontakt/index.html` |
+| Telefon i e-mail kontaktowy | `opinie-i-kontakt/index.html` |
+| Perfumy: cena, rabat premierowy, termin premiery, nuty, administrator danych | `perfumy/index.html`, `src/js/perfume/form.js` |
 | Zgoda właściciela na użycie marki i realistycznych wizualizacji salonu | — |
 
-## Odchylenia od briefu
+## Odchylenia od makiety v2 i decyzje [Z]
 
-- **Hero na telefonie** używa tego samego kadru szerokiego, przyciętego do środka (bez osobnej generacji pionowej). Zagłówek fotela wypada wtedy szeroko i nadal zasłania dół liter.
-- **Lampy w hero są sześciokątne** (jak w briefie), choć prawdziwy salon ma liniowe lampy w jodełkę; reszta wnętrza wzorowana na zdjęciach z `source/salon/`.
-- **Tło B nie pokrywa się z kadrem A piksel w piksel** (model lekko oddalił kadr). Fotel jest ucięty dolną krawędzią, więc nie widać styku z podłogą.
-- **Zapowiedź perfum na stronie głównej** jest w CSS z wycinków flakonów, nie w 3D: strona główna nie ładuje Three.js (wydajność).
-- **Przewijanie podstrony prowadzi przez wszystkie trzy zapachy po kolei**; kliknięcie flakonu przelatuje do jego rozdziału.
-- **Zrzuty w `docs/zrzuty/etap1/` i pomiar Lighthouse nie zostały wykonane** (decyzja w trakcie etapu, żeby oszczędzać limit). Skrypty zrzutów są gotowe.
-- Czerwień małego tekstu na czerni: `#E5423C` zamiast `#C8231F` (kontrast WCAG AA).
+- **Napis CASANOVA w hero w Bodoni Moda** (decyzja z 19.11.2026). Linia bazowa wyliczona z metryk fontu: oparcie fotela zasłania dolną 1/3 wersalików.
+- **Pasek nawigacji** chowa się przy przewijaniu w dół i wraca w górę z tłem w kolorze sekcji pod nim (punkt 14). Kolor napisów zmienia się sam nad czarnymi i kremowymi sekcjami.
+- **Powrót na stronę główną**: pasek nie ma logo, więc link jest w menu na telefonie („Strona główna”) i w stopce („Casanova Barbershop”) [Z].
+- **Małe teksty**: opisy w nawiasach 10 px zamiast 9 px, szare etykiety w kolorze `#6B655D` / 64% bieli zamiast 60–70% krycia (kontrast WCAG AA).
+- **Karuzela salonów**: trzy zdjęcia (dwa prawdziwe z NoVa Park + wizualizacja wnętrza z hero, opisana w `alt` jako wizualizacja). Innych zdjęć salonów nie ma.
+- **„Zobacz na mapie” dla NoVa Park** otwiera wyszukiwanie „NoVa Park Gorzów Wielkopolski” w Mapach Google (bez wymyślonego adresu) [Z]. Salony 2–4: toast.
+- **Salony 2–4** w układzie NoVa Park, ale bez zdjęcia na pełną szerokość (brak materiału).
+- **Paski opinii**: jedna fraza przejeżdża w ok. 40 s [Z]; przy szybkim przewijaniu do ok. 4× szybciej.
+- **Zapis e-mail w stopce**: tylko walidacja i komunikat, bez zgody RODO (nic nie jest wysyłane). Przed wdrożeniem trzeba dodać zgodę i usługę.
+- **Bez formularza kontaktowego** na Opiniach i kontakcie [Z] (jak w makiecie).
+- Etykiety projektanta z makiety (np. „pasek 1 jedzie powoli w lewo”) nie trafiły na stronę.
 
 ## Znane ograniczenia
 
-- Podstrona perfum: sprawdzony tylko `npm run build`, bez przeglądarki i zrzutów (decyzja w trakcie pracy). Okna tekstu są przypięte do odcinków filmu wyliczeniowo i mogą wymagać dostrojenia na żywo.
-- W obrotach Nº1 i Nº3 przez ok. 1 s ścianka szkła robi się jasna od odblasku (płyn zostaje w kolorze, etykieta ostra). Nie było już kredytów na kolejne powtórki.
+- **Etap v2 sprawdzony tylko przez `npm run build`**, bez przeglądarki, zrzutów i Lighthouse (decyzja z 18.11.2026). Odstępy i nachodzenie zdjęć na tytuły są przeliczone z makiety i mogą wymagać dostrojenia na żywo.
+- **Przejście View Transitions** działa w przeglądarkach z obsługą `@view-transition` między dokumentami (Chrome/Edge 126+, Safari 18.2+). W pozostałych (np. Firefox) działa wersja GSAP. Wykrywanie opiera się na `CSSViewTransitionRule`.
+- **„Dalej” przewijaniem** reaguje na kółko i trackpad; z klawiatury i na dotyku działa klik.
+- **Podstrona perfum**: wysokość paska nawigacji v2 jest większa (ok. 96 px przy 1440), teksty lotu zachowują stare odstępy.
 - Strona perfum waży ok. 42 MB wideo na komputerze (ok. 18 MB na telefonie); każdy odcinek ładuje się dopiero w pobliżu.
-
-- Scena 3D i sekwencja były oglądane tylko na kilku zrzutach komputerowych (1440 px). Kadrowanie na telefonie i tablecie (pionowo) jest wyliczane, ale nie zostało obejrzane; tak samo poprawki światła (postumenty, posadzka, szkło) po ostatnich zrzutach.
-- Lighthouse nie był mierzony. Three.js to ok. 139 KB gzip, ładowany leniwie po wczytaniu strony.
-- Przy ograniczonym ruchu i bez WebGL podstrona perfum nie pokazuje 3D: tło jest statyczne, przyciski przewijają do rozdziałów.
-- Model flakonu jest uproszczony (bryła płynu, sznurek z rurek, etykieta jako tekstura). Na telefonie szkło bez transmisji.
-- Przy zmianie szerokości okna oś czasu podstrony perfum jest przebudowywana; podczas przelotu po kliknięciu przewijanie jest na chwilę wstrzymane.
+- W obrotach Nº1 i Nº3 przez ok. 1 s ścianka szkła robi się jasna od odblasku (etap 1).
