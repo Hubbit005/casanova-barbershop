@@ -145,11 +145,23 @@ Obecna podstrona zostaje. Zmieniasz tylko nawigację (nowa, z aktywną pozycją 
 1. **Przejście między podstronami.** Klik w menu: obecna strona jedzie w górę i znika (ok. 0,6 s). Nowa wysuwa się od dołu. Tytuł strony wjeżdża ostatni, z lekkim przechyleniem w 3D (rotateX ok. 40–60°, origin na dole), i prostuje się na miejscu. Potem po kolei pojawiają się linia, podtytuł i zdjęcie. Technicznie: View Transitions API między dokumentami (`@view-transition { navigation: auto; }`), a tam, gdzie nie działa, GSAP: animacja wyjścia, potem `location.href`, a na nowej stronie animacja wejścia.
 2. **Wielki tytuł i zdjęcie, które na niego nachodzi.** Przy przewijaniu zdjęcie jedzie szybciej niż tytuł (paralaksa), więc odsłania się od dołu. Dotyczy O nas, perfum na stronie głównej i salonów w Lokalizacjach.
 3. **„Dalej”.** Klik przenosi tym samym przejściem co w punkcie 1.
-4. **Listy z hoverem** (Usługi, Doświadczenie): jak w 4.4.3.
+4. **Listy z hoverem:** na `/uslugi/` jak w 4.4.3 (okrągłe zdjęcie przy kursorze i czerwona linia). Pasmo „Doświadczenie” na stronie głównej jest bez zdjęcia: hover zmienia tylko linię wiersza na czerwoną.
 5. **Karuzela salonów:** przeciąganie myszą i palcem, przewijanie w bok.
 6. **Pasek opinii:** dwa rzędy, górny w lewo, dolny w prawo, bez końca. Przy szybkim przewijaniu strony lekko przyspiesza.
 7. **Poświata** dużych jasnych napisów jak w hero, jakby świeciły jak LED-y z sufitu salonu.
 8. `prefers-reduced-motion`: bez przejść 3D, bez paralaksy, paski opinii stoją.
+
+### Szczegóły ruchu podpatrzone u Hagi
+
+9. **Tytuł wjeżdża także przy przewijaniu**, nie tylko przy wejściu na stronę. Każdy wielki tytuł sekcji (BARBERZY, KOLEKCJA Nº, nazwy salonów, „Usługi / Master Barber”) przy wejściu w ekran wstaje z przechylenia: `rotateX` ok. 50° → 0°, lekki ruch w górę, origin na dole, ok. 1 s, `power3.out`.
+10. **„Dalej” jako przejście przewijaniem.** Gdy użytkownik dojeżdża do końca strony, wielki napis następnej strony rozciąga się i pochyla w perspektywie (`skew` i `scaleY` rosną z postępem przewijania). Po dojechaniu do końca i jeszcze jednym ruchu kółkiem następuje przejście z punktu 1. Klik działa zawsze.
+11. **Zdjęcia odsłaniają się od dołu:** `clip-path: inset(100% 0 0 0)` → `inset(0)` i jednocześnie skala 1,15 → 1, ok. 1,2 s. Przy dalszym przewijaniu zdjęcie wewnątrz ramki jedzie wolniej niż ramka (paralaksa wewnętrzna 10–15%).
+12. **Tekst wchodzi linijka po linijce:** każda linia akapitu w masce, wjazd od dołu o 100% wysokości linii, 0,06 s opóźnienia między liniami.
+13. **Linie 1 px rysują się od lewej do prawej** (`scaleX` 0 → 1), etykiety pojawiają się chwilę po linii.
+14. **Pasek nawigacji** chowa się przy przewijaniu w dół i wraca przy przewijaniu w górę. Na górze strony zawsze widoczny.
+15. **Płynne przewijanie Lenis na wszystkich stronach**, z tym samym wygaszaniem (easing) we wszystkich animacjach.
+
+Na telefonie punkty 9, 11 i 12 w lżejszej wersji (bez `rotateX`, tylko przesunięcie i przezroczystość), punkt 10 tylko jako klik.
 
 ## 6. Zdjęcia
 

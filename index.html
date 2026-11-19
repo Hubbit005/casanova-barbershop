@@ -20,32 +20,10 @@
         imagesrcset="img/hero-wide-bg-960.avif 960w, img/hero-wide-bg-1440.avif 1440w, img/hero-wide-bg-1920.avif 1920w, img/hero-wide-bg-2752.avif 2752w"
         imagesizes="(min-aspect-ratio: 43/24) 100vw, 179svh" fetchpriority="high" />
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/pages/home.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#tresc">Przejdź do treści</a>
-
-  <!-- NAWIGACJA: bez logo i bez nazwy marki (nazwa tylko w hero i stopce) -->
-  <header class="nav" data-nav>
-    <div class="nav__bar">
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
-        <span class="nav__toggle-lines" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
-      <nav class="nav__menu" id="nav-menu" aria-label="Główna nawigacja" data-nav-menu>
-        <ul class="nav__links">
-          <li><a href="#doswiadczenie">Doświadczenie</a></li>
-          <li><a href="perfumy/">Perfumy</a></li>
-          <li><a href="#uslugi">Usługi</a></li>
-          <li><a href="#opinie">Opinie</a></li>
-          <li><a href="#barberzy">Barberzy</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
-        </ul>
-      </nav>
-      <!-- TODO [DO UZUPEŁNIENIA]: link do profilu Booksy -->
-      <a class="btn btn--red btn--sm nav__cta" href="#" data-booksy>Zarezerwuj</a>
-    </div>
-  </header>
+<body data-theme="dark">
+  <!-- @include nav active="start" theme="dark" -->
 
   <main id="tresc">
     <!-- 1. HERO: trzy warstwy (tło salonu, napis, fotel na pierwszym planie).
@@ -279,51 +257,6 @@
     </section>
   </main>
 
-  <!-- 4.7 STOPKA (cel linku „Kontakt”) -->
-  <footer class="footer" id="kontakt" aria-labelledby="footer-brand">
-    <div class="footer__inner">
-      <div class="footer__brand">
-        <p class="footer__logo" id="footer-brand">CASANOVA</p>
-        <p class="footer__claim">Barbershop w Gorzowie Wielkopolskim. Rezerwacja przez Booksy.</p>
-        <a class="btn btn--red btn--sm" href="#" data-booksy>Zarezerwuj</a>
-      </div>
-      <nav class="footer__col" aria-labelledby="f-salony">
-        <h2 class="footer__h" id="f-salony">Salony</h2>
-        <ul>
-          <li>NoVa Park</li>
-          <!-- TODO [DO UZUPEŁNIENIA]: nazwy i adresy pozostałych salonów -->
-          <li class="footer__todo">[Salon 2: do uzupełnienia]</li>
-          <li class="footer__todo">[Salon 3: do uzupełnienia]</li>
-          <li class="footer__todo">[Salon 4: do uzupełnienia]</li>
-        </ul>
-      </nav>
-      <nav class="footer__col" aria-labelledby="f-strona">
-        <h2 class="footer__h" id="f-strona">Strona</h2>
-        <ul>
-          <li><a href="#doswiadczenie">Doświadczenie</a></li>
-          <li><a href="perfumy/">Perfumy</a></li>
-          <li><a href="#uslugi">Usługi</a></li>
-          <li><a href="#opinie">Opinie</a></li>
-          <li><a href="#barberzy">Barberzy</a></li>
-        </ul>
-      </nav>
-      <div class="footer__col">
-        <h2 class="footer__h">Kontakt</h2>
-        <ul>
-          <!-- TODO [DO UZUPEŁNIENIA]: numer telefonu i adresy profili społecznościowych -->
-          <li class="footer__todo">[Telefon: do uzupełnienia]</li>
-          <li><a href="#" data-todo-link>Instagram</a></li>
-          <li><a href="#" data-todo-link>Facebook</a></li>
-          <li><a href="#" data-booksy>Booksy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bar">
-      <p>© 2026 Casanova Barbershop</p>
-      <p class="footer__note">Projekt koncepcyjny. Nie jest oficjalną stroną Casanova Barbershop.</p>
-    </div>
-  </footer>
-
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <!-- @include footer theme="light" -->
 </body>
 </html>

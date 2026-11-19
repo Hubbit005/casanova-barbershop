@@ -1,0 +1,15 @@
+# Graf tylko z kodu: src/, index.html, strony, vite.config.js, scripts/
+node_modules/
+public/
+source/
+docs/
+dist/
+.claude/
+.github/
+graphify-out/
+*.md
+*.json
+*.woff2
+*.svg
+*.png
+*.jpg

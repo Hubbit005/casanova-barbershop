@@ -1,0 +1,78 @@
+/* ===== Wspólne elementy v2: wielkie tytuły, „Dalej”, listy z linią, sekcje ===== */
+
+/* --- Wielki tytuł strony / sekcji ---
+   Bodoni 400, wersaliki, 190–240 px przy 1440 (--s = rozmiar w vw przy 1440, np. 240/1440 = 16.7).
+   Każda linia to osobny .mega__line (wjeżdża w 3D osobno). Na ciemnym tle poświata jak w hero. */
+.mega {
+  --s: 14;
+  display: block;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.25rem, calc(var(--s) * 1vw), calc(var(--s) * 19.2px));
+  line-height: .86;
+  letter-spacing: -.02em;
+  text-transform: uppercase; text-align: center;
+  perspective: 80vw;
+}
+.mega__line { display: block; white-space: nowrap; transform-origin: 50% 100%; }
+[data-theme="dark"] .mega { color: #FBF8F2; text-shadow: var(--glow); }
+
+/* --- Sekcje --- */
+.sec { position: relative; padding: clamp(80px, 8.33vw, 160px) var(--pad); }
+.page-head { padding-top: calc(var(--nav-h) + clamp(28px, 4.2vw, 80px)); }
+
+/* --- Lista wierszy: nazwa (opis) ——— linia ——— wartość ---
+   --split: gdzie zaczyna się linia (ułamek szerokości listy). Hover: linia czerwona. */
+.rows { --split: 43.75%; display: grid; }
+.row {
+  position: relative;
+  display: grid; grid-template-columns: var(--split) minmax(0, 1fr) auto;
+  align-items: center; column-gap: clamp(16px, 2.1vw, 40px);
+  min-height: clamp(40px, 3.06vw, 58px);
+}
+.row__head { display: flex; align-items: baseline; gap: clamp(14px, 2.5vw, 48px); min-width: 0; }
+.row__name, .row__value {
+  font-family: var(--sans); font-weight: 500;
+  font-size: clamp(12px, .9vw, 17px); letter-spacing: .03em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.row__value { justify-self: end; }
+.row__note {
+  font-size: clamp(10px, .63vw, 12px); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted);
+}
+.row__line {
+  display: block; height: 1px; background: var(--fg);
+  transform-origin: 0 50%;
+  transition: background-color .4s var(--ease);
+}
+.row:hover .row__line, .row:focus-within .row__line, .row.is-active .row__line { background: var(--red); }
+a.row { cursor: pointer; }
+a.row:focus-visible { outline-offset: 6px; }
+
+@media (max-width: 767.98px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "head value" "line line";
+    row-gap: 12px; padding: 16px 0 0;
+  }
+  .row__head { grid-area: head; flex-direction: column; gap: 4px; }
+  .row__value { grid-area: value; align-self: start; }
+  .row__line { grid-area: line; }
+  .row__name { white-space: normal; }
+}
+
+/* --- „Dalej”: słowo + nazwa następnej strony (Bodoni 150 px przy 1440) --- */
+.dalej { padding: clamp(80px, 9.7vw, 186px) var(--pad) clamp(64px, 6.9vw, 132px); text-align: center; overflow: clip; }
+.dalej__link { display: inline-block; }
+.dalej__kicker {
+  display: block; margin-bottom: .5em;
+  font-family: var(--display); font-size: clamp(17px, 1.53vw, 29px);
+}
+.dalej__title { --s: 10.4; transform-origin: 50% 100%; transition: opacity .4s var(--ease); }
+.dalej__link:hover .dalej__title { opacity: .82; }
+.dalej__link:focus-visible { outline-offset: 12px; }
+
+/* --- Ramka zdjęcia (odsłanianie i paralaksa wewnętrzna, src/js/reveal.js) --- */
+.frame { position: relative; overflow: hidden; }
+.frame > img, .frame > picture, .frame > picture img { width: 100%; height: 100%; object-fit: cover; }
+.frame--ph { background: var(--placeholder); }

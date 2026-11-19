@@ -1,4 +1,6 @@
 import './vendor/scrollcraft/scrollcraft.css';
+import './styles/fonts.css';
+import './styles/fonts-cormorant.css';
 import './styles/base.css';
 import './styles/nav.css';
 import './styles/perfume-page.css';
