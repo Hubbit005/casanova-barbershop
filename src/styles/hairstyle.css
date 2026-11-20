@@ -1,0 +1,125 @@
+/* ===== Dobierz fryzurę (docs/projekt-v3/05_dobierz_fryzure.png, kremowa, wymiary dla 1440 px) ===== */
+.df-head { text-align: center; padding-inline: var(--pad); padding-bottom: clamp(40px, 4vw, 76px); }
+.df-head__lead {
+  max-width: 46ch; margin: clamp(28px, 3vw, 58px) auto 0;
+  font-family: var(--sans); font-size: clamp(15px, 1.25vw, 20px); line-height: 1.5;
+}
+.df-head__privacy { margin-top: 18px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+
+.df__h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.6vw, 50px); line-height: 1.1; }
+
+/* Trzy kroki (lewo) + ciemny panel narzędzia (prawo) */
+.df {
+  display: grid; grid-template-columns: minmax(0, 29fr) minmax(0, 54fr);
+  column-gap: clamp(32px, 3.9vw, 76px); row-gap: clamp(40px, 4vw, 76px);
+  align-items: start; padding-top: clamp(32px, 3vw, 58px);
+}
+.df__list { margin-top: clamp(24px, 3vw, 58px); }
+.df__list li { display: grid; grid-template-columns: 34px 1fr; gap: 0 12px; padding: 18px 0 28px; border-top: 1px solid var(--line); }
+.df__n { font-family: var(--display); font-size: 30px; line-height: 1; }
+.df__list h3 { font-family: var(--sans); font-size: 15px; font-weight: 500; }
+.df__list p { margin-top: 4px; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+.tool { background: var(--black); color: var(--white); padding: clamp(22px, 2.8vw, 40px); }
+.tool__consent { display: flex; gap: 12px; align-items: flex-start; font-family: var(--sans); font-size: 13px; line-height: 1.5; cursor: pointer; }
+.tool__consent input {
+  appearance: none; flex: none; width: 18px; height: 18px; margin-top: 1px;
+  border: 1px solid rgba(247, 245, 241, .7); background: transparent; cursor: pointer;
+  display: grid; place-items: center;
+}
+.tool__consent input:checked { background: var(--white); }
+.tool__consent input:checked::after { content: ''; width: 9px; height: 5px; border: solid var(--ink); border-width: 0 0 1.5px 1.5px; transform: translateY(-1px) rotate(-45deg); }
+.tool__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: clamp(22px, 2.4vw, 46px); }
+.tool__buttons .btn { width: 100%; }
+.btn:disabled { opacity: .38; cursor: not-allowed; }
+.tool__preview {
+  position: relative; margin-top: 18px; aspect-ratio: 486 / 360;
+  background: #141210; overflow: hidden;
+  display: grid; place-items: center; color: rgba(247, 245, 241, .6);
+}
+.tool__video, .tool__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tool__video { transform: scaleX(-1); } /* podgląd jak w lustrze */
+.tool__canvas { object-fit: contain; background: #0c0b0a; }
+.tool__oval { position: absolute; left: 50%; top: 8%; width: 30%; height: auto; transform: translateX(-50%); z-index: 2; pointer-events: none; }
+.tool__preview.has-photo:not(.is-live) .tool__oval { opacity: 0; }
+.tool__hint { position: absolute; left: 0; right: 0; bottom: 8%; z-index: 2; text-align: center; font-family: var(--sans); font-size: 13px; padding: 0 16px; }
+.tool__hint-small { margin-top: 4px; font-size: 11px; color: rgba(247, 245, 241, .45); }
+.tool__live { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 3; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.tool__live .btn { --h: 44px; padding: 0 18px; }
+.is-live .tool__hint { bottom: 76px; }
+.tool__msg { margin-top: 18px; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: rgba(247, 245, 241, .62); }
+.tool__msg.is-error { color: var(--white); }
+
+/* Kafelki kształtów: zawsze aktywne, zaznaczony ma ciemne tło */
+.df__shapes { grid-column: 1 / -1; }
+.shapes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1vw, 16px); margin-top: clamp(20px, 2vw, 38px); }
+.shape {
+  width: 100%; min-height: clamp(110px, 10.4vw, 152px);
+  display: grid; place-items: center; align-content: center; gap: 14px;
+  border: 1px solid var(--line); font-family: var(--sans); font-size: 13px;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.shape:hover { border-color: var(--fg); }
+.shape[aria-pressed="true"] { background: #161412; color: var(--white); border-color: #161412; }
+
+/* Wynik */
+.df-result { padding: clamp(24px, 2.4vw, 46px) var(--pad) clamp(64px, 6vw, 116px); outline: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.df-result.is-entering { opacity: 0; transform: translate3d(0, 28px, 0); }
+.df-result.is-swap [data-result-name], .df-result.is-swap .cards { animation: df-swap .6s var(--ease) both; }
+@keyframes df-swap { from { opacity: 0; } to { opacity: 1; } }
+.df-result__head {
+  display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 52fr); column-gap: 32px; align-items: end;
+  padding-bottom: clamp(28px, 2.8vw, 52px); border-bottom: 1px solid var(--line);
+}
+.df-result__label { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.df-result__name { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 4.45vw, 86px); line-height: 1.05; }
+.df-result__desc { max-width: 56ch; font-family: var(--sans); font-size: 15px; line-height: 1.55; padding-bottom: .4em; }
+.df-result__block { margin-top: clamp(48px, 5vw, 96px); }
+.df-result__bhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: center; }
+.df-result__bhead p { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 52ch; }
+
+.cards { display: grid; gap: clamp(10px, 1vw, 16px); margin-top: clamp(22px, 2.2vw, 42px); }
+.cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr auto; align-content: start;
+  min-height: clamp(200px, 17.4vw, 250px);
+  padding: clamp(18px, 1.6vw, 24px);
+  background: #FAF8F4; border: 1px solid rgba(22, 20, 18, .12);
+}
+.card__kind { font-family: var(--sans); font-size: 11px; color: var(--muted); }
+.card__num {
+  position: absolute; right: clamp(14px, 1.2vw, 22px); top: clamp(10px, .9vw, 16px);
+  font-family: var(--display); font-size: clamp(38px, 3.3vw, 60px); line-height: 1; color: #D8D1C6;
+}
+.card__name { margin-top: clamp(18px, 1.8vw, 30px); padding-right: 3.2em; font-family: var(--display); font-weight: 400; font-size: clamp(20px, 1.7vw, 30px); line-height: 1.15; }
+.card__desc { margin-top: 10px; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.card__tags { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 11px; color: var(--muted); }
+
+/* Ciemny pasek „Wynik to punkt wyjścia.” */
+.df-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  padding: clamp(40px, 4.4vw, 84px) var(--pad);
+}
+.df-cta__title { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.6vw, 50px); line-height: 1.1; }
+.df-cta p { margin-top: 10px; max-width: 54ch; font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--muted); }
+.df-cta .btn { min-width: clamp(220px, 15.6vw, 300px); }
+.df-disclaimer { padding: 20px var(--pad) 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .df-result { transition: none; }
+}
+@media (max-width: 1023.98px) {
+  .df { grid-template-columns: 1fr; }
+  .shapes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .df-result__head, .df-result__bhead { grid-template-columns: 1fr; row-gap: 14px; }
+}
+@media (max-width: 559.98px) {
+  .tool__buttons { grid-template-columns: 1fr; }
+  .tool__preview { aspect-ratio: 3 / 4; }
+  .tool__oval { width: 50%; }
+  .shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards--3, .cards--4 { grid-template-columns: 1fr; }
+}
