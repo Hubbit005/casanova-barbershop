@@ -61,43 +61,91 @@
         <div class="hero__fade" aria-hidden="true" data-hero-fade></div>
         <div class="hero__content" data-hero-content>
           <div class="hero__cta">
-            <!-- TODO [DO UZUPEŁNIENIA]: link do profilu Booksy -->
-            <a class="btn btn--red" href="#" data-booksy>Zarezerwuj</a>
+            <a class="btn btn--red" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park">Zarezerwuj</a>
             <a class="btn btn--ghost" href="perfumy/">Perfumy</a>
           </div>
+          <!-- status na żywo z godzin NoVa Park (src/js/hours.js), strefa Europe/Warsaw -->
+          <p class="hero__status status" data-status="nova-park" data-status-format="long">NoVa Park · pon–sob 9:00–21:00</p>
         </div>
         <span class="hero__scroll" aria-hidden="true" data-hero-scroll></span>
       </div>
     </section>
 
-    <!-- 2. DOŚWIADCZENIE CASANOVA: pasmo w stylu listy usług, bez zdjęcia (hover: linia czerwona) -->
-    <section class="exp sec" id="doswiadczenie" data-theme="light" aria-labelledby="exp-title">
-      <h2 class="h-sec exp__title" id="exp-title" data-title-in><span class="mega__line">Doświadczenie</span><span class="mega__line">Casanova</span></h2>
-      <ul class="rows exp__rows">
-        <li class="row">
-          <span class="row__head"><span class="row__name">Wnętrze premium</span><span class="row__note">(skóra, drewno i światło jak w dobrym klubie)</span></span>
-          <span class="row__line" aria-hidden="true" data-line></span>
-          <span class="row__value">Kawa przy wejściu</span>
-        </li>
-        <li class="row">
-          <span class="row__head"><span class="row__name">Doświadczeni barberzy</span><span class="row__note">(klasyczne cięcia, fade, golenie brzytwą)</span></span>
-          <span class="row__line" aria-hidden="true" data-line></span>
-          <span class="row__value">Jeden standard</span>
-        </li>
-        <li class="row">
-          <span class="row__head"><span class="row__name">5,0 na Booksy</span><span class="row__note">(najlepsza rekomendacja to ta, która wraca co miesiąc)</span></span>
-          <span class="row__line" aria-hidden="true" data-line></span>
-          <span class="row__value">ok. 8&nbsp;000 opinii</span>
-        </li>
+    <!-- 2. WYBIERZ SWÓJ SALON: lista z linią na tle plastra heksagonalnych lamp (src/js/honeycomb.js) -->
+    <section class="pick sec" id="salony" data-theme="light" aria-labelledby="pick-title">
+      <div class="pick__comb" aria-hidden="true" data-honeycomb></div>
+      <h2 class="h-display pick__title" id="pick-title">Wybierz swój<br />salon</h2>
+      <ul class="pick__rows">
+        <li><a class="pick__row" href="lokalizacje/#nova-park">
+          <span class="pick__name">NoVa Park</span><span class="pick__addr">(Przemysłowa 2)</span>
+          <span class="pick__line" aria-hidden="true"></span>
+          <span class="pick__meta"><span class="visually-hidden">Ocena Google </span>5,0 · <span data-status="nova-park" data-status-format="short">pon–sob 9:00–21:00</span></span>
+        </a></li>
+        <li><a class="pick__row" href="lokalizacje/#askana">
+          <span class="pick__name">Askana</span><span class="pick__addr">(Al. Konstytucji 3 Maja 102)</span>
+          <span class="pick__line" aria-hidden="true"></span>
+          <span class="pick__meta"><span class="visually-hidden">Ocena Google </span>4,9 · <span data-status="askana" data-status-format="short">pon–sob 9:00–21:00</span></span>
+        </a></li>
+        <li><a class="pick__row" href="lokalizacje/#mostowa">
+          <span class="pick__name">Mostowa</span><span class="pick__addr">(Mostowa 1)</span>
+          <span class="pick__line" aria-hidden="true"></span>
+          <span class="pick__meta"><span class="visually-hidden">Ocena Google </span>4,9 · <span data-status="mostowa" data-status-format="short">pon–sob, godziny w Lokalizacjach</span></span>
+        </a></li>
+        <li><a class="pick__row" href="lokalizacje/#manhattan">
+          <span class="pick__name">Manhattan</span><span class="pick__addr">(Obrońców Pokoju 31)</span>
+          <span class="pick__line" aria-hidden="true"></span>
+          <span class="pick__meta"><span class="visually-hidden">Ocena Google </span>5,0 · <span data-status="manhattan" data-status-format="short">pon–pt, godziny w Lokalizacjach</span></span>
+        </a></li>
       </ul>
-      <p class="exp__cta" data-reveal><a class="btn btn--outline" href="#" data-booksy>Zarezerwuj termin</a></p>
+      <p class="pick__cta"><a class="btn btn--outline" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park">Zarezerwuj termin</a></p>
     </section>
 
-    <!-- 3. PERFUMY: tytuł leży na zdjęciu trzech flakonów, krawędzie zdjęcia wtopione w czerń -->
+    <!-- 3. LICZY SIĘ CAŁY PROCES: przypięta sekcja, karty jadą poziomo w lewo (src/js/process.js).
+         Na telefonie i przy reduced motion zwykła lista pionowa. -->
+    <section class="proc" data-theme="dark" aria-labelledby="proc-title" data-process>
+      <div class="proc__pin" data-process-pin>
+        <div class="proc__head">
+          <p class="kicker">Jak pracujemy</p>
+          <h2 class="proc__title glow" id="proc-title">Liczy się cały proces.</h2>
+          <p class="proc__hint" aria-hidden="true">Przewiń</p>
+        </div>
+        <ol class="proc__track" data-process-track>
+          <li class="proc__step is-active">
+            <span class="proc__num glow" aria-hidden="true">01</span>
+            <h3 class="proc__name glow">Konsultacja</h3>
+            <p>Zanim zaczniemy, poznajemy twoje oczekiwania, codzienny styl i możliwości włosów.</p>
+          </li>
+          <li class="proc__step">
+            <span class="proc__num glow" aria-hidden="true">02</span>
+            <h3 class="proc__name glow">Rzemiosło</h3>
+            <p>Technikę dobieramy do ciebie, a nie do chwilowej mody.</p>
+          </li>
+          <li class="proc__step">
+            <span class="proc__num glow" aria-hidden="true">03</span>
+            <h3 class="proc__name glow">Standard obsługi</h3>
+            <p>Każdy z czterech salonów pracuje według tych samych zasad jakości i gościnności.</p>
+          </li>
+          <li class="proc__step">
+            <span class="proc__num glow" aria-hidden="true">04</span>
+            <h3 class="proc__name glow">Efekt</h3>
+            <p>Fryzura ma dobrze wyglądać po wyjściu z salonu, ale też na co dzień.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. MANIFEST: jasna pauza, bez animacji tekstu -->
+    <section class="manifest sec" data-theme="light" aria-labelledby="manifest-title">
+      <h2 class="manifest__title" id="manifest-title">Więcej niż<br />dobre <em>strzyżenie.</em></h2>
+      <span class="manifest__rule" aria-hidden="true"></span>
+      <p class="manifest__text">Rzemiosło i wysoki standard obsługi. Dopasowana fryzura, komfortowa wizyta i detale, dla których chce się wracać.</p>
+    </section>
+
+    <!-- 5. KOLEKCJA Nº: tytuł leży na zdjęciu trzech flakonów, krawędzie zdjęcia wtopione w czerń -->
     <section class="perf sec" id="perfumy" data-theme="dark" aria-labelledby="perf-title">
-      <p class="label label--accent perf__badge" data-reveal>Nowość · przedsprzedaż</p>
+      <p class="kicker kicker--center perf__badge">Nowość · przedsprzedaż</p>
       <div class="perf__stage">
-        <h2 class="mega perf__title" id="perf-title" style="--s:13.2" data-title-in data-speed="0.9"><span class="mega__line">Kolekcja Nº</span></h2>
+        <h2 class="mega perf__title" id="perf-title" style="--s:13.2" data-speed="0.9"><span class="mega__line">Kolekcja Nº</span></h2>
         <div class="perf__scene" data-speed="1.12">
           <picture>
             <source type="image/avif" srcset="img/scena-perf-960.avif 960w, img/scena-perf-1440.avif 1440w, img/scena-perf-1920.avif 1920w, img/scena-perf-2752.avif 2752w" sizes="(max-width: 767.98px) 120vw, 78vw" />
@@ -108,38 +156,88 @@
           </picture>
         </div>
       </div>
-      <p class="cta-row perf__cta" data-reveal><a class="btn btn--outline" href="perfumy/">Zobacz kolekcję</a></p>
+      <p class="cta-row perf__cta"><a class="btn btn--outline" href="perfumy/">Zobacz kolekcję</a></p>
     </section>
 
-    <!-- 4. CASANOVA W OPINIACH: dwa paski bez końca (górny w lewo, dolny w prawo) i trzy opinie -->
-    <section class="rev sec" id="opinie" data-theme="light" aria-labelledby="rev-title">
-      <h2 class="label rev__label" id="rev-title" data-reveal>Casanova w opiniach</h2>
+    <!-- 6. OPINIE: dwa paski napisu (oba w lewo, każdy w innym tempie, src/js/marquee.js) i kolaż 3 zdjęć.
+         Środkowe zdjęcie leży pod drugim rzędem napisu, lewe i prawe niżej, nachodzą na środkowe. -->
+    <section class="rev" id="opinie" data-theme="light" aria-labelledby="rev-title">
+      <p class="kicker kicker--center" id="rev-title">Casanova w opiniach</p>
+      <!-- TODO [DO UZUPEŁNIENIA]: liczba opinii na Booksy do potwierdzenia przez salon -->
       <p class="visually-hidden">Ocena 5,0 na Booksy, około 8&nbsp;000 opinii.</p>
       <div class="marquee" aria-hidden="true" data-marquee data-loop>
-        <div class="marquee__row" data-dir="-1"><div class="marquee__track"><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span></div></div>
-        <div class="marquee__row" data-dir="1"><div class="marquee__track"><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span></div></div>
+        <div class="marquee__row" data-seconds="40" data-boost="0.14" data-lag="0.18"><div class="marquee__track"><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span></div></div>
+        <div class="marquee__row" data-seconds="55" data-boost="0.08" data-lag="0.06"><div class="marquee__track"><span>5,0 na Booksy · ok. 8&nbsp;000 opinii ·&nbsp;</span></div></div>
       </div>
-      <ul class="rev__grid">
-          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 1 (treść i imię, za zgodą autora) -->
-          <li class="quote">
-            <span class="quote__line" aria-hidden="true" data-line></span>
-            <blockquote class="quote__text" data-lines><p>„Treść opinii z Booksy nr 1 [DO UZUPEŁNIENIA]. Krótko, prawdziwy cytat klienta.”</p></blockquote>
-            <p class="quote__who label"><span>[Imię]</span> · Booksy · <span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span></p>
-          </li>
-          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 2 (treść i imię, za zgodą autora) -->
-          <li class="quote">
-            <span class="quote__line" aria-hidden="true" data-line></span>
-            <blockquote class="quote__text" data-lines><p>„Treść opinii z Booksy nr 2 [DO UZUPEŁNIENIA]. Krótko, prawdziwy cytat klienta.”</p></blockquote>
-            <p class="quote__who label"><span>[Imię]</span> · Booksy · <span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span></p>
-          </li>
-          <!-- TODO [DO UZUPEŁNIENIA]: prawdziwa opinia z Booksy nr 3 (treść i imię, za zgodą autora) -->
-          <li class="quote">
-            <span class="quote__line" aria-hidden="true" data-line></span>
-            <blockquote class="quote__text" data-lines><p>„Treść opinii z Booksy nr 3 [DO UZUPEŁNIENIA]. Krótko, prawdziwy cytat klienta.”</p></blockquote>
-            <p class="quote__who label"><span>[Imię]</span> · Booksy · <span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span></p>
-          </li>
-      </ul>
-      <p class="cta-row rev__cta" data-reveal><a class="btn btn--outline" href="opinie-i-kontakt/">Wszystkie opinie</a></p>
+      <div class="collage">
+        <figure class="collage__img collage__img--mid">
+          <picture>
+            <source type="image/avif" srcset="img/nova-wnetrze-480.avif 480w, img/nova-wnetrze-800.avif 800w, img/nova-wnetrze-1100.avif 1100w" sizes="(max-width: 767.98px) 62vw, 24vw" />
+            <source type="image/webp" srcset="img/nova-wnetrze-480.webp 480w, img/nova-wnetrze-800.webp 800w, img/nova-wnetrze-1100.webp 1100w" sizes="(max-width: 767.98px) 62vw, 24vw" />
+            <img src="img/nova-wnetrze-800.jpg" width="800" height="1203" sizes="(max-width: 767.98px) 62vw, 24vw" loading="lazy" decoding="async" alt="Salon NoVa Park: fotele okryte czarnymi pelerynami z logo Casanova." />
+          </picture>
+        </figure>
+        <figure class="collage__img collage__img--left">
+          <picture>
+            <source type="image/avif" srcset="img/askana-wnetrze-480.avif 480w, img/askana-wnetrze-800.avif 800w, img/askana-wnetrze-1100.avif 1100w" sizes="(max-width: 767.98px) 44vw, 20vw" />
+            <source type="image/webp" srcset="img/askana-wnetrze-480.webp 480w, img/askana-wnetrze-800.webp 800w, img/askana-wnetrze-1100.webp 1100w" sizes="(max-width: 767.98px) 44vw, 20vw" />
+            <img src="img/askana-wnetrze-800.jpg" width="800" height="1143" sizes="(max-width: 767.98px) 44vw, 20vw" loading="lazy" decoding="async" alt="Salon Askana: betonowe ściany, linie światła i czerwone Porsche na ścianie." />
+          </picture>
+        </figure>
+        <figure class="collage__img collage__img--right">
+          <picture>
+            <source type="image/avif" srcset="img/mostowa-wnetrze-480.avif 480w, img/mostowa-wnetrze-800.avif 800w, img/mostowa-wnetrze-1100.avif 1100w" sizes="(max-width: 767.98px) 46vw, 22vw" />
+            <source type="image/webp" srcset="img/mostowa-wnetrze-480.webp 480w, img/mostowa-wnetrze-800.webp 800w, img/mostowa-wnetrze-1100.webp 1100w" sizes="(max-width: 767.98px) 46vw, 22vw" />
+            <img src="img/mostowa-wnetrze-800.jpg" width="800" height="1193" sizes="(max-width: 767.98px) 46vw, 22vw" loading="lazy" decoding="async" alt="Salon Mostowa: stanowisko przy ścianie z czerwonej cegły." />
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. DUŻY CYTAT. TODO: fikcja: opinia i podpis poglądowe, do podmiany na prawdziwą opinię z Booksy -->
+    <section class="bigq sec" data-theme="dark" aria-label="Opinia klienta">
+      <div class="bigq__art">
+        <picture>
+          <source type="image/avif" srcset="img/strzyzenie-360.avif 360w, img/strzyzenie-540.avif 540w, img/strzyzenie-720.avif 720w" sizes="(max-width: 767.98px) 70vw, 29vw" />
+          <img src="img/strzyzenie-540.webp" srcset="img/strzyzenie-360.webp 360w, img/strzyzenie-540.webp 540w, img/strzyzenie-720.webp 720w" sizes="(max-width: 767.98px) 70vw, 29vw"
+               width="720" height="720" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </div>
+      <figure class="bigq__quote">
+        <span class="bigq__mark" aria-hidden="true">”</span>
+        <blockquote class="glow"><p>Chodzę do Casanovy od trzech lat. Za każdym razem wychodzę z&nbsp;dokładnie tą fryzurą, o&nbsp;którą prosiłem.*</p></blockquote>
+        <figcaption>Michał · Booksy · <span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span>*</figcaption>
+      </figure>
+    </section>
+    <div class="bigq-cta" data-theme="light">
+      <a class="btn btn--outline" href="opinie-i-kontakt/">Wszystkie opinie</a>
+    </div>
+
+    <!-- 8. BON PODARUNKOWY. TODO: fikcja: opis, cena wariantu z perfumami i numer bonu są poglądowe.
+         [Z] „Kup bon” prowadzi na razie do kontaktu. -->
+    <section class="gift sec" data-theme="dark" aria-labelledby="gift-title" data-gift>
+      <div class="gift__text">
+        <p class="kicker">Bon podarunkowy</p>
+        <h2 class="gift__title glow" id="gift-title">Prezent, który<br />dobrze wygląda.</h2>
+        <p class="gift__desc">Bon na wizytę w każdym z czterech salonów. Ważny 6 miesięcy, kupisz go w salonie albo przez Booksy.*</p>
+        <fieldset class="gift__options">
+          <legend class="visually-hidden">Wariant bonu</legend>
+          <label class="gift__opt"><input type="radio" name="bon" value="cut" data-card="Strzyżenie" /><span>Strzyżenie</span><span>80 zł</span></label>
+          <label class="gift__opt"><input type="radio" name="bon" value="cut-n1" checked data-card="Strzyżenie + Nº1" data-bottle /><span>Strzyżenie + Casanova Nº1</span><span>260 zł*</span></label>
+        </fieldset>
+        <a class="btn btn--light gift__buy" href="opinie-i-kontakt/#kontakt">Kup bon</a>
+        <p class="fict-note">* Treść poglądowa. Do podmiany na dane salonu.</p>
+      </div>
+      <div class="gift__card has-bottle" aria-hidden="true" data-gift-card>
+        <p class="gift__brand">Casanova</p>
+        <p class="gift__kind">Bon podarunkowy</p>
+        <p class="gift__name" data-gift-name>Strzyżenie + Nº1</p>
+        <p class="gift__no">Nr 0001 · ważny do 31.05.2027*</p>
+        <picture class="gift__bottle" data-gift-bottle>
+          <source type="image/avif" srcset="img/n1_barber-300.avif 300w, img/n1_barber-450.avif 450w" sizes="12vw" />
+          <img src="img/n1_barber-300.webp" srcset="img/n1_barber-300.webp 300w, img/n1_barber-450.webp 450w" sizes="12vw" width="300" height="554" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </div>
     </section>
   </main>
 

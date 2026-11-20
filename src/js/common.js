@@ -13,12 +13,14 @@ import { initDemoLinks } from './toast.js';
 import { initNewsletter } from './newsletter.js';
 import { initTransitions } from './transitions.js';
 import { initReveal } from './reveal.js';
+import { initStatus } from './status.js';
 
 export function initCommon() {
   initMotion();
   initNav();
   initDemoLinks();
   initNewsletter();
+  initStatus();
   // kolejność: przejście ustawia opóźnienie wejść, potem wejścia treści
   initTransitions();
   initReveal();

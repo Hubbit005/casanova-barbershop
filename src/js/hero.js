@@ -14,7 +14,6 @@ export function initHero() {
   const content = hero.querySelector('[data-hero-content]');
   const cue = hero.querySelector('[data-hero-scroll]');
   const fade = hero.querySelector('[data-hero-fade]');
-  const nav = document.querySelector('[data-nav]');
 
   const mm = gsap.matchMedia();
   mm.add({ small: '(max-width: 767.98px)', large: '(min-width: 768px)' }, (ctx) => {
@@ -22,38 +21,27 @@ export function initHero() {
     // punkt zbiegu: środek przejścia między fotelami (tam „jedzie” kamera)
     gsap.set([bg, title], { transformOrigin: '50% 56%' });
 
-    // długości z CSS (--hero-push, --hero-over): wjazd kamery, potem nakładanie sekcji Doświadczenie
-    const css = getComputedStyle(document.documentElement);
-    const px = (v) => { const el = document.createElement('div'); el.style.height = v; document.body.append(el); const h = el.offsetHeight; el.remove(); return h; };
-    const push = px(css.getPropertyValue('--hero-push'));
-    const over = px(css.getPropertyValue('--hero-over'));
-    const split = push / (push + over); // część osi czasu przypadająca na wjazd kamery
-
-    const tl = gsap.timeline({
+    // v3: bez przypinania. Ruch kamery trwa, gdy hero wyjeżdża z ekranu (od „top top” do „bottom top”),
+    // a scena jedzie wolniej niż strona (y w dół), więc kamera „wjeżdża” w salon, a następna sekcja
+    // jest widoczna od razu (naprawa pustego pasa z v2, zob. src/styles/hero.css).
+    const stage = hero.querySelector('[data-hero-stage]');
+    gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: hero,
         start: 'top top',
-        end: 'bottom bottom',
-        pin: pin,
-        pinSpacing: false,
-        scrub: small ? 0.6 : 1,
+        end: 'bottom top',
+        scrub: small ? 0.4 : 0.8,
         invalidateOnRefresh: true,
-        // pasek nawigacji dostaje tło, gdy na scenę wjeżdża jasna sekcja (czytelne linki)
-        onUpdate: (self) => nav?.classList.toggle('is-solid-forced', self.progress > split * 0.92),
       },
-    });
-    const P = split; // czas wjazdu kamery na osi 0..1
-    // treść pod napisem znika jako pierwsza
-    tl.to([content, cue], { autoAlpha: 0, y: -30, duration: P * 0.2 }, 0)
-      // kamera jedzie w głąb: tło rośnie najwolniej, fotel najszybciej i zjeżdża w dół (mijamy go)
-      .to(bg, { scale: small ? 1.35 : 1.6, duration: P, ease: 'power1.inOut' }, 0)
-      .to(title, { scale: small ? 1.3 : 1.55, yPercent: -14, duration: P, ease: 'power1.in' }, 0)
-      .to(title, { autoAlpha: 0, duration: P * 0.3 }, P * 0.62)
-      .to(chair, { scale: small ? 1.8 : 2.3, yPercent: 70, duration: P * 0.85, ease: 'power2.in' }, 0)
-      // druga część: kamera dojeżdża wolniej, scena ciemnieje pod wjeżdżającą sekcją
-      .to(bg, { scale: small ? 1.45 : 1.75, duration: 1 - P }, P)
-      .fromTo(fade, { opacity: 0 }, { opacity: 0.75, duration: 1 - P }, P);
+    })
+      .to([content, cue], { autoAlpha: 0, y: -30, duration: 0.25 }, 0)
+      .to(stage, { y: () => pin.offsetHeight * 0.45, duration: 1 }, 0)
+      .to(bg, { scale: small ? 1.18 : 1.28, duration: 1, ease: 'power1.in' }, 0)
+      .to(title, { scale: small ? 1.15 : 1.3, yPercent: -10, duration: 1, ease: 'power1.in' }, 0)
+      .to(title, { autoAlpha: 0, duration: 0.35 }, 0.55)
+      .to(chair, { scale: small ? 1.5 : 1.9, yPercent: 55, duration: 0.9, ease: 'power2.in' }, 0)
+      .fromTo(fade, { opacity: 0 }, { opacity: 0.6, duration: 0.6 }, 0.4);
 
     // paralaksa za kursorem: tylko komputer z myszką
     if (small || isCoarse()) return;

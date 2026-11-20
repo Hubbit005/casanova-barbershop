@@ -12,19 +12,10 @@
   position: relative;
   background: #070605;
 }
-/* Z ruchem: hero jest wyższe niż ekran. Scena (.hero__pin) jest przypięta przez --push (wjazd kamery),
-   a przez ostatnie --over na przypiętą scenę wjeżdża sekcja Doświadczenie (ujemny margines). */
-@media (prefers-reduced-motion: no-preference) {
-  :root { --hero-push: 120svh; --hero-over: 100svh; }
-  .js .hero { height: calc(100svh + var(--hero-push) + var(--hero-over)); }
-  .js .hero + .exp {
-    margin-top: calc(-1 * var(--hero-over));
-    box-shadow: 0 -30px 90px rgba(0, 0, 0, .55);
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
-  :root { --hero-push: 70svh; --hero-over: 90svh; }
-}
+/* v3: hero ma wysokość ekranu i NIE jest przypięte. Wcześniej (v2) scena była przypięta przez 220svh
+   z pinSpacing: false, a przez pierwsze 120svh scena tylko ciemniała: to był „pusty czarny pas” pod hero.
+   Teraz ruch kamery (src/js/hero.js) dzieje się, gdy hero normalnie wyjeżdża z ekranu, a sekcja
+   „Wybierz swój salon” jest widoczna od pierwszego ruchu kółkiem. */
 .hero__pin {
   position: relative;
   height: 100vh; height: 100svh;
@@ -108,6 +99,12 @@
 .hero__cta {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
 }
+/* status na żywo pod przyciskami (NoVa Park): Inter 13 px, bez animacji kropki */
+.hero__status {
+  margin-top: 18px;
+  font-family: var(--sans); font-size: 13px; color: rgba(247, 245, 241, .86);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .6);
+}
 /* wskazówka przewijania: cienka linia z biegnącym światłem */
 .hero__scroll {
   position: absolute; left: 50%; bottom: 0; z-index: 3;
@@ -129,6 +126,7 @@
   .hero__word::after { animation: hero-glow 2.2s linear .9s both; }
   .hero__chair img { animation: hero-chair-in 2.4s cubic-bezier(.2, .7, .2, 1) both; }
   .hero__cta { animation: hero-up 1.2s var(--ease) 1.2s both; }
+  .hero__status { animation: hero-up 1.2s var(--ease) 1.4s both; }
   .hero__scroll { animation: hero-up 1s var(--ease) 2s both; }
 }
 @keyframes hero-settle { from { transform: scale(1.09); filter: brightness(.55); } to { transform: none; filter: none; } }

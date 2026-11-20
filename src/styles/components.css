@@ -87,3 +87,26 @@ a.row:focus-visible { outline-offset: 6px; }
 .frame--px img { height: 114% !important; translate: 0 -7%; }
 /* linie tekstu w maskach (SplitText, punkt 12) */
 .split-line { display: block; }
+
+/* ===== v3: elementy wspólne (docs/projekt-v3/README.md, sekcja 0) ===== */
+/* Etykieta z krótką linią nad nią: zwykła pisownia, 13 px, kolor drugorzędny (bez czerwieni) */
+.kicker {
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+  font-family: var(--sans); font-size: 13px; line-height: 1.4; color: var(--muted);
+}
+.kicker::before { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .8; }
+.kicker--center { align-items: center; text-align: center; }
+/* Ciepła poświata jasnych napisów na ciemnym tle (jak LED z sufitu salonu) */
+[data-theme="dark"] .glow { text-shadow: var(--glow); }
+/* Nagłówek sekcji Bodoni wersalikami (30–44 px przy 1440) */
+.h-display {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(26px, 3.05vw, 58px); line-height: 1; text-transform: uppercase;
+}
+/* Jasny przycisk na ciemnym tle */
+.btn--light { background: var(--white); color: var(--ink); }
+.btn--light:hover { background: var(--beige); }
+/* Status salonu na żywo: kropka bez animacji, tylko gdy otwarte */
+.status.is-open::before, [data-status].is-open.status::before { content: '● '; }
+/* Dopisek przy treściach poglądowych (*) */
+.fict-note { font-family: var(--sans); font-size: 13px; color: var(--muted); }

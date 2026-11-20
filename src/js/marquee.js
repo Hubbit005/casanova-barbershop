@@ -1,37 +1,41 @@
-// Paski opinii (punkt 6 README): dwa rzędy bez końca, górny w lewo, dolny w prawo.
-// Jedna fraza przejeżdża w ok. 40 s [Z]. Przy szybkim przewijaniu strony paski lekko przyspieszają.
-// Poza ekranem pauzują (data-loop), przy prefers-reduced-motion stoją.
+// Paski opinii (README v3, sekcja 2.6): dwa rzędy bez końca, OBA jadą w lewo, każdy w innym tempie
+// (data-seconds: czas przejazdu jednej frazy). Przy przewijaniu każdy przyspiesza z inną siłą
+// (data-boost) i z innym opóźnieniem (data-lag: jak szybko dogania prędkość przewijania), potem wraca
+// do swojego tempa. Rzędy nie są zsynchronizowane. Poza ekranem pauzują (data-loop),
+// przy prefers-reduced-motion stoją.
 import { gsap, reducedMotion, getLenis } from './motion.js';
-
-const PHRASE_SECONDS = 40;
 
 export function initMarquee() {
   document.querySelectorAll('[data-marquee]').forEach((root) => {
     const rows = [...root.querySelectorAll('.marquee__row')];
     if (reducedMotion()) {
-      // dolny rząd przesunięty, żeby rzędy nie wyglądały identycznie
       rows[1]?.querySelector('.marquee__track')?.style.setProperty('transform', 'translateX(-30%)');
       return;
     }
 
-    const tweens = [];
+    let items = [];
     // Tor = dwie identyczne połowy, każda szersza niż ekran: przesunięcie o 50% daje pętlę bez szwu.
-    // W lewo: xPercent 0 → -50, w prawo: -50 → 0.
     const build = () => {
-      tweens.splice(0).forEach((t) => t.kill());
-      for (const row of rows) {
+      items.forEach((it) => it.tween.kill());
+      items = rows.map((row, i) => {
         const track = row.querySelector('.marquee__track');
         const proto = track.firstElementChild;
         track.replaceChildren(proto);
         const w = proto.getBoundingClientRect().width || 1;
         const perHalf = Math.max(1, Math.ceil(window.innerWidth / w));
-        for (let i = 1; i < perHalf * 2; i++) track.append(proto.cloneNode(true));
-        const left = (Number(row.dataset.dir) || -1) < 0;
-        tweens.push(gsap.fromTo(track,
-          { xPercent: left ? 0 : -50 },
-          { xPercent: left ? -50 : 0, duration: PHRASE_SECONDS * perHalf, ease: 'none', repeat: -1 }));
-      }
-      if (!root.classList.contains('is-active')) tweens.forEach((t) => t.pause());
+        for (let k = 1; k < perHalf * 2; k++) track.append(proto.cloneNode(true));
+        const seconds = Number(row.dataset.seconds) || 40 + i * 15;
+        const tween = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, duration: seconds * perHalf, ease: 'none', repeat: -1 });
+        // drugi rząd startuje z innej fazy
+        tween.progress(i * 0.37 % 1);
+        return {
+          tween,
+          strength: Number(row.dataset.boost) || 0.1,
+          lag: Number(row.dataset.lag) || 0.1,
+          boost: 0,
+        };
+      });
+      if (!root.classList.contains('is-active')) items.forEach((it) => it.tween.pause());
     };
     (document.fonts?.ready ?? Promise.resolve()).then(build);
 
@@ -41,20 +45,21 @@ export function initMarquee() {
       lastW = window.innerWidth;
       build();
     });
-    root.addEventListener('loopchange', (e) => tweens.forEach((t) => (e.detail ? t.play() : t.pause())));
+    root.addEventListener('loopchange', (e) => items.forEach((it) => (e.detail ? it.tween.play() : it.tween.pause())));
 
-    // przyspieszenie od prędkości przewijania: szybko rośnie, łagodnie wygasa
     let lastY = window.scrollY;
-    let boost = 0;
     gsap.ticker.add(() => {
-      if (!tweens.length || tweens[0].paused()) return;
+      if (!items.length || items[0].tween.paused()) return;
       const lenis = getLenis();
       const y = window.scrollY;
       const v = lenis ? Math.abs(lenis.velocity) : Math.abs(y - lastY);
       lastY = y;
-      const target = Math.min(v * 0.12, 3);
-      boost += (target - boost) * (target > boost ? 0.2 : 0.04);
-      for (const t of tweens) t.timeScale(1 + boost);
+      for (const it of items) {
+        const target = Math.min(v * it.strength, 3.2);
+        // narasta z opóźnieniem właściwym dla rzędu, wygasa łagodnie
+        it.boost += (target - it.boost) * (target > it.boost ? it.lag : 0.03);
+        it.tween.timeScale(1 + it.boost);
+      }
     });
   });
 }

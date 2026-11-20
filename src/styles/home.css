@@ -1,15 +1,87 @@
-/* ===== Strona główna v2 (makieta 01_strona_glowna.png, wymiary dla 1440 px) ===== */
+/* ===== Strona główna v3 (docs/projekt-v3/01_strona_glowna.png, wymiary dla 1440 px) ===== */
 
-/* Sekcje po hero przykrywają przypiętą scenę */
-.hero ~ section { position: relative; z-index: 2; }
+.hero ~ section, .hero ~ div { position: relative; z-index: 2; }
 
-/* --- 2. Doświadczenie Casanova (kremowe, ok. 520 px) --- */
-.exp { padding-top: clamp(64px, 7.6vw, 146px); padding-bottom: clamp(64px, 7.6vw, 146px); }
-.exp__title .mega__line { display: block; transform-origin: 0 100%; }
-.exp__rows { --split: 43.75%; margin-top: clamp(36px, 3.5vw, 67px); }
-.exp__cta { margin-top: clamp(28px, 2.6vw, 50px); }
+/* --- 2. Wybierz swój salon (kremowa) z plastrem heksagonalnych lamp --- */
+.pick { overflow: clip; padding-top: clamp(72px, 7.2vw, 140px); padding-bottom: clamp(72px, 7.2vw, 140px); }
+.pick__comb {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  /* najmocniejszy w środku, zanika do każdej krawędzi; kontury ostre (bez rozmycia) */
+  -webkit-mask-image: radial-gradient(ellipse 62% 70% at 55% 50%, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 70% at 55% 50%, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+}
+.pick__comb svg { width: 100%; height: 100%; display: block; }
+.pick > :not(.pick__comb) { position: relative; z-index: 1; }
+.pick__title { font-size: clamp(26px, 2.6vw, 50px); }
+.pick__rows { margin-top: clamp(32px, 3.1vw, 60px); display: grid; }
+.pick__row {
+  display: grid; grid-template-columns: auto auto minmax(24px, 1fr) auto; align-items: center;
+  column-gap: clamp(12px, 1.4vw, 26px);
+  min-height: clamp(40px, 3.06vw, 58px);
+  font-family: var(--sans); font-size: 15px;
+}
+.pick__name { font-weight: 500; }
+.pick__addr { font-size: 13px; color: var(--muted); }
+.pick__line { height: 1px; background: var(--fg); opacity: .85; transition: transform .35s var(--ease); transform-origin: 50% 50%; }
+.pick__row:hover .pick__line, .pick__row:focus-visible .pick__line { transform: scaleY(2.4); }
+.pick__meta { white-space: nowrap; font-size: 15px; }
+.pick__cta { margin-top: clamp(24px, 2.2vw, 42px); }
 
-/* --- 3. Perfumy (czarne): tytuł leży na zdjęciu, zdjęcie zaczyna się 110 px pod górą tytułu --- */
+/* --- 3. Liczy się cały proces (ciemna, przypięta, poziomo) --- */
+.proc { overflow: clip; }
+.proc__pin {
+  padding: calc(var(--nav-h) + clamp(16px, 2vw, 40px)) 0 clamp(56px, 6vw, 110px);
+  min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+}
+.proc__head {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; row-gap: 18px;
+  padding: 0 var(--pad);
+}
+.proc__head .kicker { grid-column: 1 / -1; }
+.proc__title {
+  font-family: var(--display); font-weight: 400; line-height: 1.05;
+  font-size: clamp(36px, 4.45vw, 86px);
+}
+.proc__hint { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.proc__track {
+  --card: clamp(260px, 26.4vw, 507px);
+  display: flex; gap: clamp(24px, 2.8vw, 54px);
+  margin-top: clamp(48px, 6vw, 115px);
+  padding: 0 var(--pad);
+  width: max-content;
+  will-change: transform;
+}
+.proc__step { width: var(--card); flex: none; display: grid; align-content: start; }
+.proc__num {
+  font-family: var(--display); font-weight: 400; line-height: .9;
+  font-size: clamp(88px, 10.4vw, 200px); letter-spacing: -.02em;
+  color: #FBF8F2;
+}
+/* linia nad nazwą kroku: jasna nad aktywnym krokiem */
+.proc__name {
+  margin-top: clamp(28px, 3vw, 56px); padding-top: clamp(20px, 2vw, 36px);
+  border-top: 1px solid var(--line);
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(24px, 2.08vw, 40px); line-height: 1.1;
+  transition: border-color .5s var(--ease);
+}
+.proc__step.is-active .proc__name { border-top-color: var(--white); }
+.proc__step p { margin-top: 16px; max-width: 34ch; font-family: var(--sans); font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+/* --- 4. Manifest (kremowa, bez animacji tekstu) --- */
+.manifest { text-align: center; padding-top: clamp(80px, 8.4vw, 160px); padding-bottom: clamp(80px, 8.4vw, 160px); }
+.manifest__title {
+  font-family: var(--display); font-weight: 400; line-height: 1.08;
+  font-size: clamp(40px, 5vw, 96px);
+}
+.manifest__title em { font-style: italic; }
+.manifest__rule { display: block; width: 32px; height: 1px; margin: clamp(28px, 2.6vw, 50px) auto 0; background: var(--fg); opacity: .6; }
+.manifest__text {
+  max-width: 54ch; margin: clamp(18px, 1.6vw, 30px) auto 0;
+  font-family: var(--sans); font-size: 15px; line-height: 1.55; color: var(--muted);
+}
+
+/* --- 5. Kolekcja Nº (ciemna): tytuł leży na zdjęciu, krawędzie zdjęcia wtopione w czerń --- */
 .perf { overflow: clip; text-align: center; padding-top: clamp(72px, 7.6vw, 146px); padding-bottom: clamp(72px, 6.9vw, 132px); }
 .perf__badge { margin-bottom: clamp(18px, 1.8vw, 34px); }
 .perf__stage { --fs: clamp(2.25rem, 13.2vw, 253px); position: relative; }
@@ -17,9 +89,7 @@
 .perf__scene {
   position: relative; z-index: 1;
   width: 77.8vw; aspect-ratio: 2752 / 1536;
-  /* 110 px pod górą tytułu przy 190 px: .58em; pole tytułu ma .86em wysokości */
   margin: calc(var(--fs) * -.28) auto 0;
-  /* krawędzie mocno wtopione w czerń ze wszystkich stron */
   -webkit-mask-image:
     linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%),
     linear-gradient(180deg, transparent 0, #000 24%, #000 70%, transparent 100%);
@@ -32,10 +102,9 @@
 .perf__scene img { width: 100%; height: 100%; object-fit: cover; }
 .perf__cta { margin-top: clamp(8px, 1.4vw, 28px); }
 
-/* --- 4. Casanova w opiniach (kremowe) --- */
-.rev { overflow: clip; padding-top: clamp(64px, 6.25vw, 120px); }
-.rev__label { text-align: center; }
-.marquee { margin: clamp(20px, 2.1vw, 40px) calc(-1 * var(--pad)) 0; }
+/* --- 6. Opinie: dwa paski i kolaż (kremowa) --- */
+.rev { overflow: clip; padding: clamp(64px, 6.25vw, 120px) 0 clamp(64px, 5.6vw, 108px); }
+.marquee { position: relative; z-index: 3; margin-top: clamp(20px, 2.1vw, 40px); }
 .marquee__row { overflow: hidden; white-space: nowrap; }
 .marquee__track { display: inline-flex; will-change: transform; }
 .marquee__track span {
@@ -43,25 +112,117 @@
   font-size: clamp(48px, 7.64vw, 147px);
   line-height: 1.12; letter-spacing: -.01em; text-transform: uppercase;
 }
-.rev__grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(32px, 2.8vw, 54px);
-  margin-top: clamp(56px, 6.25vw, 120px);
+/* kolaż: środkowe zdjęcie zaczyna się pod drugim rzędem napisu (niższy z-index),
+   lewe i prawe niżej, nachodzą na środkowe (współrzędne z planszy, % szerokości ekranu) */
+.collage {
+  position: relative; z-index: 1;
+  height: 67vw;
+  margin-top: calc(clamp(48px, 7.64vw, 147px) * -1.05);
 }
-.quote__line { display: block; height: 1px; background: var(--fg); transform-origin: 0 50%; }
-.quote__text {
-  margin-top: clamp(16px, 1.4vw, 28px);
-  font-family: var(--display); font-size: clamp(19px, 1.67vw, 32px); line-height: 1.3;
-}
-.quote__who { margin-top: clamp(18px, 1.7vw, 32px); }
-.stars { letter-spacing: .1em; }
-.rev__cta { margin-top: clamp(48px, 5.4vw, 104px); }
+.collage__img { position: absolute; margin: 0; overflow: hidden; }
+.collage__img img { width: 100%; height: 100%; object-fit: cover; }
+.collage__img--mid { left: 32.7vw; top: 0; width: 34.6vw; height: 38.8vw; z-index: 1; }
+.collage__img--left { left: 6.2vw; top: 23vw; width: 27.8vw; height: 36vw; z-index: 4; }
+.collage__img--right { left: 59.7vw; top: 31.3vw; width: 30.6vw; height: 36vw; z-index: 4; }
 
+/* --- 7. Duży cytat (ciemna) --- */
+.bigq {
+  display: grid; grid-template-columns: minmax(0, 29fr) minmax(0, 56fr); align-items: center;
+  column-gap: clamp(32px, 5.5vw, 106px);
+  padding-left: clamp(20px, 8.4vw, 160px);
+}
+.bigq__art img { width: 100%; height: auto; }
+.bigq__quote { position: relative; margin: 0; padding-left: clamp(52px, 5.6vw, 108px); }
+.bigq__mark {
+  position: absolute; left: 0; top: -.08em;
+  font-family: var(--display); font-size: clamp(80px, 8.4vw, 160px); line-height: 1;
+  color: rgba(247, 245, 241, .4);
+}
+.bigq__quote blockquote {
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: clamp(24px, 2.78vw, 53px); line-height: 1.18;
+}
+.bigq__quote figcaption { margin-top: clamp(16px, 1.6vw, 30px); font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.stars { letter-spacing: .1em; }
+.bigq-cta { display: flex; justify-content: center; padding: clamp(40px, 3.6vw, 70px) var(--pad); background: var(--bg); }
+
+/* --- 8. Bon podarunkowy (ciemna) --- */
+.gift {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  column-gap: clamp(32px, 5vw, 96px);
+}
+.gift__title {
+  margin-top: 18px;
+  font-family: var(--display); font-weight: 400; line-height: 1.05;
+  font-size: clamp(36px, 4.45vw, 86px);
+}
+.gift__desc { margin-top: 20px; max-width: 44ch; font-family: var(--sans); font-size: 15px; line-height: 1.55; color: var(--muted); }
+.gift__options { margin: clamp(28px, 2.8vw, 54px) 0 0; padding: 0; border: 0; display: grid; gap: 12px; max-width: 460px; }
+.gift__opt {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px;
+  min-height: 52px; padding: 0 18px;
+  border: 1px solid var(--line); cursor: pointer;
+  font-family: var(--sans); font-size: 15px;
+  transition: border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.gift__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.gift__opt:hover { border-color: var(--line-strong); }
+.gift__opt:has(input:checked) { border-color: var(--white); background: rgba(247, 245, 241, .06); }
+.gift__opt:has(input:focus-visible) { outline: 2px solid var(--white); outline-offset: 3px; }
+.gift__buy { margin-top: 22px; }
+.gift .fict-note { margin-top: 22px; }
+.gift__card {
+  position: relative; aspect-ratio: 1.45; max-width: 560px; width: 100%; justify-self: center;
+  padding: clamp(22px, 2.2vw, 40px);
+  border: 1px solid rgba(200, 161, 90, .5);
+  background: radial-gradient(120% 90% at 20% 30%, #1c1813 0%, #0d0b09 70%);
+  display: grid; grid-template-rows: auto auto 1fr auto; align-content: start;
+  overflow: hidden;
+}
+.gift__brand { font-family: var(--display); font-size: clamp(22px, 2.08vw, 40px); letter-spacing: .06em; text-transform: uppercase; }
+.gift__kind { margin-top: 6px; font-family: var(--sans); font-size: 13px; color: #C8A15A; }
+.gift__name {
+  align-self: end; max-width: 52%;
+  font-family: var(--display); font-size: clamp(22px, 2.08vw, 40px); line-height: 1.05;
+  text-shadow: var(--glow);
+}
+.gift__no { margin-top: 14px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.gift__bottle {
+  position: absolute; right: 7%; top: 8%; height: 76%; aspect-ratio: 300 / 554;
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+.gift__bottle img { width: 100%; height: 100%; object-fit: contain; }
+.gift__card:not(.has-bottle) .gift__bottle { opacity: 0; transform: translate3d(0, 6%, 0); }
+
+/* ===== Tablet i telefon ===== */
 @media (max-width: 1023.98px) {
-  .exp__rows { --split: 46%; }
+  .bigq { padding-left: var(--pad); }
+  .gift { grid-template-columns: 1fr; row-gap: 48px; }
+  .gift__card { max-width: 520px; justify-self: start; }
 }
 @media (max-width: 767.98px) {
-  .rev__grid { grid-template-columns: 1fr; }
+  .pick__row { grid-template-columns: 1fr auto; row-gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pick__addr { grid-column: 1; grid-row: 2; }
+  .pick__line { display: none; }
+  .pick__meta { grid-column: 2; grid-row: 1 / span 2; font-size: 13px; text-align: right; white-space: normal; max-width: 15ch; }
+  .pick__row:hover { border-bottom-color: var(--fg); }
+
+  /* proces: zwykła lista pionowa */
+  .proc__pin { min-height: 0; padding-top: clamp(72px, 18vw, 110px); }
+  .proc__hint { display: none; }
+  .proc__track { flex-direction: column; width: auto; gap: 48px; margin-top: 40px; }
+  .proc__step { width: auto; }
+  .proc__step .proc__name { border-top-color: var(--line-strong); }
+
   .perf__scene { width: 128vw; margin-left: -14vw; margin-right: -14vw; max-width: none; }
   .perf__stage { --fs: 14.2vw; }
+
+  .collage { height: 128vw; }
+  .collage__img--mid { left: 22vw; width: 56vw; height: 64vw; }
+  .collage__img--left { left: var(--pad); top: 50vw; width: 40vw; height: 54vw; }
+  .collage__img--right { left: auto; right: var(--pad); top: 70vw; width: 42vw; height: 56vw; }
+
+  .bigq { grid-template-columns: 1fr; row-gap: 36px; }
+  .bigq__art { width: 70%; }
+  .bigq__quote { padding-left: 52px; }
 }
