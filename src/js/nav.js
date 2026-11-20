@@ -1,6 +1,12 @@
-// Nawigacja v2: kolor zależny od sekcji pod paskiem, menu pełnoekranowe (< 1024 px),
-// chowanie przy przewijaniu w dół i powrót przy przewijaniu w górę (punkt 14 README).
+// Nawigacja v3 (docs/projekt-v3/README.md, sekcja 1):
+// - pasek przezroczysty i przyklejony przez cały scroll (bez chowania i bez tła),
+// - kolor napisów zależny od sekcji pod paskiem: IntersectionObserver na cienkim pasie wysokości połowy paska,
+//   motyw z data-nav-theme="dark|light" (a gdy go brak, z data-theme sekcji),
+// - na stronie głównej, dopóki widać hero ([data-nav-hero]), „Rezerwacja” jest bez ramki,
+// - menu pełnoekranowe na telefonie i tablecie (< 1024 px), ta sama kolejność.
 import { getLenis } from './motion.js';
+
+const themeOf = (el) => el.dataset.navTheme || el.dataset.theme;
 
 export function initNav() {
   const nav = document.querySelector('[data-nav]');
@@ -9,38 +15,38 @@ export function initNav() {
   const menu = nav.querySelector('[data-nav-menu]');
   const pageTheme = document.body.dataset.theme || 'dark';
 
-  // --- kolor paska: motyw sekcji, która jest pod środkiem paska ---
-  const themed = () => [...document.querySelectorAll('[data-theme]')].filter((el) => el !== nav && el !== document.body && !nav.contains(el));
-  let sections = themed();
-  let lastY = window.scrollY;
-  let ticking = false;
-
-  const update = () => {
-    ticking = false;
-    const probe = nav.offsetHeight / 2;
+  // --- kolor paska ---
+  const visible = new Set();
+  let io;
+  const pick = () => {
+    // nakładające się sekcje: wygrywa późniejsza w kolejności dokumentu (zagnieżdżona albo przyklejona)
     let theme = pageTheme;
     let hero = false;
-    // ostatnia w kolejności dokumentu sekcja, która przykrywa linię paska (nakładające się sekcje: wygrywa późniejsza)
-    for (const el of sections) {
-      const r = el.getBoundingClientRect();
-      if (r.top <= probe && r.bottom > probe) { theme = el.dataset.theme; hero = el.hasAttribute('data-nav-hero'); }
+    let winner = null;
+    for (const el of visible) {
+      if (!winner || (winner.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) winner = el;
     }
+    if (winner) { theme = themeOf(winner); hero = winner.hasAttribute('data-nav-hero'); }
     if (nav.dataset.theme !== theme) nav.dataset.theme = theme;
     nav.toggleAttribute('data-hero', hero);
-
-    // --- chowanie / powrót ---
-    const y = window.scrollY;
-    const atTop = y < 8;
-    nav.classList.toggle('is-scrolled', !atTop && !hero);
-    if (atTop) nav.classList.remove('is-hidden');
-    else if (Math.abs(y - lastY) > 4) nav.classList.toggle('is-hidden', y > lastY && y > nav.offsetHeight);
-    lastY = y;
   };
-  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', () => { sections = themed(); request(); });
-  getLenis()?.on('scroll', request);
-  update();
+  const observe = () => {
+    io?.disconnect();
+    visible.clear();
+    const probe = Math.round(nav.offsetHeight / 2);
+    // pas o wysokości 1 px na środku paska nawigacji
+    io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      pick();
+    }, { rootMargin: `-${probe}px 0px -${Math.max(0, window.innerHeight - probe - 1)}px 0px` });
+    document.querySelectorAll('[data-nav-theme], [data-theme]').forEach((el) => {
+      if (el === nav || el === document.body || nav.contains(el)) return;
+      io.observe(el);
+    });
+  };
+  observe();
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(observe, 150); });
 
   // --- menu pełnoekranowe ---
   if (!toggle || !menu) return;

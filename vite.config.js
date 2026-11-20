@@ -56,6 +56,7 @@ export default defineConfig({
         'o-nas': resolve(root, 'o-nas/index.html'),
         perfumy: resolve(root, 'perfumy/index.html'),
         uslugi: resolve(root, 'uslugi/index.html'),
+        'dobierz-fryzure': resolve(root, 'dobierz-fryzure/index.html'),
         lokalizacje: resolve(root, 'lokalizacje/index.html'),
         'opinie-i-kontakt': resolve(root, 'opinie-i-kontakt/index.html'),
       },

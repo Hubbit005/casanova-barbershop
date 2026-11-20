@@ -68,7 +68,14 @@ a.row:focus-visible { outline-offset: 6px; }
   display: block; margin-bottom: .5em;
   font-family: var(--display); font-size: clamp(17px, 1.53vw, 29px);
 }
-.dalej__title { --s: 10.4; transform-origin: 50% 100%; transition: opacity .4s var(--ease); }
+.dalej__title {
+  --s: 10.4; transform-origin: 50% 100%; transition: opacity .4s var(--ease);
+  white-space: nowrap;
+  /* długie nazwy (np. „DOBIERZ FRYZURĘ”) zmniejszają się do jednej linii: --len = liczba znaków,
+     .72em = przybliżona szerokość wersalika Bodoni Moda */
+  font-size: min(clamp(2.25rem, calc(var(--s) * 1vw), calc(var(--s) * 19.2px)),
+                 calc((100vw - 2 * var(--pad)) / (var(--len, 6) * .72)));
+}
 .dalej__link:hover .dalej__title { opacity: .82; }
 .dalej__link:focus-visible { outline-offset: 12px; }
 

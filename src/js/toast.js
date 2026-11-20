@@ -1,4 +1,6 @@
-// Krótki komunikat dla akcji demonstracyjnych (Booksy, koszyk)
+// Krótki komunikat dla akcji demonstracyjnych (newsletter, linki do uzupełnienia)
+import { SALON_BY_ID, BOOKSY_DEFAULT } from '../data/salons.js';
+
 let timer;
 export function toast(msg) {
   const el = document.querySelector('[data-toast]');
@@ -9,27 +11,23 @@ export function toast(msg) {
   timer = setTimeout(() => el.classList.remove('is-on'), 3200);
 }
 
-// TODO [DO UZUPEŁNIENIA]: adres profilu Booksy. Po uzupełnieniu wpisz go tutaj
-// albo bezpośrednio w atrybutach href elementów [data-booksy] w index.html.
-export const BOOKSY_URL = '';
-
-export function initDemoLinks() {
-  document.querySelectorAll('[data-booksy]').forEach((a) => {
-    if (BOOKSY_URL) {
-      a.href = BOOKSY_URL;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      return;
-    }
-    a.addEventListener('click', (e) => {
-      if (a.getAttribute('href') !== '#') return;
-      e.preventDefault();
-      toast('Rezerwacja przez Booksy: link do uzupełnienia w wersji produkcyjnej.');
-    });
+/**
+ * Przyciski rezerwacji: [data-booksy] otwiera profil Booksy w nowej karcie.
+ * data-booksy="askana" (id z src/data/salons.js) wskazuje salon; puste = NoVa Park [Z].
+ */
+export function bindBooksy(root = document) {
+  root.querySelectorAll('[data-booksy]').forEach((a) => {
+    a.href = SALON_BY_ID[a.dataset.booksy]?.booksy || BOOKSY_DEFAULT;
+    a.target = '_blank';
+    a.rel = 'noopener';
   });
 }
 
-// linki do profili społecznościowych [DO UZUPEŁNIENIA]
+export function initDemoLinks() {
+  bindBooksy();
+}
+
+// linki do profili społecznościowych i polityki prywatności [DO UZUPEŁNIENIA]
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-todo-link]');
   if (!a || a.getAttribute('href') !== '#') return;

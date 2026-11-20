@@ -1,5 +1,7 @@
 <a class="skip-link" href="#tresc">Przejdź do treści</a>
-<!-- NAWIGACJA (wstawka src/partials/nav.html): bez logo i bez linku Booksy, pięć pozycji + Rezerwacja -->
+<!-- NAWIGACJA v3 (wstawka src/partials/nav.html): bez logo i bez linku Booksy.
+     Domek · sześć pozycji · „Rezerwacja” w ramce. Przezroczysta i przyklejona; kolor napisów
+     ustawia src/js/nav.js według data-nav-theme (albo data-theme) sekcji pod paskiem. -->
 <header class="nav" data-nav data-theme="{{theme}}">
   <div class="nav__bar">
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
@@ -8,15 +10,23 @@
     </button>
     <nav class="nav__menu" id="nav-menu" aria-label="Główna nawigacja" data-nav-menu>
       <ul class="nav__links">
+        <li class="nav__home-item">
+          <a class="nav__home" href="{{root}}" {{current:start}}>
+            <svg class="nav__home-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="M2.5 7.2 8 2.6l5.5 4.6M4 6v7.4h3V10h2v3.4h3V6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="nav__home-label">Strona główna</span>
+          </a>
+        </li>
         <li><a href="{{root}}o-nas/" {{current:o-nas}}>O nas</a></li>
         <li><a href="{{root}}perfumy/" {{current:perfumy}}>Perfumy</a></li>
         <li><a href="{{root}}uslugi/" {{current:uslugi}}>Usługi</a></li>
+        <li><a href="{{root}}dobierz-fryzure/" {{current:dobierz-fryzure}}>Dobierz fryzurę</a></li>
         <li><a href="{{root}}lokalizacje/" {{current:lokalizacje}}>Lokalizacje</a></li>
         <li><a href="{{root}}opinie-i-kontakt/" {{current:opinie}}>Opinie i kontakt</a></li>
       </ul>
-      <a class="nav__home" href="{{root}}" {{current:start}}>Strona główna</a>
     </nav>
-    <!-- TODO [DO UZUPEŁNIENIA]: link do profilu Booksy (src/js/toast.js, BOOKSY_URL) -->
-    <a class="nav__cta" href="#" data-booksy>Rezerwacja</a>
+    <!-- [Z] „Rezerwacja” bez wskazanego salonu otwiera Booksy NoVa Park (src/data/salons.js, BOOKSY_DEFAULT) -->
+    <a class="nav__cta" href="https://booksy.com/pl-pl/dl/show-business/359800" target="_blank" rel="noopener" data-booksy>Rezerwacja<span class="visually-hidden"> (Booksy, nowa karta)</span></a>
   </div>
 </header>

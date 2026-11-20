@@ -1,7 +1,8 @@
-<!-- „DALEJ” (wstawka src/partials/dalej.html): link do następnej podstrony -->
+<!-- „DALEJ” (wstawka src/partials/dalej.html): link do następnej podstrony.
+     len = liczba znaków nazwy; długie nazwy zmniejszają się tak, żeby mieściły się w jednej linii. -->
 <section class="dalej" data-theme="{{theme}}" aria-label="Następna strona">
   <a class="dalej__link" href="{{root}}{{href}}" data-dalej>
     <span class="dalej__kicker">Dalej</span>
-    <span class="dalej__title mega" data-dalej-title>{{label}}</span>
+    <span class="dalej__title mega" style="--len: {{len}}" data-dalej-title>{{label}}</span>
   </a>
 </section>
