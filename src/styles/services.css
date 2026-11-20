@@ -1,9 +1,11 @@
-/* ===== Usługi (makieta 04_uslugi.png, kremowe, wąska strona) ===== */
+/* ===== Usługi v3 (docs/projekt-v3/04_uslugi.png, kremowa) ===== */
 .svc-head { text-align: center; padding-inline: var(--pad); }
 .svc { padding-top: clamp(72px, 9vw, 172px); }
-.svc__list { position: relative; margin-top: clamp(28px, 2.8vw, 54px); }
-.svc__rows { --split: 37.5%; }
-.svc__cta { margin-top: clamp(64px, 7.6vw, 146px); }
+.svc__title { font-size: clamp(26px, 2.6vw, 50px); }
+.svc__list { position: relative; margin-top: clamp(28px, 2.8vw, 54px); display: grid; gap: clamp(32px, 3.4vw, 66px); }
+.svc__group-title { margin-bottom: 4px; }
+.svc__note { margin-top: clamp(32px, 3vw, 58px); font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.svc__cta { margin-top: clamp(40px, 4.4vw, 84px); }
 
 /* Okrągłe, lekko przezroczyste zdjęcie usługi (300 px przy 1440, krycie .85) */
 .hover-media {

@@ -66,7 +66,8 @@ export function initHoverMedia() {
         visible = false;
       });
     });
-    root.querySelector('ul')?.addEventListener('pointerleave', () => {
+    // kilka list (grupy cennika): zdjęcie znika dopiero po opuszczeniu całego cennika
+    root.addEventListener('pointerleave', () => {
       media.classList.remove('is-visible');
       rows.forEach((r) => r.classList.remove('is-active'));
       visible = false;

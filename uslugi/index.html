@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Usługi · Casanova Barbershop · koncepcja strony</title>
-  <meta name="description" content="Usługi Casanova Barbershop: strzyżenie, broda i golenie, Pakiet Casanova. Rezerwacja przez Booksy. Projekt koncepcyjny, nie jest oficjalną stroną marki." />
+  <meta name="description" content="Cennik Casanova Barbershop NoVa Park: strzyżenie, broda, odsiwianie, Combo i Combo Premium. Rezerwacja przez Booksy. Projekt koncepcyjny, nie jest oficjalną stroną marki." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#F2EFE9" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -19,10 +19,11 @@
       <h1 class="mega" id="page-title" style="--s:16.7" data-page-title><span class="mega__line">Usługi</span></h1>
     </header>
 
-    <!-- Lista usług z cenami. Hover: okrągłe, lekko przezroczyste zdjęcie przy kursorze, linia wiersza czerwona.
-         Na telefonie zdjęcie aktywnego wiersza stoi nad listą. Wiersze prowadzą do rezerwacji w Booksy. -->
+    <!-- Cennik NoVa Park (prawdziwe ceny z casanova-barbershop.pl). Wiersz: nazwa · opis · linia · cena.
+         Hover: okrągłe, lekko przezroczyste zdjęcie przy kursorze (src/js/hover-media.js), linia wiersza się pogrubia.
+         Na telefonie zdjęcie aktywnego wiersza stoi nad listą. Wiersze prowadzą do rezerwacji w Booksy NoVa Park. -->
     <section class="svc sec" data-theme="light" aria-labelledby="svc-title">
-      <h2 class="h-sec svc__title" id="svc-title" data-title-in><span class="mega__line">Usługi</span><span class="mega__line">Master Barber</span></h2>
+      <h2 class="h-display svc__title" id="svc-title">Cennik<br />NoVa Park</h2>
       <div class="svc__list" data-hover-media>
         <div class="hover-media" aria-hidden="true" data-hover-media-el>
           <picture class="hover-media__item" data-key="strzyzenie">
@@ -37,32 +38,59 @@
             <img src="/src/assets/ilustracje/06_pakiet.svg" width="1143" height="1170" loading="lazy" decoding="async" alt="" />
           </div>
         </div>
-        <ul class="rows svc__rows">
-          <li>
-            <a class="row" href="#" data-booksy data-media="strzyzenie">
-              <span class="row__head"><span class="row__name">Strzyżenie</span><span class="row__note">(konsultacja, mycie, stylizacja)</span></span>
-              <span class="row__line" aria-hidden="true" data-line></span>
-              <span class="row__value">od 75 zł</span>
-            </a>
-          </li>
-          <li><!-- TODO [DO UZUPEŁNIENIA]: cena usługi Broda i golenie -->
-            <a class="row" href="#" data-booksy data-media="broda">
-              <span class="row__head"><span class="row__name">Broda i golenie</span><span class="row__note">(trymowanie, kontur, gorący ręcznik, brzytwa)</span></span>
-              <span class="row__line" aria-hidden="true" data-line></span>
-              <span class="row__value">[cena]</span>
-            </a>
-          </li>
-          <li>
-            <a class="row" href="#" data-booksy data-media="pakiet">
-              <span class="row__head"><span class="row__name">Pakiet Casanova</span><span class="row__note">(włosy, broda i pełna pielęgnacja)</span></span>
-              <span class="row__line" aria-hidden="true" data-line></span>
-              <span class="row__value">do 220 zł</span>
-            </a>
-          </li>
-        </ul>
+        <div class="svc__group">
+          <h3 class="kicker svc__group-title" id="grp-0">Włosy</h3>
+          <ul class="rows" aria-labelledby="grp-0">
+            <li><a class="row" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park" data-media="strzyzenie">
+              <span class="row__name">Strzyżenie klasyczne</span><span class="row__note">Konsultacja, mycie, precyzyjne strzyżenie i stylizacja.</span>
+              <span class="row__line" aria-hidden="true"></span>
+              <span class="row__value">80 zł</span>
+            </a></li>
+            <li><a class="row" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park" data-media="strzyzenie">
+              <span class="row__name">Strzyżenie długich włosów</span><span class="row__note">Praca nad długością, kształtem i ułożeniem fryzury.</span>
+              <span class="row__line" aria-hidden="true"></span>
+              <span class="row__value">100 zł</span>
+            </a></li>
+            <li><a class="row" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park" data-media="strzyzenie">
+              <span class="row__name">Strzyżenie z wzorkami</span><span class="row__note">Strzyżenie połączone z indywidualnie ustalonym wzorem.</span>
+              <span class="row__line" aria-hidden="true"></span>
+              <span class="row__value">100 zł</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="svc__group">
+          <h3 class="kicker svc__group-title" id="grp-1">Broda i kolor</h3>
+          <ul class="rows" aria-labelledby="grp-1">
+            <li><a class="row" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park" data-media="broda">
+              <span class="row__name">Strzyżenie brody</span><span class="row__note">Strzyżenie brody z goleniem, nadanie kształtu i dopracowanie konturu.</span>
+              <span class="row__line" aria-hidden="true"></span>
+              <span class="row__value">80 zł</span>
+            </a></li>
+            <li><a class="row" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park" data-media="broda">
+              <span class="row__name">Odsiwianie lub farbowanie</span><span class="row__note">Naturalny efekt, dobrany indywidualnie do włosów lub brody.</span>
+              <span class="row__line" aria-hidden="true"></span>
+              <span class="row__value">80 zł</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="svc__group">
+          <h3 class="kicker svc__group-title" id="grp-2">Pakiety</h3>
+          <ul class="rows" aria-labelledby="grp-2">
+            <li><a class="row" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park" data-media="pakiet">
+              <span class="row__name">Combo</span><span class="row__note">Kompleksowa usługa dla włosów i zarostu.</span>
+              <span class="row__line" aria-hidden="true"></span>
+              <span class="row__value">160 zł</span>
+            </a></li>
+            <li><a class="row" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park" data-media="pakiet">
+              <span class="row__name">Combo Premium</span><span class="row__note">Strzyżenie włosów i brody oraz odsiwianie.</span>
+              <span class="row__line" aria-hidden="true"></span>
+              <span class="row__value">220 zł</span>
+            </a></li>
+          </ul>
+        </div>
       </div>
-      <!-- TODO [DO UZUPEŁNIENIA]: link do pełnego cennika w Booksy -->
-      <p class="cta-row svc__cta" data-reveal><a class="btn btn--outline" href="#" data-booksy>Pełny cennik</a></p>
+      <p class="svc__note">Ceny dotyczą salonu NoVa Park. Ceny pozostałych salonów sprawdzisz w&nbsp;Booksy po wybraniu lokalizacji.</p>
+      <p class="cta-row svc__cta"><a class="btn btn--outline" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park">Pełny cennik</a></p>
     </section>
   </main>
 

@@ -20,45 +20,33 @@
 .sec { position: relative; padding: clamp(80px, 8.33vw, 160px) var(--pad); }
 .page-head { padding-top: calc(var(--nav-h) + clamp(28px, 4.2vw, 80px)); }
 
-/* --- Lista wierszy: nazwa (opis) ——— linia ——— wartość ---
-   --split: gdzie zaczyna się linia (ułamek szerokości listy). Hover: linia czerwona. */
-.rows { --split: 43.75%; display: grid; }
+/* --- Lista wierszy v3 (Usługi): nazwa · opis · linia · cena, jedna linia na wiersz ---
+   Hover i fokus: linia się pogrubia (w kolorze tekstu, bez czerwieni). */
+.rows { display: grid; }
 .row {
   position: relative;
-  display: grid; grid-template-columns: var(--split) minmax(0, 1fr) auto;
-  align-items: center; column-gap: clamp(16px, 2.1vw, 40px);
+  display: grid; grid-template-columns: auto auto minmax(24px, 1fr) auto;
+  align-items: center; column-gap: clamp(12px, 1.4vw, 26px);
   min-height: clamp(40px, 3.06vw, 58px);
+  font-family: var(--sans);
 }
-.row__head { display: flex; align-items: baseline; gap: clamp(14px, 2.5vw, 48px); min-width: 0; }
-.row__name, .row__value {
-  font-family: var(--sans); font-weight: 500;
-  font-size: clamp(12px, .9vw, 17px); letter-spacing: .03em; text-transform: uppercase;
-  white-space: nowrap;
-}
-.row__value { justify-self: end; }
-.row__note {
-  font-size: clamp(10px, .63vw, 12px); letter-spacing: .08em; text-transform: uppercase;
-  color: var(--muted);
-}
+.row__name { font-size: 15px; font-weight: 500; white-space: nowrap; }
+.row__note { font-size: 13px; color: var(--muted); }
+.row__value { font-size: 15px; white-space: nowrap; justify-self: end; }
 .row__line {
-  display: block; height: 1px; background: var(--fg);
-  transform-origin: 0 50%;
-  transition: background-color .4s var(--ease);
+  display: block; height: 1px; background: var(--fg); opacity: .85;
+  transform-origin: 50% 50%; transition: transform .35s var(--ease), opacity .35s var(--ease);
 }
-.row:hover .row__line, .row:focus-within .row__line, .row.is-active .row__line { background: var(--red); }
+.row:hover .row__line, .row:focus-visible .row__line, .row.is-active .row__line { transform: scaleY(2.4); opacity: 1; }
 a.row { cursor: pointer; }
 a.row:focus-visible { outline-offset: 6px; }
 
-@media (max-width: 767.98px) {
-  .row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "head value" "line line";
-    row-gap: 12px; padding: 16px 0 0;
-  }
-  .row__head { grid-area: head; flex-direction: column; gap: 4px; }
-  .row__value { grid-area: value; align-self: start; }
-  .row__line { grid-area: line; }
-  .row__name { white-space: normal; }
+@media (max-width: 1023.98px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "note note" "line line"; row-gap: 6px; padding: 14px 0 0; }
+  .row__name { grid-area: name; white-space: normal; }
+  .row__note { grid-area: note; }
+  .row__value { grid-area: value; }
+  .row__line { grid-area: line; margin-top: 8px; }
 }
 
 /* --- „Dalej”: słowo + nazwa następnej strony (Bodoni 150 px przy 1440) --- */
