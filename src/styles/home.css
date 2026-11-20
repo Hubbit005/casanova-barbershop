@@ -140,7 +140,11 @@
   column-gap: clamp(32px, 5.5vw, 106px);
   padding-left: clamp(20px, 8.4vw, 160px);
 }
-.bigq__art img { width: 100%; height: auto; }
+/* v4: zdjęcie z salonu Manhattan w czerni i bieli (ilustracja strzyżenia została tylko w Usługach) */
+.bigq__art img {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+}
 .bigq__quote { position: relative; margin: 0; padding-left: clamp(52px, 5.6vw, 108px); }
 .bigq__mark {
   position: absolute; left: 0; top: -.08em;

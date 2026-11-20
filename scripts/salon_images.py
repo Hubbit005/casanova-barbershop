@@ -2,8 +2,12 @@
 v2: oryginały w source/salon/ (salon_nova_park_1/2 to duplikaty salon_booksy_stanowiska / salon_lustro_stanowisko).
 v3: zdjęcia z casanova-barbershop.pl i dwa wzory z Higgsfield w source/salon/www/ (lista: docs/projekt-v3/README.md, sekcja 10).
     Zdjęcia z casanova-barbershop.pl są własnością salonu i służą tylko w tym demo.
-Uruchomienie: python3 scripts/salon_images.py
+v4: 20 zdjęć z Higgsfield (GPT Image 2.6) w source/salon/ai/, na wzór prawdziwych salonów
+    (lista i przydział: docs/projekt-v4/PROMPT.md, sekcja 4). Materiał koncepcyjny do czasu sesji zdjęciowej.
+Uruchomienie: python3 scripts/salon_images.py            (wszystko)
+              python3 scripts/salon_images.py --tylko-ai  (tylko v4)
 """
+import sys
 from pathlib import Path
 from PIL import Image
 
@@ -60,8 +64,60 @@ def export_www():
     print("porsche", car.size)
 
 
+# v4: nazwa → (szerokości, kadr). Kadr (x0, y0, x1, y1) w ułamkach oryginału albo None.
+AI_PORTRAIT = [480, 800, 1100, 1600]          # pion 1360 × 2048
+AI_WIDE = [480, 800, 1100, 1600, 2000]        # poziom 2688 × 1520, panorama 2688 × 1152
+AI = {
+    "nova-wnetrze-ai": (AI_PORTRAIT, None),
+    # na recepcji stoi cennik z cenami wymyślonymi przez AI: kadr kończy się nad tablicą
+    "nova-recepcja-ai": (AI_PORTRAIT, (0, 0, 1, 0.56)),
+    "askana-wnetrze-ai": (AI_PORTRAIT, None),
+    "askana-stanowisko-ai": (AI_PORTRAIT, None),
+    "mostowa-cegla-ai": (AI_PORTRAIT, None),
+    "mostowa-detale-ai": (AI_PORTRAIT, None),
+    "manhattan-wnetrze-ai": (AI_PORTRAIT, None),
+    "manhattan-rzemioslo-ai": (AI_PORTRAIT, None),
+    "karuzela-1-nova-narzedzia": (AI_WIDE, None),
+    "karuzela-2-nova-kosmetyki": (AI_WIDE, None),
+    "karuzela-3-askana-porsche": (AI_WIDE, None),
+    "karuzela-4-askana-plakat": (AI_WIDE, None),
+    "karuzela-5-mostowa-barber": (AI_WIDE, None),
+    "karuzela-6-mostowa-poczekalnia": (AI_WIDE, None),
+    "karuzela-7-manhattan-whisky": (AI_WIDE, None),
+    "karuzela-8-manhattan-recznik": (AI_WIDE, None),
+    # cennik z cenami AI (x 0,50–0,65, y 0,52–0,82): kadr bez tablicy, tylko maska Martini i korytarz
+    "szeroki-nova-martini": (AI_WIDE, (0.05, 0, 0.80, 0.54)),
+    "szeroki-askana-sala": (AI_WIDE, None),
+    "szeroki-mostowa-sala": (AI_WIDE, None),
+    "panorama-kontakt-nova": (AI_WIDE, None),
+}
+
+
+def export_ai():
+    src = SRC / "ai"
+    for slug, (widths, box) in AI.items():
+        img = Image.open(src / f"{slug}.png").convert("RGB")
+        if box:
+            x0, y0, x1, y1 = box
+            img = img.crop((round(x0 * img.width), round(y0 * img.height),
+                            round(x1 * img.width), round(y1 * img.height)))
+        ws = [w for w in widths if w < img.width] + ([img.width] if max(widths) >= img.width else [])
+        for w in ws:
+            h = round(img.height * w / img.width)
+            r = img.resize((w, h), Image.LANCZOS) if w != img.width else img
+            r.save(PUB / f"{slug}-{w}.avif", quality=55)
+            r.save(PUB / f"{slug}-{w}.webp", quality=78, method=6)
+        h = round(img.height * FALLBACK_W / img.width)
+        img.resize((FALLBACK_W, h), Image.LANCZOS).save(
+            PUB / f"{slug}-{FALLBACK_W}.jpg", quality=80, optimize=True, progressive=True)
+        print(slug, img.size, ws)
+
+
 def main():
     PUB.mkdir(parents=True, exist_ok=True)
+    if "--tylko-ai" in sys.argv:
+        export_ai()
+        return
     for name, (file, widths) in JOBS.items():
         img = Image.open(SRC / file).convert("RGB")
         for w in widths:
@@ -74,6 +130,7 @@ def main():
             r.save(PUB / f"{name}-{w}.jpg", quality=82, optimize=True, progressive=True)
         print(name, img.size)
     export_www()
+    export_ai()
 
 
 if __name__ == "__main__":
