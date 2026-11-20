@@ -226,3 +226,15 @@
   .bigq__art { width: 70%; }
   .bigq__quote { padding-left: 52px; }
 }
+
+/* Bez ruchu na komputerze: proces bez przypinania, cztery kroki w siatce */
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .proc__pin { min-height: 0; }
+  .proc__hint { display: none; }
+  .proc__track { width: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .proc__step { width: auto; }
+  .proc__step .proc__name { border-top-color: var(--line-strong); }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 1279.98px) {
+  .proc__track { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+}

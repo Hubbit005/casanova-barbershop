@@ -98,7 +98,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   letter-spacing: .14em; text-transform: uppercase;
   color: var(--muted);
 }
-.label--accent { color: var(--accent-text); }
+.label--accent { color: var(--fg); } /* v3: czerwień tylko na przyciskach rezerwacji */
 /* Nagłówek sekcji w dwóch liniach (Bodoni 30 px przy 1440) */
 .h-sec {
   font-family: var(--display); font-weight: 400;
@@ -124,7 +124,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   font-family: var(--sans); font-weight: 500; font-size: .72rem;
   letter-spacing: .28em; text-transform: uppercase;
 }
-.rule { display: block; width: 36px; height: 2px; background: var(--red); }
+.rule { display: block; width: 36px; height: 1px; background: currentColor; } /* v3: bez czerwieni */
 
 /* ===== Przyciski ===== */
 /* 48 px wysokości, Inter 500 11 px, wersaliki, odstęp liter 1,5 px */
@@ -170,7 +170,7 @@ html.lenis-on body { overscroll-behavior-y: none; }
 .toast {
   position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 300;
   max-width: min(92vw, 520px); padding: 14px 20px;
-  background: #1A1918; color: var(--white); border-left: 2px solid var(--red);
+  background: #1A1918; color: var(--white); border-left: 2px solid var(--beige-2);
   font-family: var(--sans); font-size: .85rem; line-height: 1.45;
   opacity: 0; transform: translate3d(-50%, 12px, 0); pointer-events: none;
   transition: opacity .3s var(--ease), transform .3s var(--ease);

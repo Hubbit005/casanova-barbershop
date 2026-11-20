@@ -11,7 +11,7 @@
 .todo { color: var(--beige-2); font-style: italic; }
 .badge {
   display: inline-block; padding: 7px 14px 6px;
-  border: 1px solid rgba(229, 66, 60, .7); color: var(--red-text-dark);
+  border: 1px solid rgba(247, 245, 241, .5); color: var(--white);
   font-size: .66rem; font-weight: 500; letter-spacing: .3em; margin-right: -.3em; text-transform: uppercase;
 }
 
@@ -39,7 +39,7 @@
 .fcopy__title:focus, .fcopy__name:focus { outline: none; }
 .fcopy__lead { color: var(--beige-2); max-width: 38ch; }
 .fcopy__hint { color: var(--beige-2); margin-top: 6px; }
-.fcopy__no { font-size: .78rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--red-text-dark); margin-bottom: 6px; }
+.fcopy__no { font-size: .78rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: rgba(247, 245, 241, .72); margin-bottom: 6px; }
 .fcopy__name { font-family: var(--serif); font-weight: 500; line-height: .95; font-size: clamp(3.4rem, 1.8rem + 5vw, 7rem); }
 .fcopy__tag { margin-top: 16px; color: var(--beige-2); font-size: 1.05rem; }
 .fcopy__h { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1; margin-bottom: 22px; }
@@ -47,11 +47,11 @@
 .fcopy__eyebrow { color: var(--beige-2); margin-bottom: 16px; }
 .fnotes { display: grid; gap: 18px; }
 .fnote dt { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; }
-.fnote__tier { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: .64rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--red-text-dark); }
+.fnote__tier { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: .64rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: rgba(247, 245, 241, .72); }
 .fnote dd { margin: 4px 0 0; color: rgba(247, 245, 241, .8); font-size: .94rem; }
 .fdetails { display: grid; gap: 12px; color: rgba(247, 245, 241, .82); font-size: .94rem; }
 .fdetails li { position: relative; padding-left: 18px; }
-.fdetails li::before { content: ''; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--red); }
+.fdetails li::before { content: ''; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: currentColor; }
 .fdetails strong { color: var(--white); font-weight: 500; }
 .ffacts { display: grid; gap: 16px; margin-bottom: 30px; }
 .ffacts div { display: grid; grid-template-columns: 7.5em 1fr; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(247, 245, 241, .14); }
@@ -79,7 +79,7 @@
   font-size: clamp(.58rem, .5rem + .25vw, .72rem); font-weight: 500; letter-spacing: .26em; text-transform: uppercase;
   color: rgba(247, 245, 241, .7); transition: color .3s var(--ease);
 }
-.fpick__no { color: var(--red-text-dark); }
+.fpick__no { color: rgba(247, 245, 241, .72); }
 .fpick:hover .fpick__label, .fpick:focus-visible .fpick__label { color: #fff; }
 .fpick::after {
   content: ''; position: absolute; left: 50%; top: 0; width: 150%; height: 62%; translate: -50% 0; pointer-events: none;
@@ -124,7 +124,7 @@
   transition: border-color .25s;
 }
 .field__input:focus { outline: none; border-bottom-color: var(--white); box-shadow: 0 1px 0 var(--white); }
-.field__input[aria-invalid='true'] { border-bottom-color: var(--red-text-dark); }
+.field__input[aria-invalid='true'] { border-bottom-color: var(--white); border-bottom-width: 2px; }
 .field__err { margin-top: 8px; font-size: .85rem; color: #FF6B64; min-height: 0; }
 .field__err:empty { display: none; }
 .choices { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -138,7 +138,7 @@
 .choice input:checked + span { border-color: var(--white); background: rgba(247, 245, 241, .1); }
 .choice input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
 .consent { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: .88rem; color: rgba(247, 245, 241, .8); cursor: pointer; }
-.consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--red); }
+.consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--white); }
 .form__submit { justify-self: start; }
 .form__done { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; }
 .form__done:empty { display: none; }
