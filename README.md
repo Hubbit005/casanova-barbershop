@@ -1,25 +1,44 @@
-# Casanova Barbershop: strona koncepcyjna (wersja 2)
+# Casanova Barbershop: strona koncepcyjna (wersja 3)
 
 Projekt koncepcyjny strony Casanova Barbershop z Gorzowa Wielkopolskiego z zapowiedzią linii perfum **Kolekcja Nº**. **Nie jest to oficjalna strona marki.** Strony mają `noindex`, nie używają cookies ani trackerów.
 
-- Specyfikacja: `CLAUDE.md`, brief: `docs/brief/` (pełny, etap 1, etap 2)
+- Specyfikacja: `CLAUDE.md`, makieta i źródło prawdy etapu v3: `docs/projekt-v3/README.md` + 8 plansz PNG
+- Poprzednie etapy: `docs/projekt-v2/`, brief: `docs/brief/`
 - Oryginalne materiały: `source/` (nie są linkowane na stronie)
-- Generacje Higgsfield i prompty: `source/higgsfield/PROMPTY.md`
+- Zdjęcia z casanova-barbershop.pl (`source/salon/www/`) są własnością salonu i służą tylko w tym demo.
 
-## Stan: etap v2 (strona wielostronicowa, układ w stylu Hagi)
-
-Źródło prawdy: `docs/projekt-v2/README.md` i plansze PNG w tym folderze (makieta z Penpota).
+## Stan: etap v3 (makieta z Penpota z 20.11.2026)
 
 | Strona | Adres (dev) | Co jest |
 |---|---|---|
-| Strona główna | `/casanova-barbershop/` | Hero z napisem CASANOVA (Bodoni Moda) za fotelem i ruchem kamery, kremowe pasmo „Doświadczenie Casanova” (lista z linią, hover: czerwona linia), KOLEKCJA Nº na zdjęciu flakonów, opinie z dwoma paskami bez końca i trzema cytatami. |
-| O nas | `/o-nas/` | CASANOVA i BARBERSHOP na zdjęciu salonu, historia, wnętrze, „Cztery salony. Jeden standard.”, BARBERZY (placeholdery), „Dalej: Perfumy”. |
-| Perfumy | `/perfumy/` | Lot flakonów z etapu 1 bez zmian; nowa nawigacja i stopka. |
-| Usługi | `/uslugi/` | USŁUGI, lista z cenami, okrągłe zdjęcie usługi przy kursorze, „Pełny cennik”. |
-| Lokalizacje | `/lokalizacje/` | NASZE SALONY, karuzela zdjęć (przeciąganie, przewijanie w bok), NoVa Park + salony 2–4, „Dalej: Opinie”. |
-| Opinie i kontakt | `/opinie-i-kontakt/` | 5,0 i pięć opinii, czarny blok kontaktu z przyciskiem Booksy. |
+| Strona główna | `/casanova-barbershop/` | Hero z napisem za fotelem i statusem NoVa Park na żywo; „Wybierz swój salon” (4 salony, ocena, status, plaster heksagonalnych lamp); przypięty poziomy „Liczy się cały proces”; manifest; Kolekcja Nº; dwa niezsynchronizowane paski opinii z kolażem 3 zdjęć; duży cytat*; bon podarunkowy z wyborem wariantu*. |
+| O nas | `/o-nas/` | CASANOVA / zdjęcie barbera (wzór) / BARBERSHOP, charakter salonów, „Cztery salony. Jeden standard.”, lewitujące Porsche z parallaxą, cztery wartości, zakładki barberów 4 salonów z rezerwacją u konkretnej osoby. |
+| Perfumy | `/perfumy/` | Bez zmian treści (lot flakonów z etapu 1); nowe menu, „Dalej: Usługi”, akcenty bez czerwieni. |
+| Usługi | `/uslugi/` | Cennik NoVa Park w trzech grupach, jedna linia na wiersz, okrągłe zdjęcie przy kursorze, „Pełny cennik” do Booksy. |
+| Dobierz fryzurę | `/dobierz-fryzure/` | **Nowa.** Zgoda, aparat albo zdjęcie, analiza kształtu twarzy lokalnie w przeglądarce (MediaPipe), ręczny wybór z 6 kształtów, 6 fryzur i 4 typy zarostu dla każdego kształtu. |
+| Lokalizacje | `/lokalizacje/` | Karuzela zdjęć salonów, cztery salony z prawdziwymi danymi i statusem na żywo, ciemna mapa (Leaflet) z 4 pinezkami powiązanymi z listą. |
+| Opinie i kontakt | `/opinie-i-kontakt/` | 5,0, wyróżniona opinia*, ściana opinii* w dwóch rzędach, ciemny blok kontaktu z telefonami 4 salonów. |
 
-Ruch (README v2, sekcja 5, punkty 1–15): przejścia między podstronami (View Transitions, awaryjnie GSAP), tytuły wstające z przechylenia, zdjęcia odsłaniane od dołu z paralaksą wewnętrzną, tekst linijka po linijce, linie rysowane od lewej, „Dalej” przewijaniem, pasek chowany przy przewijaniu w dół, Lenis wszędzie. Telefon: lżejsze wersje. `prefers-reduced-motion`: bez przejść, paralaksy i ruchu pasków.
+`*` treść poglądowa (w kodzie `TODO: fikcja`, na stronie dopisek „* Treść poglądowa. Do podmiany na dane salonu.”).
+
+**Nawigacja:** przezroczysty pasek przyklejony przez cały scroll; kolor napisów zmienia się nad jasnymi i ciemnymi sekcjami (IntersectionObserver, `data-nav-theme` albo `data-theme` sekcji). Domek, sześć pozycji, „Rezerwacja” w ramce (na głównej bez ramki nad hero). „Dalej” na każdej stronie: Główna → O nas → Perfumy → Usługi → Dobierz fryzurę → Lokalizacje → Opinie → Casanova.
+
+**Ruch:** przejścia między podstronami z v2 (View Transitions, awaryjnie GSAP), ruch kamery w hero, paski opinii, poziomy „proces”, hover w cenniku, karuzela, parallax Porsche, przenikanie zakładek barberów, ściana opinii. Bez wjazdów fade-up na każdej sekcji. `prefers-reduced-motion`: wszystko stoi, proces jako siatka, rzędy opinii przewijane ręcznie.
+
+**Rezerwacje:** każdy przycisk z `data-booksy="id-salonu"` otwiera Booksy właściwego salonu w nowej karcie (`src/data/salons.js`); bez wskazanego salonu NoVa Park [Z].
+
+**Statusy „otwarte”:** jedna funkcja `getStatus(salon, now)` w `src/js/hours.js`, strefa `Europe/Warsaw`, odświeżanie co minutę. Krótka przerwa (Mostowa 14:00–14:30) pokazywana jako „przerwa”. W niedziele handlowe NoVa Park pokazuje „sprawdź w Booksy” (kalendarz niedziel handlowych liczony w kodzie [Z]).
+
+### Mapa
+
+Domyślnie **Leaflet + kafle CARTO `dark_all`** (bez klucza API, `src/js/salon-map.js`). Leaflet ładuje się dopiero, gdy sekcja mapy zbliża się do ekranu. Zamiana na Google Maps JS API: w `build()` zamiast `L.map` i `L.tileLayer` utwórz `new google.maps.Map(canvas, { styles: <ciemny styl> })` z kluczem w skrypcie `https://maps.googleapis.com/maps/api/js?key=…`, a pinezki jako `google.maps.Marker` z tymi samymi współrzędnymi i tym samym `highlight(id)` w zdarzeniu `click`. Klucza nie trzymamy w repozytorium.
+
+### Dobierz fryzurę: analiza zdjęcia
+
+- `@mediapipe/tasks-vision` ładuje się dopiero po zaznaczeniu zgody (osobny fragment JS). Pliki WASM i model `face_landmarker.task` (ok. 3,6 MB) są w `public/mediapipe/`, więc strona nie łączy się z CDN Google.
+- Heurystyka (opisana w `src/js/face/analyze.js`): proporcje długości twarzy, szerokości czoła, kości policzkowych i żuchwy z punktów siatki MediaPipe → jeden z 6 kształtów. Wynik orientacyjny.
+- Obraz z aparatu albo pliku trafia tylko na `<canvas>` w tej karcie. Nic nie jest wysyłane ani zapisywane.
+- Przy braku twarzy, odmowie aparatu albo błędzie wczytania pojawia się komunikat i podpowiedź, żeby wybrać kształt ręcznie.
 
 ## Uruchomienie
 
@@ -34,7 +53,7 @@ npm run dev       # http://localhost:5173/casanova-barbershop/
 ```
 
 ```bash
-npm run build     # build produkcyjny do dist/ (6 stron)
+npm run build     # build produkcyjny do dist/ (7 stron)
 ```
 
 ```bash
@@ -60,37 +79,51 @@ npm run images
 | `scripts/build_images.py` | Obraz Open Graph, wycinki flakonów i ilustracje usług (AVIF + WebP, `srcset`). |
 | `scripts/cut_bottles.py` | Wycina flakony i etykiety z kart katalogowych (`source/perfumy/`). |
 | `scripts/crop_svgs.mjs` | Przycina ilustracje SVG. |
-| `scripts/salon_images.py` | Warianty zdjęć salonu NoVa Park z `source/salon/` (AVIF/WebP/JPEG) dla stron v2. |
+| `scripts/salon_images.py` | Warianty zdjęć salonów: v2 z `source/salon/`, v3 z `source/salon/www/` (16 zdjęć z sekcji 10 README v3) i Porsche bez tła z kanałem alfa. |
 | `scripts/shots.mjs`, `scripts/shots-perfume.mjs` | Zrzuty kadrów (Playwright) w punktach przewijania i kluczowych momentach podstrony perfum. |
 
 ## Struktura
 
 ```
-index.html, o-nas/, perfumy/, uslugi/, lokalizacje/, opinie-i-kontakt/   strony (index.html w każdym folderze)
+index.html, o-nas/, perfumy/, uslugi/, dobierz-fryzure/, lokalizacje/, opinie-i-kontakt/   strony
 vite.config.js              wejścia stron + plugin wstawek HTML (<!-- @include nav active="o-nas" -->)
 src/
-  partials/                 head, nav, footer, dalej: wspólne kawałki HTML (bez kopiowania między stronami)
-  pages/                    wejście JS każdej strony (home, o-nas, perfumy, uslugi, lokalizacje, opinie-i-kontakt)
+  partials/                 head, nav, footer, dalej: wspólne kawałki HTML
+  pages/                    wejście JS każdej strony
+  data/
+    salons.js               dane 4 salonów (adresy, telefony, godziny, Booksy, współrzędne, opisy)
+    barbers.js              składy barberów (specjalności poglądowe *)
+    face-shapes.js          6 kształtów twarzy × 6 fryzur i 4 typy zarostu
   js/
-    common.js               wspólny start: style bazowe, Lenis, nawigacja, stopka, przejścia, wejścia treści
+    common.js               wspólny start: style bazowe, Lenis, nawigacja, statusy, przejścia
     motion.js               Lenis + ScrollTrigger, jedno wygaszanie (power3.out), reduced motion
     transitions.js          przejścia między podstronami, „Dalej” przewijaniem
-    reveal.js               tytuły z przechylenia, zdjęcia od dołu, linie tekstu, linie 1 px, paralaksa
-    nav.js                  kolor paska wg sekcji, chowanie przy przewijaniu, menu pełnoekranowe
-    hero.js                 wjazd kamery w salon, paralaksa kursora
-    marquee.js              paski opinii
+    nav.js                  kolor paska wg sekcji (IntersectionObserver), ramka „Rezerwacja”, menu pełnoekranowe
+    hours.js, status.js     status „otwarte / zamknięte” na żywo
+    toast.js                przyciski Booksy (data-booksy), linki do uzupełnienia
+    hero.js                 ruch kamery w hero (bez przypinania), paralaksa kursora
+    honeycomb.js            plaster heksagonalnych lamp (SVG)
+    process.js              poziomy „Liczy się cały proces”
+    marquee.js              paski opinii (różne tempo i przyspieszenie)
+    gift.js                 bon podarunkowy
+    barbers.js              zakładki barberów
+    car.js                  parallax Porsche
     hover-media.js          okrągłe zdjęcie przy kursorze (Usługi)
     salon-carousel.js       karuzela salonów
-    newsletter.js, toast.js zapis e-mail w stopce, linki demo
+    salon-map.js            mapa Leaflet z pinezkami
+    face/analyze.js         MediaPipe Face Landmarker + heurystyka kształtu
+    reveal.js               paralaksa [data-speed] (główna, O nas, perfumy) i wejścia treści na /perfumy/
+    newsletter.js           zapis e-mail w stopce (demo)
     perfume/                lot flakonów i formularz (etap 1)
-  styles/                   fonts, base (tokeny, motywy), nav, components, footer, transitions + po pliku na stronę
-public/img/                 obrazy strony (AVIF/WebP/JPEG)
+  styles/                   fonts, base, nav, components, footer, transitions + po pliku na stronę
+public/img/                 obrazy strony (AVIF/WebP/JPEG/PNG)
+public/mediapipe/           WASM i model MediaPipe (samodzielny hosting)
 source/                     oryginały (nie są linkowane)
 ```
 
 ## Higgsfield
 
-Prompty, pliki i koszty: `source/higgsfield/PROMPTY.md`. Łącznie wydane **629 kredytów** (saldo 661,83 → 32,83). Etap v2: **0 kredytów** (bez generacji, tylko zdjęcia z repozytorium).
+Prompty, pliki i koszty: `source/higgsfield/PROMPTY.md`. Łącznie wydane **629 kredytów** (saldo 661,83 → 32,83). Etapy v2 i v3: **0 kredytów** (bez generacji). Dwa wzory zdjęć do O nas (`barber_przy_pracy_wzor`, `rzad_foteli_wzor`) wygenerował autor poza tą sesją; pobrane z adresów w README v3, sekcja 10.
 
 | Co | Model | Kredyty |
 |---|---|---|
@@ -98,44 +131,45 @@ Prompty, pliki i koszty: `source/higgsfield/PROMPTY.md`. Łącznie wydane **629 
 | Scena perfum, klatki Nº1, film Nº1 360° (wersja z rozdziałami, zastąpiona) | Nano Banana 2.1, Seedance 2.0 | 50 |
 | Lot perfum: klatki zawisu, 6 odcinków + powtórki | Nano Banana 2.1 4K, Kling 3.0 4K, Seedance 2.0 1080p | 567 |
 
-## Do uzupełnienia przez salon
-
-W kodzie każde miejsce ma komentarz `TODO [DO UZUPEŁNIENIA]` i czytelny placeholder.
+## Do uzupełnienia przez salon [DO UZUPEŁNIENIA]
 
 | Co | Gdzie |
 |---|---|
-| Link do profilu Booksy (Rezerwacja, Zarezerwuj, Pełny cennik, wiersze usług) | `BOOKSY_URL` w `src/js/toast.js` |
-| Adresy profili Instagram i Facebook, polityka prywatności | `src/partials/footer.html`, `opinie-i-kontakt/` |
+| Liczba opinii na Booksy („ok. 8 000”) do potwierdzenia | `index.html`, `opinie-i-kontakt/index.html` |
+| Prawdziwe opinie z Booksy (duży cytat, wyróżniona opinia, ściana opinii) za zgodą autorów | `index.html`, `opinie-i-kontakt/index.html` |
+| Bon podarunkowy: opis, cena wariantu z Nº1, numer i ważność bonu, sposób zakupu | `index.html` |
+| Specjalności barberów i ich zdjęcia (portrety) | `src/data/barbers.js`, `src/js/barbers.js` |
+| Własne zdjęcia do O nas zamiast wzorów z Higgsfield (`barber_przy_pracy_wzor`, `rzad_foteli_wzor`) | `source/salon/www/`, `scripts/salon_images.py` |
+| E-mail kontaktowy i profil Instagram (na stronie z gwiazdką) | `opinie-i-kontakt/index.html` |
+| Adresy profili Instagram i Facebook, polityka prywatności | `src/partials/footer.html` |
 | Usługa zapisu e-mail w stopce i zgoda RODO | `src/js/newsletter.js`, `src/partials/footer.html` |
-| Cena usługi „Broda i golenie” | `uslugi/index.html` |
-| Prawdziwe opinie z Booksy (3 na stronie głównej, 5 na Opiniach) | `index.html`, `opinie-i-kontakt/index.html` |
-| Rok założenia i historia salonu | `o-nas/index.html` |
-| Barberzy: zdjęcia, imiona, role, opisy | `o-nas/index.html` |
-| NoVa Park: opis, adres, telefon, godziny | `lokalizacje/index.html` |
-| Salony 2–4: nazwy, zdjęcia, opisy, adresy, telefony, godziny, mapy | `lokalizacje/index.html`, `opinie-i-kontakt/index.html` |
-| Telefon i e-mail kontaktowy | `opinie-i-kontakt/index.html` |
+| Godziny NoVa Park w niedziele handlowe | `src/data/salons.js` (teraz „sprawdź w Booksy”) |
+| Ceny pozostałych salonów (na stronie tylko NoVa Park) | `uslugi/index.html` |
 | Perfumy: cena, rabat premierowy, termin premiery, nuty, administrator danych | `perfumy/index.html`, `src/js/perfume/form.js` |
-| Zgoda właściciela na użycie marki i realistycznych wizualizacji salonu | — |
+| Zgoda właściciela na użycie marki, zdjęć z casanova-barbershop.pl i wizualizacji | — |
 
-## Odchylenia od makiety v2 i decyzje [Z]
+## Odchylenia od makiety v3 i decyzje [Z]
 
-- **Napis CASANOVA w hero w Bodoni Moda** (decyzja z 19.11.2026). Linia bazowa wyliczona z metryk fontu: oparcie fotela zasłania dolną 1/3 wersalików.
-- **Pasek nawigacji** chowa się przy przewijaniu w dół i wraca w górę z tłem w kolorze sekcji pod nim (punkt 14). Kolor napisów zmienia się sam nad czarnymi i kremowymi sekcjami.
-- **Powrót na stronę główną**: pasek nie ma logo, więc link jest w menu na telefonie („Strona główna”) i w stopce („Casanova Barbershop”) [Z].
-- **Małe teksty**: opisy w nawiasach 10 px zamiast 9 px, szare etykiety w kolorze `#6B655D` / 64% bieli zamiast 60–70% krycia (kontrast WCAG AA).
-- **Karuzela salonów**: trzy zdjęcia (dwa prawdziwe z NoVa Park + wizualizacja wnętrza z hero, opisana w `alt` jako wizualizacja). Innych zdjęć salonów nie ma.
-- **„Zobacz na mapie” dla NoVa Park** otwiera wyszukiwanie „NoVa Park Gorzów Wielkopolski” w Mapach Google (bez wymyślonego adresu) [Z]. Salony 2–4: toast.
-- **Salony 2–4** w układzie NoVa Park, ale bez zdjęcia na pełną szerokość (brak materiału).
-- **Paski opinii**: jedna fraza przejeżdża w ok. 40 s [Z]; przy szybkim przewijaniu do ok. 4× szybciej.
-- **Zapis e-mail w stopce**: tylko walidacja i komunikat, bez zgody RODO (nic nie jest wysyłane). Przed wdrożeniem trzeba dodać zgodę i usługę.
-- **Bez formularza kontaktowego** na Opiniach i kontakcie [Z] (jak w makiecie).
-- Etykiety projektanta z makiety (np. „pasek 1 jedzie powoli w lewo”) nie trafiły na stronę.
+- **Pusty pas pod hero naprawiony u źródła:** w v2 hero miało 320svh i przypiętą scenę z `pinSpacing: false`; przez pierwsze 120svh scena tylko ciemniała. Teraz hero ma wysokość ekranu i nie jest przypięte; ruch kamery trwa, gdy hero wyjeżdża, więc „Wybierz swój salon” widać od pierwszego ruchu kółkiem. Kamera „wjeżdża” krócej niż w v2.
+- **Plansza ruchu (00) a README:** na planszy „Rytuał” ma karty Kawa, Konsultacja, Cięcie, Gorący ręcznik, a manifest hasło „Strzyżemy w Gorzowie od [rok]”. Zgodnie z README i planszą strony głównej są „Konsultacja, Rzemiosło, Standard obsługi, Efekt” oraz „Więcej niż dobre strzyżenie.”.
+- **Tekst kroku 04 „Efekt”** jest na planszy ucięty; dopisany: „Fryzura ma dobrze wyglądać po wyjściu z salonu, ale też na co dzień.”
+- **„Wszystkie opinie”** stoi w kremowym pasie między cytatem a bonem (jak na planszy).
+- **Bon:** domyślnie zaznaczony wariant z Nº1 (karta jak na planszy); wybór wariantu zmienia napis na karcie i pokazuje albo chowa flakon. „Kup bon” prowadzi do `/opinie-i-kontakt/#kontakt` [Z].
+- **Rezerwacja bez wskazanego salonu** (pasek, hero, „Zarezerwuj termin”, kontakt, cennik) otwiera Booksy NoVa Park [Z].
+- **Ściana opinii:** dwie karty dopisane (pierwsza i ostatnia są na planszy ucięte), wszystkie z gwiazdką.
+- **Lokalizacje:** pod NoVa Park, Askaną i Mostową zdjęcie na pełną szerokość (Martini, plakat Porsche 934, zespół Mostowej); Manhattan bez niego, bo zaraz jest mapa. Zdjęcia w karuzeli i przy salonach dobrane z 14 zdjęć salonów.
+- **Pinezki mapy** w kolorze tekstu (krem), aktywna wypełniona, z nazwą obok. Kafle CARTO zamiast Google Maps (bez klucza) [Z].
+- **Czerwień** tylko na przyciskach rezerwacji; na `/perfumy/` czerwone etykiety i numery zmienione na kolor tekstu (README v3, sekcja 0), treść bez zmian. Obwódka fokusu w kolorze tekstu.
+- **Domek na telefonie:** w menu pełnoekranowym ikona z podpisem „Strona główna” jako pierwsza pozycja.
+- **Dobierz fryzurę:** podgląd z aparatu lustrzany, przycisk „Zrób zdjęcie” i „Zatrzymaj aparat” na podglądzie (na planszy ich nie ma, są potrzebne do działania). Treści dla 5 kształtów poza „Kwadratową” przeredagowane samodzielnie, bo casanova-barbershop.pl/dobierz-fryzure nie był czytany w tej sesji.
+- **Etykiety projektanta** z makiety (czerwone wersaliki) nie trafiły na stronę.
 
 ## Znane ograniczenia
 
-- **Etap v2 sprawdzony tylko przez `npm run build`**, bez przeglądarki, zrzutów i Lighthouse (decyzja z 18.11.2026). Odstępy i nachodzenie zdjęć na tytuły są przeliczone z makiety i mogą wymagać dostrojenia na żywo.
-- **Przejście View Transitions** działa w przeglądarkach z obsługą `@view-transition` między dokumentami (Chrome/Edge 126+, Safari 18.2+). W pozostałych (np. Firefox) działa wersja GSAP. Wykrywanie opiera się na `CSSViewTransitionRule`.
-- **„Dalej” przewijaniem** reaguje na kółko i trackpad; z klawiatury i na dotyku działa klik.
-- **Podstrona perfum**: wysokość paska nawigacji v2 jest większa (ok. 96 px przy 1440), teksty lotu zachowują stare odstępy.
+- **Etap v3 nie był uruchamiany w przeglądarce ani budowany** (zgodnie z ustaleniem: testy i `npm run build` wspólnie na końcu). Odstępy, kolaż, karta bonu i pozycje pinezek są przeliczone z plansz i mogą wymagać dostrojenia na żywo.
+- **Analiza twarzy** to prosta heurystyka proporcji; przy bocznym świetle, okularach i obróconej głowie wynik bywa niepewny (komunikat przy obrocie twarzy). MediaPipe wymaga WebAssembly z SIMD (wszystkie aktualne przeglądarki); wariant bez SIMD nie jest dołączony.
+- **Aparat** działa tylko przez HTTPS albo `localhost`.
+- **Niedziele handlowe** liczone wg zasad z 2025 r. (ostatnia niedziela stycznia, kwietnia, czerwca, sierpnia, Niedziela Palmowa, trzy niedziele przed Wigilią) [Z].
+- **Mapa** potrzebuje dostępu do `basemaps.cartocdn.com`; bez sieci zostaje ciemne pole i lista adresów.
+- **Przejście View Transitions** działa w przeglądarkach z `@view-transition` między dokumentami (Chrome/Edge 126+, Safari 18.2+); w pozostałych wersja GSAP.
 - Strona perfum waży ok. 42 MB wideo na komputerze (ok. 18 MB na telefonie); każdy odcinek ładuje się dopiero w pobliżu.
-- W obrotach Nº1 i Nº3 przez ok. 1 s ścianka szkła robi się jasna od odblasku (etap 1).
