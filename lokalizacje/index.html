@@ -19,159 +19,292 @@
       <h1 class="mega" id="page-title" style="--s:14.6" data-page-title><span class="mega__line">Nasze</span><span class="mega__line">Salony</span></h1>
     </header>
 
-    <!-- KARUZELA: środkowe zdjęcie 1040 × 520, sąsiednie wystają z boków. Przeciąganie myszą i palcem, przewijanie w bok. -->
+    <!-- KARUZELA: środkowe zdjęcie 1040 × 520, sąsiednie wystają z boków. Start na zdjęciu z data-start.
+         Przeciąganie myszą i palcem, przewijanie w bok, strzałki po fokusie. -->
     <section class="car" data-theme="light" aria-label="Zdjęcia salonów">
       <div class="car__viewport" tabindex="0" role="region" aria-roledescription="karuzela" aria-label="Zdjęcia salonów: przeciągnij lub przewiń w bok" data-carousel>
         <ul class="car__track">
-          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 1 z 3">
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 1 z 8">
             <div class="car__frame">
             <picture>
-              <source type="image/avif" srcset="../img/salon-lustro-640.avif 640w, ../img/salon-lustro-960.avif 960w, ../img/salon-lustro-1320.avif 1320w" sizes="(max-width: 767.98px) 86vw, 72vw" />
-              <source type="image/webp" srcset="../img/salon-lustro-640.webp 640w, ../img/salon-lustro-960.webp 960w, ../img/salon-lustro-1320.webp 1320w" sizes="(max-width: 767.98px) 86vw, 72vw" />
-              <img src="../img/salon-lustro-960.jpg" srcset="../img/salon-lustro-640.jpg 640w, ../img/salon-lustro-960.jpg 960w, ../img/salon-lustro-1320.jpg 1320w" sizes="(max-width: 767.98px) 86vw, 72vw" width="1320" height="1914" loading="lazy" decoding="async" draggable="false" style="object-position:50% 62%"
-                   alt="Stanowisko barberskie w salonie NoVa Park: lustro w czarnej ramie, fotel i półki." />
+              <source type="image/avif" srcset="../img/mostowa-zespol-480.avif 480w, ../img/mostowa-zespol-800.avif 800w, ../img/mostowa-zespol-1100.avif 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/mostowa-zespol-480.webp 480w, ../img/mostowa-zespol-800.webp 800w, ../img/mostowa-zespol-1100.webp 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/mostowa-zespol-800.jpg" sizes="(max-width: 767.98px) 86vw, 72vw" width="800" height="1187" loading="lazy" decoding="async" draggable="false" style="object-position:50% 35%"
+                   alt="Zespół salonu Mostowa przy ścianie z neonem." />
             </picture>
             </div>
           </li>
-          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 2 z 3">
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 2 z 8" data-start>
             <div class="car__frame">
             <picture>
-              <source type="image/avif" srcset="../img/salon-stanowiska-640.avif 640w, ../img/salon-stanowiska-960.avif 960w, ../img/salon-stanowiska-1440.avif 1440w, ../img/salon-stanowiska-1875.avif 1875w" sizes="(max-width: 767.98px) 86vw, 72vw" />
-              <source type="image/webp" srcset="../img/salon-stanowiska-640.webp 640w, ../img/salon-stanowiska-960.webp 960w, ../img/salon-stanowiska-1440.webp 1440w, ../img/salon-stanowiska-1875.webp 1875w" sizes="(max-width: 767.98px) 86vw, 72vw" />
-              <img src="../img/salon-stanowiska-1440.jpg" srcset="../img/salon-stanowiska-640.jpg 640w, ../img/salon-stanowiska-960.jpg 960w, ../img/salon-stanowiska-1440.jpg 1440w, ../img/salon-stanowiska-1875.jpg 1875w" sizes="(max-width: 767.98px) 86vw, 72vw" width="1875" height="1250" loading="lazy" decoding="async" draggable="false" style="object-position:50% 60%"
-                   alt="Salon NoVa Park: stanowiska z lustrami, czarne fotele i ściana z logo Martini." />
+              <source type="image/avif" srcset="../img/manhattan-rzemioslo-480.avif 480w, ../img/manhattan-rzemioslo-800.avif 800w, ../img/manhattan-rzemioslo-1100.avif 1100w, ../img/manhattan-rzemioslo-1600.avif 1600w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/manhattan-rzemioslo-480.webp 480w, ../img/manhattan-rzemioslo-800.webp 800w, ../img/manhattan-rzemioslo-1100.webp 1100w, ../img/manhattan-rzemioslo-1600.webp 1600w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/manhattan-rzemioslo-800.jpg" sizes="(max-width: 767.98px) 86vw, 72vw" width="800" height="1203" loading="lazy" decoding="async" draggable="false" style="object-position:50% 45%"
+                   alt="Barber z salonu Manhattan przy strzyżeniu maszynką." />
             </picture>
             </div>
           </li>
-          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 3 z 3">
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 3 z 8">
             <div class="car__frame">
             <picture>
-              <source type="image/avif" srcset="../img/hero-wide-bg-960.avif 960w, ../img/hero-wide-bg-1440.avif 1440w, ../img/hero-wide-bg-1920.avif 1920w" sizes="(max-width: 767.98px) 86vw, 72vw" />
-              <source type="image/webp" srcset="../img/hero-wide-bg-960.webp 960w, ../img/hero-wide-bg-1440.webp 1440w, ../img/hero-wide-bg-1920.webp 1920w" sizes="(max-width: 767.98px) 86vw, 72vw" />
-              <img src="../img/hero-wide-bg-1440.jpg" srcset="../img/hero-wide-bg-960.jpg 960w, ../img/hero-wide-bg-1440.jpg 1440w, ../img/hero-wide-bg-1920.jpg 1920w" sizes="(max-width: 767.98px) 86vw, 72vw" width="5504" height="3072" loading="lazy" decoding="async" draggable="false"
-                   alt="Wnętrze w stylu Casanovy: sześciokątne lampy LED, fotele barberskie i dębowe półki (wizualizacja)." />
+              <source type="image/avif" srcset="../img/askana-porsche-480.avif 480w, ../img/askana-porsche-800.avif 800w, ../img/askana-porsche-1100.avif 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/askana-porsche-480.webp 480w, ../img/askana-porsche-800.webp 800w, ../img/askana-porsche-1100.webp 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/askana-porsche-800.jpg" sizes="(max-width: 767.98px) 86vw, 72vw" width="800" height="1119" loading="lazy" decoding="async" draggable="false" style="object-position:50% 40%"
+                   alt="Salon Askana: czerwone Porsche zawieszone na ścianie nad stanowiskami." />
+            </picture>
+            </div>
+          </li>
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 4 z 8">
+            <div class="car__frame">
+            <picture>
+              <source type="image/avif" srcset="../img/nova-recepcja-480.avif 480w, ../img/nova-recepcja-800.avif 800w, ../img/nova-recepcja-1100.avif 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/nova-recepcja-480.webp 480w, ../img/nova-recepcja-800.webp 800w, ../img/nova-recepcja-1100.webp 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/nova-recepcja-800.jpg" sizes="(max-width: 767.98px) 86vw, 72vw" width="800" height="1067" loading="lazy" decoding="async" draggable="false" style="object-position:50% 55%"
+                   alt="Recepcja salonu NoVa Park z cennikiem i maską auta w barwach Martini." />
+            </picture>
+            </div>
+          </li>
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 5 z 8">
+            <div class="car__frame">
+            <picture>
+              <source type="image/avif" srcset="../img/askana-stanowisko-480.avif 480w, ../img/askana-stanowisko-800.avif 800w, ../img/askana-stanowisko-1100.avif 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/askana-stanowisko-480.webp 480w, ../img/askana-stanowisko-800.webp 800w, ../img/askana-stanowisko-1100.webp 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/askana-stanowisko-800.jpg" sizes="(max-width: 767.98px) 86vw, 72vw" width="800" height="1160" loading="lazy" decoding="async" draggable="false" style="object-position:50% 55%"
+                   alt="Stanowisko w salonie Askana: betonowe ściany i linie światła." />
+            </picture>
+            </div>
+          </li>
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 6 z 8">
+            <div class="car__frame">
+            <picture>
+              <source type="image/avif" srcset="../img/mostowa-detale-480.avif 480w, ../img/mostowa-detale-800.avif 800w, ../img/mostowa-detale-1100.avif 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/mostowa-detale-480.webp 480w, ../img/mostowa-detale-800.webp 800w, ../img/mostowa-detale-1100.webp 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/mostowa-detale-800.jpg" sizes="(max-width: 767.98px) 86vw, 72vw" width="800" height="1168" loading="lazy" decoding="async" draggable="false" style="object-position:50% 45%"
+                   alt="Wnętrze salonu Mostowa: zielona ściana, lustra i barberskie detale." />
+            </picture>
+            </div>
+          </li>
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 7 z 8">
+            <div class="car__frame">
+            <picture>
+              <source type="image/avif" srcset="../img/nova-narzedzia-480.avif 480w, ../img/nova-narzedzia-800.avif 800w, ../img/nova-narzedzia-1100.avif 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/nova-narzedzia-480.webp 480w, ../img/nova-narzedzia-800.webp 800w, ../img/nova-narzedzia-1100.webp 1100w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/nova-narzedzia-800.jpg" sizes="(max-width: 767.98px) 86vw, 72vw" width="800" height="1203" loading="lazy" decoding="async" draggable="false" style="object-position:50% 55%"
+                   alt="Maszynki i kosmetyki na stanowisku w salonie NoVa Park." />
+            </picture>
+            </div>
+          </li>
+          <li class="car__slide" aria-roledescription="slajd" aria-label="Zdjęcie 8 z 8">
+            <div class="car__frame">
+            <picture>
+              <source type="image/avif" srcset="../img/manhattan-wnetrze-480.avif 480w, ../img/manhattan-wnetrze-800.avif 800w, ../img/manhattan-wnetrze-1100.avif 1100w, ../img/manhattan-wnetrze-1600.avif 1600w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <source type="image/webp" srcset="../img/manhattan-wnetrze-480.webp 480w, ../img/manhattan-wnetrze-800.webp 800w, ../img/manhattan-wnetrze-1100.webp 1100w, ../img/manhattan-wnetrze-1600.webp 1600w" sizes="(max-width: 767.98px) 86vw, 72vw" />
+              <img src="../img/manhattan-wnetrze-800.jpg" sizes="(max-width: 767.98px) 86vw, 72vw" width="800" height="1203" loading="lazy" decoding="async" draggable="false" style="object-position:50% 45%"
+                   alt="Salon Manhattan: drewniane regały, klasyczne fotele i umywalki." />
             </picture>
             </div>
           </li>
         </ul>
       </div>
-      <p class="label car__hint" aria-hidden="true">Przeciągnij lub przewiń w bok</p>
+      <p class="car__hint" aria-hidden="true">Przeciągnij lub przewiń w bok</p>
     </section>
 
-    <!-- SALON 1: NoVa Park -->
-    <article class="salon salon--left" data-theme="light" aria-labelledby="salon-1">
+    <!-- SALON: NoVa Park (dane: docs/projekt-v3/README.md, sekcja 9) -->
+    <article class="salon salon--left" id="nova-park" data-theme="light" aria-labelledby="salon-nova-park">
       <div class="salon__bar">
-        <!-- TODO [DO UZUPEŁNIENIA]: link do rezerwacji w salonie NoVa Park (Booksy) -->
-        <a class="label salon__link" href="#" data-booksy>Zarezerwuj wizytę</a>
-        <!-- [Z] mapa: wyszukiwanie centrum handlowego NoVa Park w Mapach Google (bez wymyślonego adresu) -->
-        <a class="label salon__link" href="https://www.google.com/maps/search/?api=1&amp;query=NoVa+Park+Gorz%C3%B3w+Wielkopolski" target="_blank" rel="noopener">Zobacz na mapie<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
-        <span class="salon__rule" aria-hidden="true" data-line></span>
+        <a class="salon__link" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park">Zarezerwuj wizytę</a>
+        <a class="salon__link" href="#mapa" data-map-pick="nova-park">Zobacz na mapie</a>
       </div>
-      <h2 class="mega salon__name" id="salon-1" style="--s:11.8" data-title-in data-speed="0.9"><span class="mega__line">NoVa Park</span></h2>
+      <h2 class="mega salon__name" id="salon-nova-park" style="--s:11.8"><span class="mega__line">NoVa Park</span></h2>
       <div class="salon__body">
-        <div class="salon__photo frame" data-img data-speed="1.08">
+        <div class="salon__photo frame">
             <picture>
-              <source type="image/avif" srcset="../img/salon-lustro-640.avif 640w, ../img/salon-lustro-960.avif 960w, ../img/salon-lustro-1320.avif 1320w" sizes="(max-width: 767.98px) 86vw, 39vw" />
-              <source type="image/webp" srcset="../img/salon-lustro-640.webp 640w, ../img/salon-lustro-960.webp 960w, ../img/salon-lustro-1320.webp 1320w" sizes="(max-width: 767.98px) 86vw, 39vw" />
-              <img src="../img/salon-lustro-960.jpg" srcset="../img/salon-lustro-640.jpg 640w, ../img/salon-lustro-960.jpg 960w, ../img/salon-lustro-1320.jpg 1320w" sizes="(max-width: 767.98px) 86vw, 39vw" width="1320" height="1914" loading="lazy" decoding="async" draggable="false"
-                   alt="Salon NoVa Park: lustro w czarnej ramie z podświetleniem, fotel barberski i półki z kosmetykami." />
+              <source type="image/avif" srcset="../img/nova-wnetrze-480.avif 480w, ../img/nova-wnetrze-800.avif 800w, ../img/nova-wnetrze-1100.avif 1100w" sizes="(max-width: 767.98px) 100vw, 39vw" />
+              <source type="image/webp" srcset="../img/nova-wnetrze-480.webp 480w, ../img/nova-wnetrze-800.webp 800w, ../img/nova-wnetrze-1100.webp 1100w" sizes="(max-width: 767.98px) 100vw, 39vw" />
+              <img src="../img/nova-wnetrze-800.jpg" sizes="(max-width: 767.98px) 100vw, 39vw" width="800" height="1203" loading="lazy" decoding="async" draggable="false"
+                   alt="Salon NoVa Park: fotele okryte pelerynami z logo Casanova." />
             </picture>
         </div>
         <div class="salon__text">
-          <!-- TODO [DO UZUPEŁNIENIA]: opis salonu NoVa Park (3–4 zdania) -->
-          <p class="lead lead--lg" data-lines>[DO UZUPEŁNIENIA: 3–4 zdania o&nbsp;salonie w&nbsp;NoVa Park: od kiedy działa, czym się wyróżnia, co klient zobaczy w&nbsp;środku.]</p>
-          <!-- TODO [DO UZUPEŁNIENIA]: adres, telefon i godziny otwarcia salonu NoVa Park -->
+          <p class="lead lead--lg">Znajdziesz nas na pierwszym piętrze centrum NoVa Park. Drewniane stanowiska, podświetlane lustra i&nbsp;motoryzacyjne detale. Wizytę połączysz z&nbsp;zakupami.</p>
           <dl class="salon__info">
-            <dt class="label">Info</dt>
+            <dt>Info</dt>
             <dd>
-              <p>NoVa Park, [adres]<br />Gorzów Wielkopolski</p>
-              <p>[telefon]</p>
-              <p>pon–pt [godziny] · sob [godziny]</p>
+              <p>ul. Przemysłowa 2, I piętro<br />66-400 Gorzów Wielkopolski</p>
+              <p><a href="tel:+48574381541">tel. 574 381 541</a></p>
+              <p>Pon–sob 9:00–21:00<br />Niedziele niehandlowe: zamknięte</p>
+              <p class="status" data-status="nova-park" data-status-format="long"></p>
             </dd>
           </dl>
         </div>
       </div>
-      <div class="salon__wide frame" data-img>
+      <div class="salon__wide frame">
             <picture>
-              <source type="image/avif" srcset="../img/salon-stanowiska-640.avif 640w, ../img/salon-stanowiska-960.avif 960w, ../img/salon-stanowiska-1440.avif 1440w, ../img/salon-stanowiska-1875.avif 1875w" sizes="100vw" />
-              <source type="image/webp" srcset="../img/salon-stanowiska-640.webp 640w, ../img/salon-stanowiska-960.webp 960w, ../img/salon-stanowiska-1440.webp 1440w, ../img/salon-stanowiska-1875.webp 1875w" sizes="100vw" />
-              <img src="../img/salon-stanowiska-1440.jpg" srcset="../img/salon-stanowiska-640.jpg 640w, ../img/salon-stanowiska-960.jpg 960w, ../img/salon-stanowiska-1440.jpg 1440w, ../img/salon-stanowiska-1875.jpg 1875w" sizes="100vw" width="1875" height="1250" loading="lazy" decoding="async" draggable="false" style="object-position:50% 58%"
-                   alt="Salon NoVa Park: rząd stanowisk z dębowymi blatami, fotele w pelerynach Casanova i recepcja przed ścianą z logo Martini." />
+              <source type="image/avif" srcset="../img/nova-sciana-480.avif 480w, ../img/nova-sciana-800.avif 800w, ../img/nova-sciana-1100.avif 1100w" sizes="100vw" />
+              <source type="image/webp" srcset="../img/nova-sciana-480.webp 480w, ../img/nova-sciana-800.webp 800w, ../img/nova-sciana-1100.webp 1100w" sizes="100vw" />
+              <img src="../img/nova-sciana-800.jpg" sizes="100vw" width="800" height="1203" loading="lazy" decoding="async" draggable="false" style="object-position:50% 62%"
+                   alt="Maska auta w barwach Martini na ścianie salonu NoVa Park." />
             </picture>
       </div>
     </article>
 
-    <!-- SALON 2: TODO [DO UZUPEŁNIENIA] nazwa, zdjęcia, opis, adres, telefon, godziny -->
-    <article class="salon salon--right" data-theme="light" aria-labelledby="salon-2">
+    <!-- SALON: Askana (dane: docs/projekt-v3/README.md, sekcja 9) -->
+    <article class="salon salon--right" id="askana" data-theme="light" aria-labelledby="salon-askana">
       <div class="salon__bar">
-        <a class="label salon__link" href="#" data-booksy>Zarezerwuj wizytę</a>
-        <a class="label salon__link" href="#" data-todo-link>Zobacz na mapie</a>
-        <span class="salon__rule" aria-hidden="true" data-line></span>
+        <a class="salon__link" href="https://booksy.com/pl-pl/239277_casanova-barbershop-askana_barber-shop_17930_gorzow-wielkopolski" data-booksy="askana">Zarezerwuj wizytę</a>
+        <a class="salon__link" href="#mapa" data-map-pick="askana">Zobacz na mapie</a>
       </div>
-      <h2 class="mega salon__name" id="salon-2" style="--s:11.8" data-title-in data-speed="0.9"><span class="mega__line">[Salon 2]</span></h2>
+      <h2 class="mega salon__name" id="salon-askana" style="--s:11.8"><span class="mega__line">Askana</span></h2>
       <div class="salon__body">
-        <div class="salon__photo frame frame--ph ph" data-img data-speed="1.08"><span class="label">[Zdjęcie salonu 2: do uzupełnienia]</span></div>
+        <div class="salon__photo frame">
+            <picture>
+              <source type="image/avif" srcset="../img/askana-wnetrze-480.avif 480w, ../img/askana-wnetrze-800.avif 800w, ../img/askana-wnetrze-1100.avif 1100w" sizes="(max-width: 767.98px) 100vw, 39vw" />
+              <source type="image/webp" srcset="../img/askana-wnetrze-480.webp 480w, ../img/askana-wnetrze-800.webp 800w, ../img/askana-wnetrze-1100.webp 1100w" sizes="(max-width: 767.98px) 100vw, 39vw" />
+              <img src="../img/askana-wnetrze-800.jpg" sizes="(max-width: 767.98px) 100vw, 39vw" width="800" height="1143" loading="lazy" decoding="async" draggable="false"
+                   alt="Salon Askana: betonowe ściany, geometryczne światło i czerwone Porsche na ścianie." />
+            </picture>
+        </div>
         <div class="salon__text">
-          <p class="lead lead--lg" data-lines>[DO UZUPEŁNIENIA: opis salonu 2.]</p>
+          <p class="lead lead--lg">Salon w&nbsp;Galerii Askana. Industrialne wnętrze, geometryczne oświetlenie i&nbsp;czerwone Porsche na ścianie.</p>
           <dl class="salon__info">
-            <dt class="label">Info</dt>
+            <dt>Info</dt>
             <dd>
-              <p>[adres]</p>
-              <p>[telefon]</p>
-              <p>[godziny]</p>
+              <p>al. Konstytucji 3 Maja 102<br />Galeria Askana, Gorzów Wielkopolski</p>
+              <p><a href="tel:+48534545513">tel. 534 545 513</a></p>
+              <p>Pon–sob 9:00–21:00<br />Niedziela: zamknięte</p>
+              <p class="status" data-status="askana" data-status-format="long"></p>
+            </dd>
+          </dl>
+        </div>
+      </div>
+      <div class="salon__wide frame">
+            <picture>
+              <source type="image/avif" srcset="../img/askana-detale-480.avif 480w, ../img/askana-detale-800.avif 800w, ../img/askana-detale-1100.avif 1100w" sizes="100vw" />
+              <source type="image/webp" srcset="../img/askana-detale-480.webp 480w, ../img/askana-detale-800.webp 800w, ../img/askana-detale-1100.webp 1100w" sizes="100vw" />
+              <img src="../img/askana-detale-800.jpg" sizes="100vw" width="800" height="1158" loading="lazy" decoding="async" draggable="false" style="object-position:50% 30%"
+                   alt="Plakat Porsche 934 i oprawione grafiki na betonowej ścianie salonu Askana." />
+            </picture>
+      </div>
+    </article>
+
+    <!-- SALON: Mostowa (dane: docs/projekt-v3/README.md, sekcja 9) -->
+    <article class="salon salon--left" id="mostowa" data-theme="light" aria-labelledby="salon-mostowa">
+      <div class="salon__bar">
+        <a class="salon__link" href="https://booksy.com/pl-pl/36370_casanova-barbershop-mostowa_barber-shop_17930_gorzow-wielkopolski" data-booksy="mostowa">Zarezerwuj wizytę</a>
+        <a class="salon__link" href="#mapa" data-map-pick="mostowa">Zobacz na mapie</a>
+      </div>
+      <h2 class="mega salon__name" id="salon-mostowa" style="--s:11.8"><span class="mega__line">Mostowa</span></h2>
+      <div class="salon__body">
+        <div class="salon__photo frame">
+            <picture>
+              <source type="image/avif" srcset="../img/mostowa-wnetrze-480.avif 480w, ../img/mostowa-wnetrze-800.avif 800w, ../img/mostowa-wnetrze-1100.avif 1100w" sizes="(max-width: 767.98px) 100vw, 39vw" />
+              <source type="image/webp" srcset="../img/mostowa-wnetrze-480.webp 480w, ../img/mostowa-wnetrze-800.webp 800w, ../img/mostowa-wnetrze-1100.webp 1100w" sizes="(max-width: 767.98px) 100vw, 39vw" />
+              <img src="../img/mostowa-wnetrze-800.jpg" sizes="(max-width: 767.98px) 100vw, 39vw" width="800" height="1193" loading="lazy" decoding="async" draggable="false"
+                   alt="Salon Mostowa: stanowisko przy ścianie z czerwonej cegły." />
+            </picture>
+        </div>
+        <div class="salon__text">
+          <p class="lead lead--lg">Salon przy ulicy Mostowej. Cegła, głęboka zieleń i&nbsp;ludzie, którzy tworzą atmosferę tego miejsca.</p>
+          <dl class="salon__info">
+            <dt>Info</dt>
+            <dd>
+              <p>ul. Mostowa 1<br />66-400 Gorzów Wielkopolski</p>
+              <p><a href="tel:+48733348660">tel. 733 348 660</a></p>
+              <p>Pon 10:00–18:00<br />Wt–pt 8:00–14:00 i 14:30–20:00<br />Sob 8:00–16:00<br />Niedziela: zamknięte</p>
+              <p class="status" data-status="mostowa" data-status-format="long"></p>
+            </dd>
+          </dl>
+        </div>
+      </div>
+      <div class="salon__wide frame">
+            <picture>
+              <source type="image/avif" srcset="../img/mostowa-zespol-480.avif 480w, ../img/mostowa-zespol-800.avif 800w, ../img/mostowa-zespol-1100.avif 1100w" sizes="100vw" />
+              <source type="image/webp" srcset="../img/mostowa-zespol-480.webp 480w, ../img/mostowa-zespol-800.webp 800w, ../img/mostowa-zespol-1100.webp 1100w" sizes="100vw" />
+              <img src="../img/mostowa-zespol-800.jpg" sizes="100vw" width="800" height="1187" loading="lazy" decoding="async" draggable="false" style="object-position:50% 30%"
+                   alt="Zespół salonu Mostowa." />
+            </picture>
+      </div>
+    </article>
+
+    <!-- SALON: Manhattan (dane: docs/projekt-v3/README.md, sekcja 9) -->
+    <article class="salon salon--right" id="manhattan" data-theme="light" aria-labelledby="salon-manhattan">
+      <div class="salon__bar">
+        <a class="salon__link" href="https://booksy.com/pl-pl/310713_casanova-barbershop-manhattan_barber-shop_17930_gorzow-wielkopolski" data-booksy="manhattan">Zarezerwuj wizytę</a>
+        <a class="salon__link" href="#mapa" data-map-pick="manhattan">Zobacz na mapie</a>
+      </div>
+      <h2 class="mega salon__name" id="salon-manhattan" style="--s:11.8"><span class="mega__line">Manhattan</span></h2>
+      <div class="salon__body">
+        <div class="salon__photo frame">
+            <picture>
+              <source type="image/avif" srcset="../img/manhattan-rzemioslo-480.avif 480w, ../img/manhattan-rzemioslo-800.avif 800w, ../img/manhattan-rzemioslo-1100.avif 1100w, ../img/manhattan-rzemioslo-1600.avif 1600w" sizes="(max-width: 767.98px) 100vw, 39vw" />
+              <source type="image/webp" srcset="../img/manhattan-rzemioslo-480.webp 480w, ../img/manhattan-rzemioslo-800.webp 800w, ../img/manhattan-rzemioslo-1100.webp 1100w, ../img/manhattan-rzemioslo-1600.webp 1600w" sizes="(max-width: 767.98px) 100vw, 39vw" />
+              <img src="../img/manhattan-rzemioslo-800.jpg" sizes="(max-width: 767.98px) 100vw, 39vw" width="800" height="1203" loading="lazy" decoding="async" draggable="false"
+                   alt="Barber z salonu Manhattan przy pracy." />
+            </picture>
+        </div>
+        <div class="salon__text">
+          <p class="lead lead--lg">Salon przy Obrońców Pokoju. Ciepło drewna, klasyczne fotele i&nbsp;codzienne barberskie rzemiosło.</p>
+          <dl class="salon__info">
+            <dt>Info</dt>
+            <dd>
+              <p>ul. Obrońców Pokoju 31<br />66-400 Gorzów Wielkopolski</p>
+              <p><a href="tel:+48578656989">tel. 578 656 989</a></p>
+              <p>Pon 8:00–20:00<br />Wt–pt 9:00–20:00<br />Sob–niedz: zamknięte</p>
+              <p class="status" data-status="manhattan" data-status-format="long"></p>
             </dd>
           </dl>
         </div>
       </div>
     </article>
 
-    <!-- SALON 3: TODO [DO UZUPEŁNIENIA] nazwa, zdjęcia, opis, adres, telefon, godziny -->
-    <article class="salon salon--left" data-theme="light" aria-labelledby="salon-3">
-      <div class="salon__bar">
-        <a class="label salon__link" href="#" data-booksy>Zarezerwuj wizytę</a>
-        <a class="label salon__link" href="#" data-todo-link>Zobacz na mapie</a>
-        <span class="salon__rule" aria-hidden="true" data-line></span>
-      </div>
-      <h2 class="mega salon__name" id="salon-3" style="--s:11.8" data-title-in data-speed="0.9"><span class="mega__line">[Salon 3]</span></h2>
-      <div class="salon__body">
-        <div class="salon__photo frame frame--ph ph" data-img data-speed="1.08"><span class="label">[Zdjęcie salonu 3: do uzupełnienia]</span></div>
-        <div class="salon__text">
-          <p class="lead lead--lg" data-lines>[DO UZUPEŁNIENIA: opis salonu 3.]</p>
-          <dl class="salon__info">
-            <dt class="label">Info</dt>
-            <dd>
-              <p>[adres]</p>
-              <p>[telefon]</p>
-              <p>[godziny]</p>
-            </dd>
-          </dl>
+    <!-- MAPA: Leaflet + kafle CARTO dark_all [Z], 4 pinezki; klik pinezki podświetla salon na liście i odwrotnie.
+         Logika: src/js/salon-map.js (Leaflet ładowany leniwie, gdy sekcja zbliża się do ekranu). -->
+    <section class="map sec" id="mapa" data-theme="dark" aria-labelledby="map-title" data-salon-map>
+      <p class="kicker">Lokalizacje · Gorzów Wielkopolski</p>
+      <div class="map__grid">
+        <div class="map__box">
+          <div class="map__canvas" role="region" aria-label="Mapa Gorzowa Wielkopolskiego z czterema salonami Casanova" data-map-canvas></div>
+          <p class="map__credit">Mapa: © OpenStreetMap, © CARTO.</p>
+        </div>
+        <div class="map__side">
+          <h2 class="map__title glow" id="map-title">Cztery adresy</h2>
+          <ul class="addr">
+            <li class="addr__item" data-map-item="nova-park">
+              <div class="addr__top">
+                <button class="addr__name" type="button" data-map-pick="nova-park" aria-label="NoVa Park: pokaż na mapie">NoVa Park</button>
+                <span class="addr__status status" data-status="nova-park" data-status-format="long"></span>
+              </div>
+              <p class="addr__meta">ul. Przemysłowa 2, I piętro · <a href="tel:+48574381541">tel. 574 381 541</a></p>
+              <a class="addr__book" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park">Zarezerwuj w tym salonie</a>
+            </li>
+            <li class="addr__item" data-map-item="askana">
+              <div class="addr__top">
+                <button class="addr__name" type="button" data-map-pick="askana" aria-label="Askana: pokaż na mapie">Askana</button>
+                <span class="addr__status status" data-status="askana" data-status-format="long"></span>
+              </div>
+              <p class="addr__meta">al. Konstytucji 3 Maja 102 · <a href="tel:+48534545513">tel. 534 545 513</a></p>
+              <a class="addr__book" href="https://booksy.com/pl-pl/239277_casanova-barbershop-askana_barber-shop_17930_gorzow-wielkopolski" data-booksy="askana">Zarezerwuj w tym salonie</a>
+            </li>
+            <li class="addr__item" data-map-item="mostowa">
+              <div class="addr__top">
+                <button class="addr__name" type="button" data-map-pick="mostowa" aria-label="Mostowa: pokaż na mapie">Mostowa</button>
+                <span class="addr__status status" data-status="mostowa" data-status-format="long"></span>
+              </div>
+              <p class="addr__meta">ul. Mostowa 1 · <a href="tel:+48733348660">tel. 733 348 660</a></p>
+              <a class="addr__book" href="https://booksy.com/pl-pl/36370_casanova-barbershop-mostowa_barber-shop_17930_gorzow-wielkopolski" data-booksy="mostowa">Zarezerwuj w tym salonie</a>
+            </li>
+            <li class="addr__item" data-map-item="manhattan">
+              <div class="addr__top">
+                <button class="addr__name" type="button" data-map-pick="manhattan" aria-label="Manhattan: pokaż na mapie">Manhattan</button>
+                <span class="addr__status status" data-status="manhattan" data-status-format="long"></span>
+              </div>
+              <p class="addr__meta">ul. Obrońców Pokoju 31 · <a href="tel:+48578656989">tel. 578 656 989</a></p>
+              <a class="addr__book" href="https://booksy.com/pl-pl/310713_casanova-barbershop-manhattan_barber-shop_17930_gorzow-wielkopolski" data-booksy="manhattan">Zarezerwuj w tym salonie</a>
+            </li>
+          </ul>
         </div>
       </div>
-    </article>
-
-    <!-- SALON 4: TODO [DO UZUPEŁNIENIA] nazwa, zdjęcia, opis, adres, telefon, godziny -->
-    <article class="salon salon--right" data-theme="light" aria-labelledby="salon-4">
-      <div class="salon__bar">
-        <a class="label salon__link" href="#" data-booksy>Zarezerwuj wizytę</a>
-        <a class="label salon__link" href="#" data-todo-link>Zobacz na mapie</a>
-        <span class="salon__rule" aria-hidden="true" data-line></span>
-      </div>
-      <h2 class="mega salon__name" id="salon-4" style="--s:11.8" data-title-in data-speed="0.9"><span class="mega__line">[Salon 4]</span></h2>
-      <div class="salon__body">
-        <div class="salon__photo frame frame--ph ph" data-img data-speed="1.08"><span class="label">[Zdjęcie salonu 4: do uzupełnienia]</span></div>
-        <div class="salon__text">
-          <p class="lead lead--lg" data-lines>[DO UZUPEŁNIENIA: opis salonu 4.]</p>
-          <dl class="salon__info">
-            <dt class="label">Info</dt>
-            <dd>
-              <p>[adres]</p>
-              <p>[telefon]</p>
-              <p>[godziny]</p>
-            </dd>
-          </dl>
-        </div>
-      </div>
-    </article>
+    </section>
   </main>
 
   <!-- @include dalej href="opinie-i-kontakt/" label="Opinie" len="6" theme="light" -->

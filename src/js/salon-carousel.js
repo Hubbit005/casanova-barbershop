@@ -7,12 +7,12 @@ export function initCarousel() {
     const slides = [...vp.querySelectorAll('.car__slide')];
     if (!slides.length) return;
 
-    // start: środkowe zdjęcie na środku, sąsiednie wystają z boków
+    // start: slajd z data-start (albo środkowy) na środku, sąsiednie wystają z boków
     const center = (slide, behavior = 'auto') => {
       const left = slide.offsetLeft + slide.offsetWidth / 2 - vp.clientWidth / 2;
       vp.scrollTo({ left, behavior });
     };
-    const start = slides[Math.floor(slides.length / 2)];
+    const start = vp.querySelector('[data-start]') || slides[Math.floor(slides.length / 2)];
     center(start);
     window.addEventListener('load', () => center(start), { once: true });
 
