@@ -100,38 +100,39 @@
       <p class="pick__cta"><a class="btn btn--outline" href="https://booksy.com/pl-pl/dl/show-business/359800" data-booksy="nova-park">Zarezerwuj termin</a></p>
     </section>
 
-    <!-- 3. LICZY SIĘ CAŁY PROCES: przypięta sekcja, karty jadą poziomo w lewo (src/js/process.js).
-         Na telefonie i przy reduced motion zwykła lista pionowa. -->
-    <section class="proc" data-theme="dark" aria-labelledby="proc-title" data-process>
-      <div class="proc__pin" data-process-pin>
-        <div class="proc__head">
-          <p class="kicker">Jak pracujemy</p>
-          <h2 class="proc__title glow" id="proc-title">Liczy się cały proces.</h2>
-          <p class="proc__hint" aria-hidden="true">Przewiń</p>
-        </div>
-        <ol class="proc__track" data-process-track>
-          <li class="proc__step is-active">
-            <span class="proc__num glow" aria-hidden="true">01</span>
-            <h3 class="proc__name glow">Konsultacja</h3>
-            <p>Zanim zaczniemy, poznajemy twoje oczekiwania, codzienny styl i możliwości włosów.</p>
-          </li>
-          <li class="proc__step">
-            <span class="proc__num glow" aria-hidden="true">02</span>
-            <h3 class="proc__name glow">Rzemiosło</h3>
-            <p>Technikę dobieramy do ciebie, a nie do chwilowej mody.</p>
-          </li>
-          <li class="proc__step">
-            <span class="proc__num glow" aria-hidden="true">03</span>
-            <h3 class="proc__name glow">Standard obsługi</h3>
-            <p>Każdy z czterech salonów pracuje według tych samych zasad jakości i gościnności.</p>
-          </li>
-          <li class="proc__step">
-            <span class="proc__num glow" aria-hidden="true">04</span>
-            <h3 class="proc__name glow">Efekt</h3>
-            <p>Fryzura ma dobrze wyglądać po wyjściu z salonu, ale też na co dzień.</p>
-          </li>
-        </ol>
+    <!-- 3. LICZY SIĘ CAŁY PROCES (v4): cztery karty widoczne naraz (komputer 4 kolumny, tablet 2 × 2, telefon lista).
+         Karty wysuwają się przy wejściu, przewijanie podświetla kolejną kartę (src/js/process.js). -->
+    <section class="proc sec" data-theme="dark" aria-labelledby="proc-title" data-process>
+      <div class="proc__head">
+        <p class="kicker">Jak pracujemy</p>
+        <h2 class="proc__title glow" id="proc-title">Liczy się cały proces.</h2>
       </div>
+      <ol class="proc__grid">
+          <li class="proc__step is-active" data-process-step>
+            <span class="proc__mask" aria-hidden="true"><span class="proc__num">01</span></span>
+            <span class="proc__rule" aria-hidden="true"></span>
+            <h3 class="proc__name">Konsultacja</h3>
+            <p class="proc__text">Zanim zaczniemy, poznajemy twoje oczekiwania, codzienny styl i możliwości włosów.</p>
+          </li>
+          <li class="proc__step" data-process-step>
+            <span class="proc__mask" aria-hidden="true"><span class="proc__num">02</span></span>
+            <span class="proc__rule" aria-hidden="true"></span>
+            <h3 class="proc__name">Rzemiosło</h3>
+            <p class="proc__text">Technikę dobieramy do ciebie, a nie do chwilowej mody.</p>
+          </li>
+          <li class="proc__step" data-process-step>
+            <span class="proc__mask" aria-hidden="true"><span class="proc__num">03</span></span>
+            <span class="proc__rule" aria-hidden="true"></span>
+            <h3 class="proc__name">Standard obsługi</h3>
+            <p class="proc__text">Każdy z czterech salonów pracuje według tych samych zasad jakości i gościnności.</p>
+          </li>
+          <li class="proc__step" data-process-step>
+            <span class="proc__mask" aria-hidden="true"><span class="proc__num">04</span></span>
+            <span class="proc__rule" aria-hidden="true"></span>
+            <h3 class="proc__name">Efekt</h3>
+            <p class="proc__text">Fryzura ma dobrze wyglądać po wyjściu z salonu, ale też na co dzień.</p>
+          </li>
+      </ol>
     </section>
 
     <!-- 4. MANIFEST: jasna pauza, bez animacji tekstu -->
