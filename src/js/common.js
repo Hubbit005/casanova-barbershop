@@ -1,13 +1,10 @@
-// Wspólny start każdej strony v2: style bazowe, płynne przewijanie, nawigacja, stopka, linki demo,
+// Wspólny start każdej strony: płynne przewijanie, ekran ładowania, nawigacja, stopka, linki demo,
 // przejścia między podstronami i wejścia treści przy przewijaniu.
-import '../styles/fonts.css';
-import '../styles/base.css';
-import '../styles/nav.css';
-import '../styles/components.css';
-import '../styles/footer.css';
-import '../styles/transitions.css';
+// v4: style bazowe są podłączone w <head> przez <link rel="stylesheet"> (src/partials/head.html),
+// a nie importem w JS, bo w `npm run dev` Vite wstrzykuje CSS z JS dopiero po skrypcie (mignięcie surowego HTML).
 
 import { initMotion } from './motion.js';
+import { initLoader, onLoaderLeave } from './loader.js';
 import { initNav } from './nav.js';
 import { initDemoLinks } from './toast.js';
 import { initNewsletter } from './newsletter.js';
@@ -17,11 +14,12 @@ import { initStatus } from './status.js';
 
 export function initCommon() {
   initMotion();
+  initLoader();
   initNav();
   initDemoLinks();
   initNewsletter();
   initStatus();
-  // kolejność: przejście ustawia opóźnienie wejść, potem wejścia treści
+  // kolejność: przejście ustawia opóźnienie wejść, potem wejścia treści (gdy loader odjeżdża)
   initTransitions();
-  initReveal();
+  onLoaderLeave(initReveal);
 }

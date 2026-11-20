@@ -1,13 +1,18 @@
-<!-- wstawka src/partials/head.html: stan startowy ruchu (przed pierwszym malowaniem) i preload fontów -->
+<!-- wstawka src/partials/head.html: stan startowy ruchu (przed pierwszym malowaniem), preload fontów,
+     style ekranu ładowania inline (v4) i wspólne arkusze CSS jako <link> (v4: bez mignięcia surowego HTML). -->
 <script>
   (function () {
     var d = document.documentElement;
     d.classList.replace('no-js', 'js');
-    try { if (sessionStorage.getItem('cv-enter')) { sessionStorage.removeItem('cv-enter'); d.classList.add('is-entering'); } } catch (e) {}
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('cv-title-wait');
-    else d.classList.remove('is-entering');
-    window.addEventListener('pagereveal', function (e) { if (e.viewTransition) d.classList.add('vt-in'); });
   })();
 </script>
+<style>{{css:loader.css}}</style>
 <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/bodoni-moda-latin-400-normal.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/inter-latin-500-normal.woff2" crossorigin />
+<link rel="stylesheet" href="/src/styles/fonts.css" />
+<link rel="stylesheet" href="/src/styles/base.css" />
+<link rel="stylesheet" href="/src/styles/nav.css" />
+<link rel="stylesheet" href="/src/styles/components.css" />
+<link rel="stylesheet" href="/src/styles/footer.css" />
+<link rel="stylesheet" href="/src/styles/transitions.css" />

@@ -7,7 +7,7 @@ import { SplitText } from 'gsap/SplitText';
 gsap.registerPlugin(SplitText);
 
 const START = 'top 86%';
-const T0 = performance.now();
+let T0 = performance.now(); // v4: ustawiane na nowo, gdy loader odjeżdża (initReveal)
 let enterDelay = 0;
 
 // Elementy widoczne od razu po wejściu na stronę czekają, aż wjedzie tytuł strony (punkt 1).
@@ -15,6 +15,7 @@ export function setEnterDelay(s) { enterDelay = s; }
 const delayNow = () => (performance.now() - T0 < 500 ? enterDelay : 0);
 
 export function initReveal() {
+  T0 = performance.now();
   if (reducedMotion()) return;
   const light = isSmall();
   titles(light);

@@ -3,7 +3,6 @@
 // - aparat (getUserMedia) albo zdjęcie z urządzenia (input type=file) → analiza lokalna (MediaPipe),
 // - ręczny wybór jednego z 6 kształtów działa zawsze,
 // - wynik pojawia się płynnie pod narzędziem.
-import '../styles/hairstyle.css';
 import { initCommon } from '../js/common.js';
 import { scrollTo, reducedMotion } from '../js/motion.js';
 import { SHAPE_BY_ID } from '../data/face-shapes.js';

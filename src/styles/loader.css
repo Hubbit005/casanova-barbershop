@@ -1,0 +1,49 @@
+/* ===== Ekran ładowania (v4, docs/projekt-v4/08_loader.png) =====
+   Ten plik NIE jest importowany w JS: wstawka src/partials/head.html wkleja go inline do <head>
+   każdej podstrony ({{css:loader.css}} w vite.config.js), więc loader jest pierwszym malowanym kadrem.
+   Sterowanie: src/js/loader.js. Bez czerwieni. */
+.ld {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #0A0A0A; color: #F7F5F1;
+  will-change: transform;
+  /* zabezpieczenie, gdyby JS nie ruszył: po 6 s loader i tak znika (loader.js wyłącza to klasą .is-ready) */
+  animation: ld-failsafe .4s ease 6s forwards;
+}
+.ld.is-ready { animation: none; }
+.no-js .ld { display: none; }
+@keyframes ld-failsafe { to { opacity: 0; visibility: hidden; } }
+
+/* słup barberski 18 × 70 px: mosiężne kapsle, ukośne paski krem/czerń jadące w górę (pętla 1,6 s) */
+.ld__pole { display: flex; flex-direction: column; align-items: center; }
+.ld__cap { width: 22px; height: 6px; background: #B89B6E; border-radius: 3px; }
+.ld__cap--top { border-radius: 11px 11px 2px 2px; height: 8px; }
+.ld__tube {
+  width: 18px; height: 70px; overflow: hidden;
+  background: repeating-linear-gradient(-45deg, #F2EFE9 0 6px, #0A0A0A 6px 12px);
+  background-size: 18px 16.97px; /* jeden okres pasków w pionie (12 px / sin 45°) */
+  box-shadow: inset 0 0 0 1px rgba(242, 239, 233, .25), inset -4px 0 6px rgba(0, 0, 0, .45);
+  animation: ld-pole 1.6s linear infinite;
+}
+@keyframes ld-pole { to { background-position: 0 -67.88px; } } /* 4 okresy w górę na pętlę */
+
+/* napis CASANOVA (Bodoni 88 px przy 1440, odstęp liter 4 px), zapala się poświatą */
+.ld__word {
+  margin: 28px 0 0; padding-left: 4px;
+  font-family: 'Bodoni Moda', 'Bodoni 72', Didot, 'Times New Roman', serif; font-weight: 400;
+  font-size: clamp(44px, 6.11vw, 117px); line-height: 1; letter-spacing: 4px;
+  color: #FBF8F2; opacity: .4;
+  animation: ld-glow 1.4s cubic-bezier(.215, .61, .355, 1) .15s forwards;
+}
+@keyframes ld-glow {
+  to { opacity: 1; text-shadow: 0 0 .12em rgba(255, 228, 190, .55), 0 0 .4em rgba(255, 205, 150, .22); }
+}
+
+/* linia postępu 260 × 1 px */
+.ld__track { width: min(260px, 60vw); height: 1px; margin-top: 32px; background: rgba(242, 239, 233, .18); overflow: hidden; }
+.ld__bar { display: block; height: 100%; background: #F2EFE9; transform: scaleX(0); transform-origin: 0 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ld__tube { animation: none; }
+  .ld__word { animation: none; opacity: 1; text-shadow: 0 0 .12em rgba(255, 228, 190, .55), 0 0 .4em rgba(255, 205, 150, .22); }
+}
