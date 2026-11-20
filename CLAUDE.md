@@ -4,10 +4,10 @@ Strona marki Casanova Barbershop z Gorzowa Wielkopolskiego z zapowiedzią własn
 
 ## Dokumenty (czytaj w tej kolejności)
 
-1. `docs/brief/BRIEF_pelny.md`: pełny brief, czyli cele, grupa docelowa, ton, dane salonu.
-2. `docs/projekt-v2/README.md` + plansze PNG w tym folderze: **bieżący etap (v2)**. Makieta z Penpota, układ w stylu hagisbarbering.com, wielostronicowa nawigacja i ruch. W sprawach układu, nawigacji i ruchu ma pierwszeństwo przed briefem etapów.
-3. `docs/brief/ETAP_1_hero_i_perfumy.md`: etap zakończony (hero, podstrona perfum). Hero i `/perfumy/` zostają.
-4. `docs/brief/ETAP_2_reszta_strony.md`: zastąpiony przez `docs/projekt-v2/` w sprawach układu.
+1. `docs/projekt-v3/README.md` + plansze PNG w tym folderze: **bieżący etap (v3)**. Makieta z Penpota z 20.11.2026. Ma pierwszeństwo przed v2 i briefami etapów.
+2. `docs/brief/BRIEF_pelny.md`: pełny brief, czyli cele, grupa docelowa i ton. Dane salonów w v3 README są aktualniejsze.
+3. `docs/projekt-v2/README.md`: poprzedni etap. Obowiązuje tylko tam, gdzie v3 nic nie zmienia (przejścia między podstronami, hero, `/perfumy/`).
+4. `docs/brief/ETAP_1_hero_i_perfumy.md`, `ETAP_2_reszta_strony.md`: archiwum.
 
 Makieta i brief mają pierwszeństwo przed obecnym kodem. Poprzednia wersja (scena teatralna z kurtynami, jedna strona) jest punktem wyjścia, a nie wzorem do zachowania. Co da się wykorzystać, wykorzystaj: strukturę Vite, nawigację, sekcje Doświadczenie, Usługi, Opinie, stopkę, model 3D flakonu, skrypty obrazów.
 
@@ -15,7 +15,7 @@ Oznaczenia: **[Z]** założenie do potwierdzenia, **[DO UZUPEŁNIENIA]** brak da
 
 ## Technologia
 
-- Vite + HTML/CSS/JavaScript bez frameworka. Wiele stron: `index.html`, `o-nas/`, `perfumy/`, `uslugi/`, `lokalizacje/`, `opinie-i-kontakt/`.
+- Vite + HTML/CSS/JavaScript bez frameworka. Wiele stron: `index.html`, `o-nas/`, `perfumy/`, `uslugi/`, `dobierz-fryzure/`, `lokalizacje/`, `opinie-i-kontakt/`.
 - Ruch: GSAP + ScrollTrigger, płynne przewijanie Lenis. 3D: Three.js, ładowane leniwie.
 - Hosting docelowy: GitHub Pages przez GitHub Actions (`base` = `/casanova-barbershop/`). Repo jest na razie prywatne.
 - Obrazy: WebP/AVIF w kilku szerokościach (`srcset`). Oryginały w `source/` nie są linkowane bezpośrednio.
@@ -30,13 +30,13 @@ Oznaczenia: **[Z]** założenie do potwierdzenia, **[DO UZUPEŁNIENIA]** brak da
 | Beż | `#E3DED6`, `#C8C2B8` | tło opinii, tekst drugorzędny |
 | Krem | `#F2EFE9` | tła jasnych podstron (v2) |
 | Atrament | `#161412` | tekst na kremowym |
-| Czerwień | `#C8231F` | tylko przyciski rezerwacji i drobne akcenty |
+| Czerwień | `#C8231F` | tylko przyciski rezerwacji, nigdy jako akcent |
 
 - Fonty: Bodoni Moda (nagłówki, od v2), Inter (tekst), self-host. Cormorant Garamond tylko tam, gdzie zostaje stary kod.
 - Nastrój: luksusowy męski klub. Spokojnie, elegancko, ciemno.
 - Teksty po polsku: proste, męskie, konkretne, bez superlatyw i bez emoji.
-- Logo: szeryfowy napis CASANOVA, tylko w hero i stopce, nigdy w pasku nawigacji. Pasek: pięć pozycji menu i przycisk „Rezerwacja”, bez linku „Booksy”.
-- Nie wymyślaj danych salonu, opinii ani cen. Braki oznaczaj [DO UZUPEŁNIENIA].
+- Logo: szeryfowy napis CASANOVA, tylko w hero i stopce, nigdy w pasku nawigacji. Pasek: domek, sześć pozycji menu i przycisk „Rezerwacja” w ramce, bez linku „Booksy”.
+- Nie wymyślaj danych salonu, opinii ani cen. Treści poglądowe z makiety mają gwiazdkę `*` i komentarz `TODO: fikcja`.
 
 ## Higgsfield (generowanie obrazów i wideo): zasady obowiązkowe
 
@@ -45,7 +45,7 @@ Oznaczenia: **[Z]** założenie do potwierdzenia, **[DO UZUPEŁNIENIA]** brak da
 3. Najpierw jedna tania próba kompozycji (niska jakość lub rozdzielczość), dopiero potem wersja finalna.
 4. Każdy wygenerowany plik zapisz w `source/higgsfield/` z opisową nazwą, a prompt w `source/higgsfield/PROMPTY.md`.
 5. Bez wizerunków prawdziwych osób. Wnętrza mają przypominać salon Casanova (referencje w `source/salon/`).
-6. W etapie v2 nie ma żadnych generacji. Używaj zdjęć z `public/img/` i `source/salon/`.
+6. W etapie v3 nie ma żadnych generacji. Zdjęcia: lista w `docs/projekt-v3/README.md` (sekcja 10), `source/salon/` i `docs/projekt-v3/zdjecia/`.
 
 ## Jakość
 
