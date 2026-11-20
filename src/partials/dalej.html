@@ -1,8 +1,11 @@
 <!-- „DALEJ” (wstawka src/partials/dalej.html): link do następnej podstrony.
-     len = liczba znaków nazwy; długie nazwy zmniejszają się tak, żeby mieściły się w jednej linii. -->
+     len = liczba znaków nazwy; długie nazwy zmniejszają się tak, żeby mieściły się w jednej linii.
+     Strzałka: SVG 20 px, linia 1 px w kolorze tekstu (v4). -->
 <section class="dalej" data-theme="{{theme}}" aria-label="Następna strona">
-  <a class="dalej__link" href="{{root}}{{href}}" data-dalej>
-    <span class="dalej__kicker">Dalej</span>
-    <span class="dalej__title mega" style="--len: {{len}}" data-dalej-title>{{label}}</span>
+  <a class="dalej__link" href="{{root}}{{href}}" style="--len: {{len}}" data-dalej>
+    <span class="dalej__kicker">Dalej
+      <svg class="dalej__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M1 10h17.5M12.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" /></svg>
+    </span>
+    <span class="dalej__title mega" data-dalej-title>{{label}}</span>
   </a>
 </section>

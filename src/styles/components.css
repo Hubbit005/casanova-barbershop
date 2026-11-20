@@ -14,7 +14,12 @@
   perspective: 80vw;
 }
 .mega__line { display: block; white-space: nowrap; transform-origin: 50% 100%; }
-[data-theme="dark"] .mega { color: #FBF8F2; text-shadow: var(--glow); }
+/* v4: kolor i poświata zależą od NAJBLIŻSZEGO motywu (zmienne dziedziczą się od najbliższego
+   [data-theme]), a nie od dowolnego przodka. Wcześniej [data-theme="dark"] .mega łapało też .mega
+   w jasnej sekcji na ciemnym body („O NAS” kremowe na kremowym). */
+[data-theme="dark"] { --theme-title: #FBF8F2; --theme-glow: var(--glow); }
+[data-theme="light"] { --theme-title: var(--ink); --theme-glow: none; }
+.mega { color: var(--theme-title, var(--fg)); text-shadow: var(--theme-glow, none); }
 
 /* --- Sekcje --- */
 .sec { position: relative; padding: clamp(80px, 8.33vw, 160px) var(--pad); }
@@ -49,23 +54,34 @@ a.row:focus-visible { outline-offset: 6px; }
   .row__line { grid-area: line; margin-top: 8px; }
 }
 
-/* --- „Dalej”: słowo + nazwa następnej strony (Bodoni 150 px przy 1440) --- */
+/* --- „Dalej”: etykieta ze strzałką + nazwa następnej strony (Bodoni 150 px przy 1440) ---
+   v4: etykieta co najmniej 56 px nad nazwą + zapas na rozciągnięcie nazwy przy przewijaniu
+   (scaleY 1.25 z osią na dole, transitions.js): 0,25 × wysokość linii nazwy (.86em). */
 .dalej { padding: clamp(80px, 9.7vw, 186px) var(--pad) clamp(64px, 6.9vw, 132px); text-align: center; overflow: clip; }
-.dalej__link { display: inline-block; }
-.dalej__kicker {
-  display: block; margin-bottom: .5em;
-  font-family: var(--display); font-size: clamp(17px, 1.53vw, 29px);
-}
-.dalej__title {
-  --s: 10.4; transform-origin: 50% 100%; transition: opacity .4s var(--ease);
-  white-space: nowrap;
+.dalej__link {
+  --s: 10.4;
   /* długie nazwy (np. „DOBIERZ FRYZURĘ”) zmniejszają się do jednej linii: --len = liczba znaków,
      .72em = przybliżona szerokość wersalika Bodoni Moda */
-  font-size: min(clamp(2.25rem, calc(var(--s) * 1vw), calc(var(--s) * 19.2px)),
-                 calc((100vw - 2 * var(--pad)) / (var(--len, 6) * .72)));
+  --dalej-fs: min(clamp(2.25rem, calc(var(--s) * 1vw), calc(var(--s) * 19.2px)),
+                  calc((100vw - 2 * var(--pad)) / (var(--len, 6) * .72)));
+  display: inline-block;
+}
+.dalej__kicker {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-bottom: calc(56px + var(--dalej-fs) * .86 * .25);
+  font-family: var(--display); font-size: clamp(17px, 1.53vw, 29px); line-height: 1;
+  color: var(--fg);
+}
+.dalej__arrow { width: 20px; height: 20px; flex: none; transition: transform .4s var(--ease); }
+.dalej__link:hover .dalej__arrow, .dalej__link:focus-visible .dalej__arrow { transform: translateX(6px); }
+.dalej__title {
+  transform-origin: 50% 100%; transition: opacity .4s var(--ease);
+  white-space: nowrap;
+  font-size: var(--dalej-fs);
 }
 .dalej__link:hover .dalej__title { opacity: .82; }
 .dalej__link:focus-visible { outline-offset: 12px; }
+@media (prefers-reduced-motion: reduce) { .dalej__arrow { transition: none; } }
 
 /* --- Ramka zdjęcia (odsłanianie i paralaksa wewnętrzna, src/js/reveal.js) --- */
 .frame { position: relative; overflow: hidden; }
@@ -85,7 +101,7 @@ a.row:focus-visible { outline-offset: 6px; }
 .kicker::before { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .8; }
 .kicker--center { align-items: center; text-align: center; }
 /* Ciepła poświata jasnych napisów na ciemnym tle (jak LED z sufitu salonu) */
-[data-theme="dark"] .glow { text-shadow: var(--glow); }
+.glow { text-shadow: var(--theme-glow, none); }
 /* Nagłówek sekcji Bodoni wersalikami (30–44 px przy 1440) */
 .h-display {
   font-family: var(--display); font-weight: 400;

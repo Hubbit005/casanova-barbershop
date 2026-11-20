@@ -105,7 +105,8 @@ function initDalejScroll() {
   const section = link.closest('.dalej') || link;
 
   gsap.fromTo(word, { scaleY: 1, skewX: 0, rotationX: 0 }, {
-    scaleY: 1.45, skewX: -10, rotationX: 18,
+    // v4: 1.25 zamiast 1.45, żeby nazwa nie najeżdżała na etykietę (zapas w components.css)
+    scaleY: 1.25, skewX: -10, rotationX: 18,
     transformPerspective: 900, transformOrigin: '50% 100%', ease: 'none',
     scrollTrigger: { trigger: section, start: 'top 80%', end: 'max', scrub: 0.6 },
   });
